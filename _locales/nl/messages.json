@@ -1,126 +1,221 @@
 {
-  "extensionDescription": {
-    "message": "Een oude versie ophalen van een webpagina via archive.org, archive.is of webcitation.org.",
-    "description": ""
-  },
-  "search_engine": {
-	"message": "Zoekmachine",
-	"description": ""
-  },
-  "search_engine_descr": {
-	"message": "Zoekmachine gebruikt met de toets g",
-	"description": ""
-  },
-  "ctrl_c": {
-    "message": "CTRL+C",
-    "description": ""
-  },
-  "ctrl_c_descr": {
-    "message": "CTRL+C kopieert de URL als geen tekst is geselecteerd",
-    "description": ""
-  },
-  "ctrl_c_enable": {
-    "message": "Gebruik CTRL+C",
-    "description": ""
-  },
-  "ctrl_c_require_focus": {
-    "message": "CTRL+C vereist focus op het pagina-element",
-    "description": ""
-  },
-  "prefer_long_link": {
-    "message": "Verkies de lange link in plaats van de korte link op archive.is",
-    "description": ""
-  },
-  "default_archive_service": {
-    "message": "Standaard archiefdienst",
-	"description": "n"
-  },
-  "default_archive_service_descr": {
-    "message": "Standaard archiefdienst gebruikt door de werkbalkknop",
-	"description": ""
-  },
-  "show_contextmenu_item_archiveorg": {
-    "message": "Toon context menu item voor Archive.org",
-	"description": ""
-  },
-  "show_contextmenu_item_archiveis": {
-    "message": "Toon context menu item voor Archive.is",
-	"description": ""
-  },
-  "show_contextmenu_item_webcitation": {
-    "message": "Toon context menu item voor WebCitation",
-	"description": ""
-  },
-   "show_contextmenu_item_googlecache": {
-    "message": "Toon context menu item voor Google Cache",
-	"description": ""
-  },
-  "automatic_forward": {
-	"message": "Kies de beste link automatisch (automatisch doorsturen)",
-	"description": ""
-  },
-  "related_tabs": {
-	"message": "Open nieuwe tabbladen na het huidige tabblad",
-	"description": ""
-  },
-  "related_tabs_descr": {
-	"message": "Open nieuwe tabbladen naast het huidige tabblad als gerelateerde tabbladen",
-	"description": ""
-  },
-  "keyboard_shortcut": {
-	"message": "Sneltoets: ",
-	"description": ""
-  },
-  "automatic_retrieval": {
-	"message": "Automatisch ophalen voor \"Probleem bij laden pagina\"",
-	"description": ""
-  },
-  "automatic_retrieval_descr": {
-	"message": "Haal pagina's automatisch op die de foutpagina \"Probleem bij laden pagina\" tonen met de standaard archiefdienst",
-	"description": ""
-  },
-  "disable_all_shortcuts": {
-	"message": "Alle sneltoetsen uitschakelen",
-	"description": ""
-  },
-  "disable_all_shortcuts_descr": {
-	"message": "Alle acties uitschakelen die worden opgeroepen door sneltoetsen",
-	"description": ""
-  },
-  "icon_theme": {
-    "message": "Icoonthema",
-    "description": ""
-  },
-  "icon_theme_descr": {
-    "message": "Donkere icoontjes worden standaard gebruikt. Je kan deze optie veranderen om lichte icoontjes te gebruiken.",
-    "description": ""
-  },
-  "icon_theme_dark": {
-    "message": "Gebruik altijd donkere icoontjes",
-    "description": ""
-  },
-  "icon_theme_light": {
-    "message": "Gebruik altijd lichte icoontjes",
-    "description": ""
-  },
-  "icon_theme_dark_notiflight": {
-    "message": "Gebruik donkere icoontjes behalve voor notificaties",
-    "description": ""
-  },
-  "icon_theme_light_notifdark": {
-    "message": "Gebruik lichte icoontjes behalve voor notificaties",
-    "description": ""
-  },
-  "options_for": {
-	"message": "Opties voor ",
-	"description": ""
-  },
-  "save_preferences": {
-    "message": "Voorkeuren opslaan",
-    "description": ""
-  },
-  "notify_preferences_saved": {
-	"message": "Voorkeuren opgeslagen",
-	"description": ""
-  }
+	"extensionDescription": {
+		"message": "Een oude versie ophalen van een webpagina via archive.org, archive.is of webcitation.org."
+	},
+	"preferences": {
+		"message": "Voorkeuren"
+	},
+	"shortcuts": {
+		"message": "Sneltoetsen"
+	},
+	"appearance": {
+		"message": "Uiterlijk"
+	},
+	"link_donate": {
+		"message": "Doneren"
+	},
+	"link_github": {
+		"message": "GitHub"
+	},
+	"language": {
+		"message": "Taal"
+	},
+	"language_browser": {
+		"message": "Taal van de browser"
+	},
+	"default_archive_service": {
+		"message": "Standaard archiefdienst"
+	},
+	"default_archive_service_descr": {
+		"message": "Archiefdienst die de werkbalkknop en het automatisch ophalen gebruiken."
+	},
+	"automatic_retrieval": {
+		"message": "Automatisch ophalen"
+	},
+	"automatic_retrieval_descr": {
+		"message": "Als een pagina niet laadt of de server een fout zoals 404 geeft, een gearchiveerde kopie openen via de standaard archiefdienst. Staat dit uit, dan wijst een melding je op de werkbalkknop."
+	},
+	"related_tabs": {
+		"message": "Nieuwe tabbladen na het huidige tabblad openen"
+	},
+	"related_tabs_descr": {
+		"message": "Nieuwe tabbladen naast het huidige tabblad openen als gerelateerde tabbladen."
+	},
+	"automatic_forward": {
+		"message": "Automatisch een momentopname openen op archive.is"
+	},
+	"automatic_forward_descr": {
+		"message": "Als archive.is de lijst met momentopnamen van een pagina toont, de eerste openen. Is er geen momentopname, dan krijg je een melding."
+	},
+	"prefer_long_link": {
+		"message": "De lange link kopiëren op archive.is"
+	},
+	"prefer_long_link_descr": {
+		"message": "Een link met de datum en de oorspronkelijke URL kopiëren, zoals https://archive.is/20190101120000/https://example.com/, in plaats van de korte link."
+	},
+	"search_engine": {
+		"message": "Zoekmachine"
+	},
+	"search_engine_descr": {
+		"message": "Zoekmachine die het contextmenu en de toets g gebruiken."
+	},
+	"search_engine_auto": {
+		"message": "Standaardzoekmachine van de browser"
+	},
+	"context_menu": {
+		"message": "Contextmenu"
+	},
+	"context_menu_descr": {
+		"message": "Archiefdiensten in het contextmenu van een pagina, link of selectie."
+	},
+	"disable_all_shortcuts": {
+		"message": "Alle sneltoetsen uitschakelen"
+	},
+	"disable_all_shortcuts_descr": {
+		"message": "Zet dit uit om de sneltoetsen hieronder op webpagina's te gebruiken."
+	},
+	"keyboard_shortcuts": {
+		"message": "Sneltoetsen"
+	},
+	"keyboard_shortcuts_descr": {
+		"message": "De geselecteerde link of de huidige pagina openen in een archiefdienst, bijvoorbeeld met Ctrl+3 of Alt+Shift+A. Laat een veld leeg om geen sneltoets te gebruiken."
+	},
+	"shortcut_invalid": {
+		"message": "Deze sneltoets kan niet gebruikt worden. Gebruik wijzigingstoetsen en één toets, zoals Ctrl+3."
+	},
+	"ctrl_c": {
+		"message": "Ctrl+C"
+	},
+	"ctrl_c_descr": {
+		"message": "Ctrl+C kopieert de URL van de pagina als er geen tekst geselecteerd is."
+	},
+	"ctrl_c_enable": {
+		"message": "Ctrl+C gebruiken"
+	},
+	"ctrl_c_require_focus": {
+		"message": "Niet in tekstvelden"
+	},
+	"single_keys": {
+		"message": "Andere toetsen"
+	},
+	"single_keys_descr": {
+		"message": "Insert en Pause werken in een tekstveld. De andere toetsen werken als er geen tekst geselecteerd is en geen tekstveld de focus heeft."
+	},
+	"single_keys_services": {
+		"message": "De huidige pagina openen in archive.org, archive.is of webcitation.org"
+	},
+	"single_keys_search": {
+		"message": "De pagina opzoeken"
+	},
+	"single_keys_copy": {
+		"message": "Op een gearchiveerde pagina: de URL kopiëren en het tabblad sluiten"
+	},
+	"single_keys_close": {
+		"message": "Het tabblad sluiten"
+	},
+	"single_keys_insert": {
+		"message": "In een tekstveld: de URL van het klembord plakken zonder spaties"
+	},
+	"single_keys_pause": {
+		"message": "In een tekstveld: de URL van het klembord plakken, op nl.wikipedia.org als archiefparameters (voor een gearchiveerde URL) of als commentaar"
+	},
+	"single_keys_linksearch": {
+		"message": "De pagina's van nl.wikipedia.org zoeken die naar de huidige pagina linken"
+	},
+	"icon_theme": {
+		"message": "Icoonthema"
+	},
+	"icon_theme_descr": {
+		"message": "Standaard volgen de icoontjes het thema van de browser: lichte icoontjes bij een donker thema, donkere icoontjes bij een licht thema. Je kan ook altijd donkere of lichte icoontjes gebruiken."
+	},
+	"icon_theme_auto": {
+		"message": "Het thema van de browser volgen"
+	},
+	"icon_theme_dark": {
+		"message": "Altijd donkere icoontjes gebruiken"
+	},
+	"icon_theme_light": {
+		"message": "Altijd lichte icoontjes gebruiken"
+	},
+	"icon_theme_dark_notiflight": {
+		"message": "Donkere icoontjes gebruiken behalve voor meldingen"
+	},
+	"icon_theme_light_notifdark": {
+		"message": "Lichte icoontjes gebruiken behalve voor meldingen"
+	},
+	"restore_defaults": {
+		"message": "Standaardwaarden herstellen"
+	},
+	"restore_defaults_descr": {
+		"message": "Alle voorkeuren terugzetten naar hun standaardwaarde. Sla de voorkeuren op om ze te bewaren."
+	},
+	"unsaved_changes": {
+		"message": "Wijzigingen nog niet opgeslagen"
+	},
+	"revert_changes": {
+		"message": "Wijzigingen ongedaan maken"
+	},
+	"savepreferences": {
+		"message": "Voorkeuren opslaan"
+	},
+	"notify_preferences_saved": {
+		"message": "Voorkeuren opgeslagen"
+	},
+	"menu_get_archiveorg": {
+		"message": "Ophalen via Archive.org"
+	},
+	"menu_get_archiveis": {
+		"message": "Ophalen via Archive.is"
+	},
+	"menu_get_webcitation": {
+		"message": "Ophalen via WebCitation.org"
+	},
+	"menu_save_archiveorg": {
+		"message": "Opslaan in Archive.org"
+	},
+	"menu_save_archiveis": {
+		"message": "Opslaan in Archive.is"
+	},
+	"menu_search": {
+		"message": "Zoeken met $ENGINE$",
+		"placeholders": {
+			"engine": {
+				"content": "$1",
+				"example": "Google"
+			}
+		}
+	},
+	"menu_search_default_engine": {
+		"message": "Zoeken met de standaardzoekmachine"
+	},
+	"notify_copied_title": {
+		"message": "URL gekopieerd naar het klembord"
+	},
+	"notify_copy_failed": {
+		"message": "De URL kon niet naar het klembord gekopieerd worden."
+	},
+	"notify_not_found": {
+		"message": "Get Archive heeft geen gearchiveerde pagina gevonden. Zoek de pagina op met de toets g of het contextmenu."
+	},
+	"notify_unsupported_page": {
+		"message": "Get Archive kan geen gearchiveerde kopie van deze pagina ophalen."
+	},
+	"notify_load_failed_auto": {
+		"message": "Deze pagina kon niet geladen worden ($REASON$), de gearchiveerde versie wordt opgehaald.",
+		"placeholders": {
+			"reason": {
+				"content": "$1",
+				"example": "404"
+			}
+		}
+	},
+	"notify_load_failed_manual": {
+		"message": "Deze pagina kon niet geladen worden ($REASON$). Klik op de werkbalkknop om een gearchiveerde versie op te halen.",
+		"placeholders": {
+			"reason": {
+				"content": "$1",
+				"example": "404"
+			}
+		}
+	}
 }

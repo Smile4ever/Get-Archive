@@ -1,99 +1,70 @@
-Get Archive
-=============
+# Get Archive
 
-Gets a previous version from a webpage using archive.org, archive.is, webcitation.org or Google Cache.
+Get Archive opens an archived copy of a webpage from the [Wayback Machine](https://web.archive.org/) (archive.org), [archive.today](https://archive.is/) (archive.is) or [WebCite](https://www.webcitation.org/) (webcitation.org). Useful for dead links: when a page can't be loaded or returns an error like 404, Get Archive opens the archived copy for you.
 
-## How to use
+[Download for Firefox][] (Firefox 140 or newer).
 
-* Right click a link, page or selection -> Get Archive -> Get Archive.org: an archived copy of the page opens in a new tab.
-* Press shortcut 3 on an invalid page. An archived copy of the page opens in the current tab.
-* Press shortcut 3 on an valid page. An archived copy of the page opens in a new tab.
+[Download for Firefox]: https://addons.mozilla.org/en-US/firefox/addon/get-archive/
 
-## Features
+![The options page of Get Archive](images/options.png)
 
-* Support for archive.org, archive.is (archive.is/archive.li/archive.today), webcitation.org and Google Cache
-* Shortcuts 3 (archive.org), 4 (archive.is), 5 (webcitation.org), 6 (Google Cache)
-* Copy archived version URL to clipboard (invalid archived pages are not copied to the clipboard)
-* Automatic forwarding to an archived page for archive.is, skipping the overview page (optional)
-* Support "Server not found" Firefox error pages, including forwarding to the default archive service (new in Get Archive 3.0)
-* Add long URL to history using the WebExtension history api if prefer long URL is enabled (new in Get Archive 3.0)
-* Navigate between archive.org, archive.is, webcitation.org and Google Cache with ease (includes http and www. url detection)
-* Copy current URL to clipboard using CTRL+C (requires at least Firefox version 51 where clipboardWrite support was introduced)
-* Read from clipboard on INSERT and PAUSE/BREAK (requires at least version 54 since clipboardRead is supported since FF54)
-* Open as related tabs (workaround for https://bugzilla.mozilla.org/show_bug.cgi?id=1238314)
-* Copy PDF and TXT links late enough
-* Protocol support: FTP (new in Get Archive 3.0), HTTP and HTTPS
-* CTRL+3, CTRL+4, CTRL+5, CTRL+6 shortcuts can be customized
-* Toolbar button with context menu items
-* Context menu items for supported archive services (optional)
-* Search with Google/DuckDuckGo/Bing function
-* Integration with Special:LinkSearch page (MediaWiki)
+## How to use it
 
-## Notes
-* Shortcuts do not work on Firefox error pages
-* There is no statusbar icon, only a toolbar icon
+* **Click the toolbar button** to open the current page in the default archive service (archive.org by default). On a dead page or an archived page, the archive opens in the same tab, otherwise in a new tab.
+* **Right-click the toolbar button** to choose another archive service.
+* **Right-click a link, a page or selected text** → Get Archive.org, Get Archive.is or Get WebCitation.org. A selection with several links opens one tab per link. The same menu has Save into Archive.org and Save into Archive.is, and a search for the page.
+* **Automatic retrieval**: when a page can't be loaded (server not found, connection refused, timeout) or the server returns an error like 404, 410 or 503, the archived copy from the default archive service opens in the same tab. Go back to see the dead page again; Get Archive doesn't open the archive a second time. Turn this off in the options to get a notification instead.
+* When an archived page has loaded, its URL is **copied to the clipboard**. On archive.is, Get Archive opens the first snapshot from the list of snapshots, and copies the long link with the date and the original URL.
 
-## Shortcuts
+Get Archive doesn't open the archive automatically for form submissions, local addresses (localhost, 192.168.x.x and so on), wikis, archive pages, and Cloudflare's "checking your browser" pages.
 
-| Feature | Keyboard shortcut | Comments
-|---------------|----------|----------
-| Search current URL with search engine | Alt+G | Google is the default search engine. The search engine can be changed in the preferences.
-| Copy current URL to clipboard | CTRL+C | Copies the current URL.
-| Copy current URL to clipboard and close tab | c | Only works when the focus is on the page element.
-| Paste URL from clipboard | Pause/Break | Only works in Firefox >=54.
-| Paste URL from clipboard | Insert | Only works in Firefox >=54. On nl.wikipedia.org, <!-- Archieflink: URL --> is used
+## Keyboard shortcuts
+
+All shortcuts are off after a new install: turn off **Disable all shortcuts** on the Shortcuts tab of the options page.
+
+![The Shortcuts tab of the options page](images/options-shortcuts.png)
+
+| Keys | What it does |
+|------|--------------|
+| Ctrl+3, Ctrl+4, Ctrl+5 | Open the selected link or the current page in archive.org, archive.is or webcitation.org. You can change these shortcuts on the options page. |
+| 3, 4, 5 | Open the current page in archive.org, archive.is or webcitation.org (also on the numeric keypad and on AZERTY keyboards) |
+| g | Search for the page with the search engine of the options (not on feedly.com). For a PDF, it searches for the file name. |
+| c | On an archived page: copy the URL and close the tab |
+| x | Close the tab |
+| Ctrl+C | Copy the URL of the page when no text is selected (can be turned off) |
+| Insert | In a text field: paste the URL from the clipboard without spaces |
+| Pause | In a text field: paste the URL from the clipboard. On nl.wikipedia.org an archived URL becomes `\|archiefurl=… \|archiefdatum=… \|dodeurl=ja`, another URL becomes `<!-- Actuele link: … -->`. |
+| Alt+L | Find the pages of nl.wikipedia.org that link to the current page (Special:LinkSearch) |
+
+The keys 3, 4, 5, g, c and x work when no text is selected and no text field has focus. Shortcuts don't work on pages of Firefox itself (like error pages and about: pages) and on addons.mozilla.org.
+
+## Privacy
+
+Get Archive doesn't collect or send any data. It needs access to all websites to see when a page fails to load, and to read the page for the keyboard shortcuts. Get Archive only opens archive.org, archive.is, webcitation.org or a search engine when you ask for it, or when a page fails to load and automatic retrieval is on.
 
 ## Options
 
-![Get Archive 3.0 options](images/options.png)
+The options page has the tabs Preferences, Shortcuts and Appearance. Changes are kept until you click Save preferences (or press Ctrl+S); the bar at the bottom shows when there are unsaved changes. The language of the options page can be chosen at the top right (the language of the browser by default).
 
-If you change preferences, don't forget to click "Save preferences". The options page can be accessed at about:addons -> Extensions -> Get Archive -> Preferences.
+* **Default archive service**: used by the toolbar button and by automatic retrieval.
+* **Automatic retrieval** (on by default): see [How to use it](#how-to-use-it).
+* **Open new tabs after the current tab** (on by default): as related tabs, instead of at the end.
+* **Open a snapshot on archive.is automatically** (on by default): skip the list of snapshots on archive.is. When there is no snapshot, a notification tells you.
+* **Copy the long link on archive.is** (on by default): https://archive.is/20190101120000/https://example.com/ instead of https://archive.is/AbCdE. The long link is added to the history, so the address bar finds it.
+* **Search engine**: Google (default), DuckDuckGo, Bing or the default search engine of the browser.
+* **Context menu**: the archive services in the context menu (archive.org and archive.is by default).
 
-Explanations:
+Shortcuts: see [Keyboard shortcuts](#keyboard-shortcuts). A shortcut needs a modifier key (Ctrl, Alt, Shift or Meta) and one key, for example Ctrl+3 or Alt+Shift+A; leave a field empty to use no shortcut. With **Not in text fields** (on by default), Ctrl+C in a text field always copies as usual.
 
-| Setting | Values | Explanation
-|-------------|-------------------|-------------------
-| Search engine | Bing, DuckDuckGo or Google | Search engine used when pressing g on the keyboard.
-| Default archive service |	Archive.org Wayback Machine, archive.is, webcitation.org or Google Cache | Search engine used when pressing g on the keyboard. It will use the current URL as the search term. This is useful for, among other things, finding PDFs and news articles.
-| Enable CTRL+C | Checked or unchecked | Copy the current URL to the clipboard if no text is selected. Disable this option if you suddenly can't copy text anymore.
-| CTRL+C requires focus on page element | Checked or unchecked | Safety measure: check if the focus is not in a textbox but on the page itself (whitespace) when pressing CTRL+C. If unsure, leave this checked.
-| Open new tabs after the current tab |	Checked or unchecked | Open tabs after the current one instead of at the end.
-| Show context menu item Archive.org | Checked or unchecked | Show Get Archive.org in the right click menu.
-| Keyboard shortcut | 3 (digit or numpad) <br>CTRL+3 (default, can be changed to any keyboard combination) | Use Archive.org Wayback Machine for the current selection or page.
-| Show context menu item Archive.is | Checked or unchecked | Show Get Archive.is in the right click menu.
-| Prefer long link over the short link on archive.is | Checked or unchecked | https://archive.is/93uZq vs https://archive.is/2017.02.15-094424/https://developer.mozilla.org/en-US/Add-ons/WebExtensions/API/history (long link is more descriptive)
-| Pick the best link automatically | Checked or unchecked | Automatic forward, so you don't have to press key 4 twice. This takes effect on the archive.is overview page, where we go to the detail (archived) page automatically by selecting the most appropriate archived version.
-| Keyboard shortcut | 4 (digit or numpad) / CTRL+4 (default, can be changed to any keyboard combination*) | Use Archive.is for the current selection or page.
-| Show context menu item WebCitation | Checked or unchecked | Show Get WebCitation.org in the right click menu.
-| Keyboard shortcut | 5 (digit or numpad) / CTRL+5 (default, can be changed to any keyboard combination*) | Use WebCitation.org for the current selection or page.
-| Show context menu item Google Cache |	Checked or unchecked | Show Get Google Cache in the right click menu.
-| Keyboard shortcut | 6 (digit or numpad) / CTRL+6 (default, can be changed to any keyboard combination*) | Use Google Cache for the current selection or page.
+Appearance: the **icon theme** of the toolbar button and the notifications. By default the icons follow the theme of the browser.
 
-*any keyboard combination means having at least one of these:
-- A modifier key (Ctrl/Cmd, Alt/Option, Shift, Meta/OS/Win/Super/Hyper)
-- A single character (modifier key is mandatory here)
-- A single, whitespace character like Space, Enter/Return or Tab (modifier key is mandatory here) (overriding Ctrl+Tab and Ctrl+Shift+Tab is not supported)
-- A function key (F1, F2, F3..)
-- A media key
-- A single key, like PageUp, PageDown, Insert, Home, End..
+## Documentation
 
-## Context menu items
+* [Architecture](docs/architecture.md): how Get Archive works
+* [Development](docs/development.md): build, test and release
 
-![Get Archive 3.0 context menu items](images/context-menu-items-icons.png)
+## History
 
-## Toolbar icon
+Get Archive started in 2015 as a XUL add-on (its code is in [firefoxaddons](https://github.com/Smile4ever/firefoxaddons/tree/master/GetArchive-xul)). Version 3.0 (2017) was a WebExtension, and version 2026.11.30 uses Manifest V3. See the [changelog](CHANGELOG.md).
 
-![Get Archive 3.0 toolbar icon](images/toolbar-icon.png)
-
-If you don't want a toolbar icon, customize the Firefox toolbar so the icon is gone. See [Customize Firefox controls, buttons and toolbars](https://support.mozilla.org/t5/Customize-controls-options-and/Customize-Firefox-controls-buttons-and-toolbars/ta-p/2715) at mozilla.org.
-
-You can also change the toolbar icon color to white to have more contrast when using a dark theme.
-
-## Toolbar icon (right click)
-
-![Get Archive 3.0 context menu items](images/toolbar-icon-context-menu-items.png)
-
-The same context menu items are also available under the toolbar icon upon a right click.
-
-## Issues with The WayBack Machine
-504 Gateway Time-out -> reload the page
+Automatic retrieval was based on [Error 404 Wayback Machine](https://addons.mozilla.org/en-US/firefox/addon/error-404-wayback-machine/) (AGPL-3).

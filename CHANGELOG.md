@@ -1,3 +1,26 @@
+2026.11.30
+=====
+* The version is now the date of the release. This is the successor of 4.0.0 (4.0.1 on addons.mozilla.org). Your preferences are kept.
+* Requirements: Firefox 140 or newer. Older versions of Firefox don't get this update.
+* Get Archive has its own repository now: https://github.com/Smile4ever/Get-Archive (before it was in firefoxaddons, which keeps the XUL version)
+* Manifest V3: the background is an event page that Firefox can stop when it is not needed. Get Archive no longer needs the permissions "tabs" and "webRequestBlocking".
+* New options page in its own tab, with the tabs Preferences, Shortcuts and Appearance, a language picker, Undo changes and a bar that shows unsaved changes. The options page lists all keys.
+* Icon theme: new option "Follow the browser theme", the new default. Light icons on a dark theme of Firefox, dark icons on a light theme. "Always use dark icons", the old default, becomes "Follow the browser theme" once; you can choose dark icons again on the options page.
+* Notifications are translated now (English, Dutch and Chinese)
+* Removed Google Cache: Google shut it down in 2024. If it was your default archive service, archive.org is used now. The key 6 and Ctrl+6 are gone.
+* Removed "Save into WebCitation.org": WebCite no longer archives new pages. Getting an archived page from webcitation.org still works.
+* Shortcuts: new installs have all shortcuts off until you turn them on (Shortcuts → Disable all shortcuts). Version 4.0.0 said so too, but its content script used them anyway. If you used them before, they stay on.
+* Shortcuts: on an AZERTY keyboard, the key ' (the key 4) opened archive.org instead of archive.is. The keys 3, 4 and 5 now work on every keyboard layout, also on the numeric keypad.
+* Shortcuts: Insert and Pause only paste in a text field (before, they blocked these keys everywhere), and the keys 3, 4, 5, g, c and x no longer react while you type in a text field
+* Automatic retrieval:
+    * Going back to a page that was dead no longer opens the archive again and again
+    * Uses the tab where the page failed, also when it is not the active tab
+    * Not for Cloudflare's "checking your browser" pages (they are not dead), form submissions (POST), local addresses (localhost, 192.168.x.x and so on), wikis, archive pages, aborted loads and certificate errors
+* After Get Archive opens an archived page, it copies the URL only when that page is a snapshot: not a page that is being saved, a redirect notice or a "not archived" page
+* archive.ph, archive.vn, archive.fo and archive.md are recognized as archive.is too
+* A page with "error" in the title (like "Error handling in JavaScript") is no longer seen as an error page
+* Search for a PDF from an archived page: searches for the file name
+* Unit tests and a GitHub Actions workflow, which also builds the zip for addons.mozilla.org (see docs/development.md)
 4.0.0
 =============
 Technical

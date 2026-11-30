@@ -1,126 +1,221 @@
 {
-  "extensionDescription": {
-    "message": "使用 archive.org, archive.is 或 webcitation.org 获取一个网页从前的版本。",
-    "description": ""
-  },
-  "search_engine": {
-	"message": "搜索引擎",
-	"description": ""
-  },
-  "search_engine_descr": {
-	"message": "按 g 键使用搜索引擎",
-	"description": ""
-  },
-  "ctrl_c": {
-    "message": "CTRL+C",
-    "description": ""
-  },
-  "ctrl_c_descr": {
-    "message": "如果没有选中文本，CTRL+C 将复制网址",
-    "description": ""
-  },
-  "ctrl_c_enable": {
-    "message": "启用 CTRL+C",
-    "description": ""
-  },
-  "ctrl_c_require_focus": {
-    "message": "CTRL+C 仅在焦点于网页元素时生效",
-    "description": ""
-  },
-  "prefer_long_link": {
-    "message": "偏好使用 archive.is 的短链接访问长链接",
-    "description": ""
-  },
-  "default_archive_service": {
-    "message": "默认存档服务",
-	"description": "n"
-  },
-  "default_archive_service_descr": {
-    "message": "工具栏按钮所使用的默认存档服务",
-	"description": ""
-  },
-  "show_contextmenu_item_archiveorg": {
-    "message": "显示菜单项：Archive.org",
-	"description": ""
-  },
-  "show_contextmenu_item_archiveis": {
-    "message": "显示菜单项：Archive.is",
-	"description": ""
-  },
-  "show_contextmenu_item_webcitation": {
-    "message": "显示菜单项：WebCitation",
-	"description": ""
-  },
-   "show_contextmenu_item_googlecache": {
-    "message": "显示菜单项：Google Cache",
-	"description": ""
-  },
-  "automatic_forward": {
-	"message": "自动选择最佳链接（自动转向）",
-	"description": ""
-  },
-  "related_tabs": {
-	"message": "在当前标签页旁打开新标签页",
-	"description": ""
-  },
-  "related_tabs_descr": {
-	"message": "将新的标签页在当前标签页的旁边打开，以彰显便利和相关性",
-	"description": ""
-  },
-  "keyboard_shortcut": {
-	"message": "键盘快捷键：",
-	"description": ""
-  },
-  "automatic_retrieval": {
-	"message": "自动在载入出错时检索",
-	"description": ""
-  },
-  "automatic_retrieval_descr": {
-	"message": "当“页面载入出错”页面显示时，自动使用默认的存档服务检索",
-	"description": ""
-  },
-  "disable_all_shortcuts": {
-	"message": "Disable all shortcuts",
-	"description": ""
-  },
-  "disable_all_shortcuts_descr": {
-	"message": "Disable all actions invoked by a keyboard shortcut",
-	"description": ""
-  },
-  "icon_theme": {
-	"message": "图标主题",
-    "description": ""
-  },
-  "icon_theme_descr": {
-	"message": "默认使用暗色图标。您可以更改此选项以使用明亮图标。",
-    "description": ""
-  },
-  "icon_theme_dark": {
-	"message": "始终使用暗色图标",
-    "description": ""
-  },
-  "icon_theme_light": {
-	"message": "始终使用明亮图标",
-    "description": ""
-  },
-  "icon_theme_dark_notiflight": {
-	"message": "使用暗色图标（通知除外）",
-    "description": ""
-  },
-  "icon_theme_light_notifdark": {
-	"message": "使用明亮图标（通知除外）",
-    "description": ""
-  },
-  "options_for": {
-	"message": "选项 - ",
-	"description": ""
-  },
-  "save_preferences": {
-    "message": "保存设置",
-    "description": ""
-  },
-  "notify_preferences_saved": {
-	"message": "保存的偏好",
-	"description": ""
-  }
+	"extensionDescription": {
+		"message": "使用 archive.org, archive.is 或 webcitation.org 获取一个网页从前的版本。"
+	},
+	"preferences": {
+		"message": "偏好设置"
+	},
+	"shortcuts": {
+		"message": "快捷键"
+	},
+	"appearance": {
+		"message": "外观"
+	},
+	"link_donate": {
+		"message": "捐赠"
+	},
+	"link_github": {
+		"message": "GitHub"
+	},
+	"language": {
+		"message": "语言"
+	},
+	"language_browser": {
+		"message": "浏览器的语言"
+	},
+	"default_archive_service": {
+		"message": "默认存档服务"
+	},
+	"default_archive_service_descr": {
+		"message": "工具栏按钮和自动检索所使用的存档服务。"
+	},
+	"automatic_retrieval": {
+		"message": "自动检索"
+	},
+	"automatic_retrieval_descr": {
+		"message": "当页面无法载入或服务器返回错误（例如 404）时，使用默认的存档服务打开存档副本。关闭此选项时，通知会提示您使用工具栏按钮。"
+	},
+	"related_tabs": {
+		"message": "在当前标签页旁打开新标签页"
+	},
+	"related_tabs_descr": {
+		"message": "将新的标签页作为相关标签页在当前标签页的旁边打开。"
+	},
+	"automatic_forward": {
+		"message": "在 archive.is 上自动打开快照"
+	},
+	"automatic_forward_descr": {
+		"message": "当 archive.is 显示一个网页的快照列表时，打开第一个快照。没有快照时会显示通知。"
+	},
+	"prefer_long_link": {
+		"message": "在 archive.is 上复制长链接"
+	},
+	"prefer_long_link_descr": {
+		"message": "复制包含日期和原始网址的链接（例如 https://archive.is/20190101120000/https://example.com/），而不是短链接。"
+	},
+	"search_engine": {
+		"message": "搜索引擎"
+	},
+	"search_engine_descr": {
+		"message": "右键菜单和 g 键所使用的搜索引擎。"
+	},
+	"search_engine_auto": {
+		"message": "浏览器的默认搜索引擎"
+	},
+	"context_menu": {
+		"message": "右键菜单"
+	},
+	"context_menu_descr": {
+		"message": "在网页、链接或选中文本的右键菜单中显示的存档服务。"
+	},
+	"disable_all_shortcuts": {
+		"message": "禁用所有快捷键"
+	},
+	"disable_all_shortcuts_descr": {
+		"message": "关闭此选项以在网页上使用下面的快捷键。"
+	},
+	"keyboard_shortcuts": {
+		"message": "键盘快捷键"
+	},
+	"keyboard_shortcuts_descr": {
+		"message": "在存档服务中打开选中的链接或当前网页，例如 Ctrl+3 或 Alt+Shift+A。留空则不使用快捷键。"
+	},
+	"shortcut_invalid": {
+		"message": "无法使用此快捷键。请使用修饰键加一个按键，例如 Ctrl+3。"
+	},
+	"ctrl_c": {
+		"message": "Ctrl+C"
+	},
+	"ctrl_c_descr": {
+		"message": "如果没有选中文本，Ctrl+C 将复制网页的网址。"
+	},
+	"ctrl_c_enable": {
+		"message": "启用 Ctrl+C"
+	},
+	"ctrl_c_require_focus": {
+		"message": "在文本框中不生效"
+	},
+	"single_keys": {
+		"message": "其他按键"
+	},
+	"single_keys_descr": {
+		"message": "Insert 和 Pause 在文本框中生效。其他按键在没有选中文本且焦点不在文本框中时生效。"
+	},
+	"single_keys_services": {
+		"message": "在 archive.org、archive.is 或 webcitation.org 中打开当前网页"
+	},
+	"single_keys_search": {
+		"message": "搜索该网页"
+	},
+	"single_keys_copy": {
+		"message": "在存档网页上：复制网址并关闭标签页"
+	},
+	"single_keys_close": {
+		"message": "关闭标签页"
+	},
+	"single_keys_insert": {
+		"message": "在文本框中：粘贴剪贴板中的网址（不含空格）"
+	},
+	"single_keys_pause": {
+		"message": "在文本框中：粘贴剪贴板中的网址，在 nl.wikipedia.org 上粘贴为存档参数（对于存档网址）或注释"
+	},
+	"single_keys_linksearch": {
+		"message": "查找 nl.wikipedia.org 上链接到当前页面的页面"
+	},
+	"icon_theme": {
+		"message": "图标主题"
+	},
+	"icon_theme_descr": {
+		"message": "默认情况下，图标跟随浏览器的主题：深色主题使用明亮图标，浅色主题使用暗色图标。您也可以始终使用暗色或明亮图标。"
+	},
+	"icon_theme_auto": {
+		"message": "跟随浏览器主题"
+	},
+	"icon_theme_dark": {
+		"message": "始终使用暗色图标"
+	},
+	"icon_theme_light": {
+		"message": "始终使用明亮图标"
+	},
+	"icon_theme_dark_notiflight": {
+		"message": "使用暗色图标（通知除外）"
+	},
+	"icon_theme_light_notifdark": {
+		"message": "使用明亮图标（通知除外）"
+	},
+	"restore_defaults": {
+		"message": "恢复默认设置"
+	},
+	"restore_defaults_descr": {
+		"message": "将所有偏好设置恢复为默认值。保存偏好设置后生效。"
+	},
+	"unsaved_changes": {
+		"message": "更改尚未保存"
+	},
+	"revert_changes": {
+		"message": "撤销更改"
+	},
+	"savepreferences": {
+		"message": "保存偏好设置"
+	},
+	"notify_preferences_saved": {
+		"message": "偏好设置已保存"
+	},
+	"menu_get_archiveorg": {
+		"message": "从 Archive.org 获取"
+	},
+	"menu_get_archiveis": {
+		"message": "从 Archive.is 获取"
+	},
+	"menu_get_webcitation": {
+		"message": "从 WebCitation.org 获取"
+	},
+	"menu_save_archiveorg": {
+		"message": "保存到 Archive.org"
+	},
+	"menu_save_archiveis": {
+		"message": "保存到 Archive.is"
+	},
+	"menu_search": {
+		"message": "使用 $ENGINE$ 搜索",
+		"placeholders": {
+			"engine": {
+				"content": "$1",
+				"example": "Google"
+			}
+		}
+	},
+	"menu_search_default_engine": {
+		"message": "使用默认搜索引擎搜索"
+	},
+	"notify_copied_title": {
+		"message": "已将网址复制到剪贴板"
+	},
+	"notify_copy_failed": {
+		"message": "无法将网址复制到剪贴板。"
+	},
+	"notify_not_found": {
+		"message": "Get Archive 未能找到存档网页。请尝试使用 g 键或右键菜单搜索该网页。"
+	},
+	"notify_unsupported_page": {
+		"message": "Get Archive 无法获取此网页的存档副本。"
+	},
+	"notify_load_failed_auto": {
+		"message": "此网页无法载入（$REASON$），正在获取存档版本。",
+		"placeholders": {
+			"reason": {
+				"content": "$1",
+				"example": "404"
+			}
+		}
+	},
+	"notify_load_failed_manual": {
+		"message": "此网页无法载入（$REASON$）。点击工具栏按钮以获取存档版本。",
+		"placeholders": {
+			"reason": {
+				"content": "$1",
+				"example": "404"
+			}
+		}
+	}
 }

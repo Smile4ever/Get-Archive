@@ -1,0 +1,365 @@
+"use strict";
+// Runs the background scripts against a fake browser API
+const test = require("node:test");
+const assert = require("node:assert");
+const fs = require("fs");
+const path = require("path");
+const vm = require("vm");
+const { ROOT } = require("./helpers.js");
+
+const SCRIPTS = JSON.parse(fs.readFileSync(path.join(ROOT, "manifest.json"), "utf8")).background.scripts;
+const EXTENSION_ID = "getarchive@hugsmile.eu";
+
+function event(){
+	let listeners = [];
+	return {
+		listeners: listeners,
+		addListener: (fn) => listeners.push(fn),
+		removeListener: (fn) => listeners.splice(listeners.indexOf(fn), 1),
+		fire: (...args) => listeners.map((fn) => fn(...args))
+	};
+}
+
+function createBrowser(initialStorage){
+	let local = Object.assign({}, initialStorage);
+	let session = {};
+	let onChanged = event();
+	let area = (store, name) => ({
+		get: async (keys) => {
+			let result = {};
+			for(let key of keys == null ? Object.keys(store) : [].concat(keys)) if(store[key] !== undefined) result[key] = JSON.parse(JSON.stringify(store[key]));
+			return result;
+		},
+		set: async (values) => {
+			let changes = {};
+			for(let key of Object.keys(values)){
+				changes[key] = { oldValue: store[key], newValue: values[key] };
+				store[key] = JSON.parse(JSON.stringify(values[key]));
+			}
+			if(name == "local") setTimeout(() => onChanged.fire(changes, name), 0);
+		},
+		remove: async (keys) => {
+			for(let key of [].concat(keys)) delete store[key];
+		}
+	});
+
+	let nextTabId = 100;
+	let browser = {
+		local: local,
+		sessionData: session,
+		menus: [],
+		created: [],
+		updated: [],
+		removed: [],
+		shown: [],
+		clipboard: [],
+		visited: [],
+		searches: [],
+		// Answers of the content script: (tabId, request) => answer
+		contentScript: () => null,
+		runtime: {
+			id: EXTENSION_ID,
+			lastError: null,
+			getManifest: () => ({ version: "2026.11.30" }),
+			getURL: (file) => "moz-extension://test/" + file,
+			onMessage: event(), onStartup: event(), onInstalled: event()
+		},
+		i18n: {
+			getMessage: (id, substitutions) => id + (substitutions ? ":" + [].concat(substitutions).join(",") : ""),
+			getUILanguage: () => "en-US"
+		},
+		storage: { local: area(local, "local"), session: area(session, "session"), onChanged: onChanged },
+		action: { setIcon: async () => {}, enable: async () => {}, disable: async () => {}, onClicked: event() },
+		contextMenus: {
+			onClicked: event(),
+			removeAll: async () => { browser.menus.length = 0; },
+			create: (properties, callback) => {
+				browser.runtime.lastError = browser.menus.some((menu) => menu.id == properties.id) ? { message: "duplicate id" } : null;
+				if(browser.runtime.lastError == null) browser.menus.push(properties);
+				if(callback) callback();
+				browser.runtime.lastError = null;
+			}
+		},
+		tabs: {
+			onUpdated: event(), onRemoved: event(),
+			create: async (properties) => { let tab = Object.assign({ id: nextTabId++ }, properties); browser.created.push(properties); return tab; },
+			update: async (tabId, properties) => { browser.updated.push([tabId, properties.url]); return { id: tabId, url: properties.url }; },
+			remove: async (tabId) => { browser.removed.push(tabId); },
+			sendMessage: async (tabId, request) => browser.contentScript(tabId, request)
+		},
+		notifications: {
+			create: async (id, options) => { browser.shown.push(Object.assign({ id: id }, options)); return id; },
+			clear: async () => true
+		},
+		history: { addUrl: async (details) => { browser.visited.push(details.url); } },
+		search: { search: async (details) => { browser.searches.push(details); } },
+		webRequest: { onCompleted: event(), onErrorOccurred: event() }
+	};
+	return browser;
+}
+
+function loadBackground(browser){
+	let context = {
+		browser: browser,
+		console: console,
+		URL: URL,
+		Date: Date,
+		setTimeout: setTimeout,
+		clearTimeout: clearTimeout,
+		navigator: {
+			clipboard: {
+				writeText: async (text) => { browser.clipboard.push(text); },
+				readText: async () => "https://example.com/clipboard"
+			}
+		}
+	};
+	context.globalThis = context;
+	vm.createContext(context);
+	for(let script of SCRIPTS) vm.runInContext(fs.readFileSync(path.join(ROOT, script), "utf8"), context, { filename: script });
+	return context;
+}
+
+const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms || 20));
+const plain = (value) => JSON.parse(JSON.stringify(value));
+const tab = (url, id) => ({ id: id || 1, index: 0, windowId: 1, url: url });
+const failed = (url, tabId, statusCode) => ({ url: url, tabId: tabId || 1, method: "GET", type: "main_frame", statusCode: statusCode || 404, responseHeaders: [] });
+
+test("the listeners are registered synchronously", () => {
+	let browser = createBrowser();
+	loadBackground(browser);
+	for(let listeners of [browser.runtime.onInstalled, browser.runtime.onStartup, browser.runtime.onMessage, browser.contextMenus.onClicked,
+		browser.action.onClicked, browser.tabs.onUpdated, browser.tabs.onRemoved, browser.webRequest.onCompleted, browser.webRequest.onErrorOccurred, browser.storage.onChanged]){
+		assert.strictEqual(listeners.listeners.length, 1);
+	}
+});
+
+test("the context menus follow the preferences, without duplicates", async () => {
+	let browser = createBrowser();
+	loadBackground(browser);
+	browser.runtime.onInstalled.fire({ reason: "install" });
+	browser.runtime.onStartup.fire();
+	await wait();
+	assert.deepStrictEqual(browser.menus.map((menu) => menu.id), [
+		"get:archive.org", "get:archive.is", "separator", "search", "save:archive.org", "save:archive.is",
+		"action:archive.org", "action:archive.is", "action:webcitation.org"
+	]);
+	assert.strictEqual(browser.menus.find((menu) => menu.id == "search").title, "menu_search:Google");
+
+	await browser.storage.local.set({ getarchive_show_contextmenu_item_webcitation: true, getarchive_show_contextmenu_item_archiveis: false, getarchive_search_engine: "auto" });
+	await wait();
+	assert.deepStrictEqual(browser.menus.filter((menu) => menu.contexts.includes("page")).map((menu) => menu.id), [
+		"get:archive.org", "get:webcitation.org", "separator", "search", "save:archive.org", "save:archive.is"
+	]);
+	assert.strictEqual(browser.menus.find((menu) => menu.id == "search").title, "menu_search_default_engine");
+});
+
+test("old preferences are migrated", async () => {
+	let browser = createBrowser({ getarchive_default_archive_service: "webcache.googleusercontent.com", getarchive_show_contextmenu_item_googlecache: true });
+	let context = loadBackground(browser);
+	let prefs = await context.GetArchive.background.ensureState();
+	assert.strictEqual(prefs.getarchive_default_archive_service, "archive.org");
+	assert.deepStrictEqual(browser.local, { getarchive_default_archive_service: "archive.org" });
+});
+
+test("an update from 4.0.0 keeps the shortcuts, a new install doesn't use them", async () => {
+	let browser = createBrowser();
+	let context = loadBackground(browser);
+	browser.runtime.onInstalled.fire({ reason: "update", previousVersion: "4.0.0" });
+	await wait();
+	assert.strictEqual(browser.local.getarchive_disable_all_shortcuts, false);
+	assert.strictEqual(context.GetArchive.background.getState().getarchive_disable_all_shortcuts, false);
+
+	browser = createBrowser();
+	context = loadBackground(browser);
+	browser.runtime.onInstalled.fire({ reason: "install" });
+	await wait();
+	assert.strictEqual(browser.local.getarchive_disable_all_shortcuts, undefined);
+	assert.strictEqual(context.GetArchive.background.getState().getarchive_disable_all_shortcuts, true);
+});
+
+test("automatic retrieval forwards a dead page once, also when going back", async () => {
+	let browser = createBrowser();
+	loadBackground(browser);
+	let onCompleted = browser.webRequest.onCompleted;
+	let onTabUpdated = browser.tabs.onUpdated;
+
+	onCompleted.fire(failed("https://example.com/gone"));
+	await wait();
+	assert.deepStrictEqual(browser.updated, [[1, "https://web.archive.org/web/2005/https://example.com/gone"]]);
+	assert.strictEqual(browser.shown[0].message, "notify_load_failed_auto:404\n\nhttps://example.com/gone");
+
+	// The user goes back to the dead page
+	onTabUpdated.fire(1, { url: "https://web.archive.org/web/2005/https://example.com/gone" }, tab("https://web.archive.org/web/2005/https://example.com/gone"));
+	onTabUpdated.fire(1, { url: "https://example.com/gone" }, tab("https://example.com/gone"));
+	onCompleted.fire(failed("https://example.com/gone"));
+	await wait();
+	assert.strictEqual(browser.updated.length, 1, "no loop");
+
+	// Another page and then the dead page again
+	onTabUpdated.fire(1, { url: "https://example.com/" }, tab("https://example.com/"));
+	await wait();
+	onCompleted.fire(failed("https://example.com/gone"));
+	await wait();
+	assert.strictEqual(browser.updated.length, 2);
+});
+
+test("automatic retrieval: two tabs at the same time", async () => {
+	let browser = createBrowser();
+	loadBackground(browser);
+	browser.webRequest.onCompleted.fire(failed("https://example.com/a", 1));
+	browser.webRequest.onErrorOccurred.fire(Object.assign(failed("https://example.org/b", 2), { error: "NS_ERROR_UNKNOWN_HOST" }));
+	await wait();
+	assert.deepStrictEqual(plain(browser.sessionData.retrievedTabs), { 1: "https://example.com/a", 2: "https://example.org/b" });
+	assert.deepStrictEqual(Object.keys(browser.sessionData.pendingTabs), ["1", "2"]);
+});
+
+test("automatic retrieval skips what isn't a dead page", async () => {
+	let browser = createBrowser();
+	loadBackground(browser);
+	browser.webRequest.onCompleted.fire(failed("https://web.archive.org/web/2005/https://example.com/gone"));
+	browser.webRequest.onCompleted.fire(failed("http://localhost:8080/"));
+	browser.webRequest.onCompleted.fire(failed("https://en.wikipedia.org/wiki/Not_yet"));
+	browser.webRequest.onCompleted.fire(failed("https://example.com/", 1, 200));
+	browser.webRequest.onCompleted.fire(Object.assign(failed("https://example.com/"), { method: "POST" }));
+	browser.webRequest.onCompleted.fire(Object.assign(failed("https://example.com/"), { tabId: -1 }));
+	browser.webRequest.onCompleted.fire(Object.assign(failed("https://example.com/", 1, 503), { responseHeaders: [{ name: "CF-Mitigated", value: "challenge" }] }));
+	browser.webRequest.onErrorOccurred.fire(Object.assign(failed("https://example.com/"), { error: "NS_BINDING_ABORTED" }));
+	await wait();
+	assert.deepStrictEqual(browser.updated, []);
+	assert.deepStrictEqual(browser.shown, []);
+});
+
+test("without automatic retrieval there's only a notification", async () => {
+	let browser = createBrowser({ getarchive_automatic_retrieval: false });
+	loadBackground(browser);
+	browser.webRequest.onErrorOccurred.fire(Object.assign(failed("https://example.com/gone"), { error: "NS_ERROR_CONNECTION_REFUSED" }));
+	await wait();
+	assert.deepStrictEqual(browser.updated, []);
+	assert.strictEqual(browser.shown[0].message, "notify_load_failed_manual:NS_ERROR_CONNECTION_REFUSED\n\nhttps://example.com/gone");
+});
+
+test("the toolbar button opens the archive next to the tab and copies the snapshot URL", async () => {
+	let browser = createBrowser();
+	loadBackground(browser);
+	browser.contentScript = (tabId, request) => request.type == "getPageInfo" ? { invalid: false } : null;
+	browser.action.onClicked.fire(Object.assign(tab("https://example.com/page", 7), { index: 3 }));
+	await wait();
+	assert.deepStrictEqual(plain(browser.created), [{ url: "https://web.archive.org/web/2005/https://example.com/page", active: true, windowId: 1, openerTabId: 7, index: 4 }]);
+
+	// The redirect of the Wayback Machine to a snapshot
+	let snapshot = "https://web.archive.org/web/20190102030405/https://example.com/page";
+	browser.tabs.onUpdated.fire(100, { status: "loading", url: snapshot }, tab(snapshot, 100));
+	browser.tabs.onUpdated.fire(100, { status: "complete" }, tab(snapshot, 100));
+	await wait();
+	assert.deepStrictEqual(browser.clipboard, [snapshot]);
+	assert.deepStrictEqual(plain(browser.shown.map((notification) => [notification.title, notification.message])), [["notify_copied_title", snapshot + "\nJanuary 2, 2019"]]);
+	assert.deepStrictEqual(plain(browser.sessionData.pendingTabs), {});
+
+	browser.tabs.onUpdated.fire(100, { status: "complete" }, tab(snapshot, 100));
+	await wait();
+	assert.strictEqual(browser.clipboard.length, 1, "copied once");
+});
+
+test("a dead page or an archive page is replaced, a page that loads is not", async () => {
+	let browser = createBrowser();
+	loadBackground(browser);
+	browser.contentScript = (tabId, request) => request.type == "getPageInfo" ? { invalid: tabId == 1 } : null;
+	browser.contextMenus.onClicked.fire({ menuItemId: "get:archive.is", pageUrl: "https://example.com/404" }, tab("https://example.com/404", 1));
+	browser.contextMenus.onClicked.fire({ menuItemId: "action:archive.is" }, tab("https://web.archive.org/web/2005/https://example.com/a", 2));
+	browser.contextMenus.onClicked.fire({ menuItemId: "get:archive.is", pageUrl: "https://example.com/ok" }, tab("https://example.com/ok", 3));
+	await wait();
+	assert.deepStrictEqual(browser.updated.sort(), [[1, "https://archive.is/https://example.com/404"], [2, "https://archive.is/https://example.com/a"]]);
+	assert.deepStrictEqual(browser.created.map((created) => created.url), ["https://archive.is/https://example.com/ok"]);
+});
+
+test("context menu: a link, a URL in the selected text and the links in the selection", async () => {
+	let browser = createBrowser({ getarchive_related_tabs: false });
+	loadBackground(browser);
+	browser.contentScript = (tabId, request) => request.type == "getSelectionLinks" ? ["https://example.com/1", "https://example.com/2"] : null;
+	let page = tab("https://example.com/");
+	browser.contextMenus.onClicked.fire({ menuItemId: "get:archive.org", linkUrl: "https://example.com/link", pageUrl: page.url }, page);
+	browser.contextMenus.onClicked.fire({ menuItemId: "save:archive.is", selectionText: "see ttp://example.com/text.", pageUrl: page.url }, page);
+	await wait();
+	browser.contextMenus.onClicked.fire({ menuItemId: "get:webcitation.org", selectionText: "two links", pageUrl: page.url }, page);
+	await wait();
+	assert.deepStrictEqual(plain(browser.created), [
+		{ url: "https://web.archive.org/web/2005/https://example.com/link", active: true, windowId: 1 },
+		{ url: "https://archive.is/?run=1&url=http%3A%2F%2Fexample.com%2Ftext", active: true, windowId: 1 },
+		{ url: "https://www.webcitation.org/query?url=https%3A%2F%2Fexample.com%2F1", active: false, windowId: 1 },
+		{ url: "https://www.webcitation.org/query?url=https%3A%2F%2Fexample.com%2F2", active: false, windowId: 1 }
+	]);
+	assert.deepStrictEqual(Object.keys(browser.sessionData.pendingTabs), ["100", "101"], "only a single archive tab is copied");
+});
+
+test("archive.today: forward to the first snapshot and copy the long link", async () => {
+	let browser = createBrowser();
+	loadBackground(browser);
+	let listing = "https://archive.is/https://example.com/";
+	let snapshot = "https://archive.ph/AbCdE";
+	browser.contentScript = (tabId, request) => {
+		switch(request.type){
+			case "getPageInfo": return { invalid: false };
+			case "getArchiveTodayListing": return { state: "found", firstSnapshot: snapshot };
+			case "getLongLink": return "https://archive.ph/2012.05.30-154426/https://example.com/";
+		}
+		return null;
+	};
+	browser.contextMenus.onClicked.fire({ menuItemId: "get:archive.is", pageUrl: "https://example.com/" }, tab("https://example.com/"));
+	await wait();
+	browser.tabs.onUpdated.fire(100, { status: "complete" }, tab(listing, 100));
+	await wait();
+	assert.deepStrictEqual(browser.updated, [[100, snapshot]]);
+
+	browser.tabs.onUpdated.fire(100, { status: "complete", url: snapshot }, tab(snapshot, 100));
+	await wait();
+	assert.deepStrictEqual(browser.clipboard, ["https://archive.is/20120530154426/https://example.com/"]);
+	assert.deepStrictEqual(browser.visited, ["https://archive.is/20120530154426/https://example.com/"]);
+});
+
+test("archive.today: no snapshots", async () => {
+	let browser = createBrowser();
+	loadBackground(browser);
+	browser.contentScript = (tabId, request) => request.type == "getArchiveTodayListing" ? { state: "none", firstSnapshot: null } : { invalid: false };
+	browser.contextMenus.onClicked.fire({ menuItemId: "get:archive.is", linkUrl: "https://example.com/" }, tab("https://example.com/"));
+	await wait();
+	browser.tabs.onUpdated.fire(100, { status: "complete" }, tab("https://archive.is/https://example.com/", 100));
+	await wait();
+	assert.deepStrictEqual(browser.updated, []);
+	assert.deepStrictEqual(browser.shown.map((notification) => notification.message), ["notify_not_found"]);
+	assert.deepStrictEqual(plain(browser.sessionData.pendingTabs), {});
+});
+
+test("messages of the content script", async () => {
+	let browser = createBrowser();
+	loadBackground(browser);
+	let listener = browser.runtime.onMessage.listeners[0];
+	let sender = { id: EXTENSION_ID, tab: tab("https://web.archive.org/web/20190102030405/https://example.com/") };
+
+	assert.strictEqual(listener({ type: "copyPageUrl" }, { id: "evil@example.com", tab: sender.tab }), undefined, "only messages of Get Archive");
+	assert.strictEqual(listener({ type: "copyPageUrl" }, { id: EXTENSION_ID }), undefined, "only messages of a tab");
+
+	assert.strictEqual(await listener({ type: "copyPageUrl", close: true }, sender), true);
+	assert.deepStrictEqual(browser.clipboard, [sender.tab.url]);
+	assert.deepStrictEqual(browser.removed, [1]);
+	assert.strictEqual(await listener({ type: "readClipboard" }, sender), "https://example.com/clipboard");
+	assert.strictEqual(await listener({ type: "copyPageUrl" }, { id: EXTENSION_ID, tab: tab("about:blank") }), false);
+
+	await listener({ type: "openArchive", service: "archive.org", url: "https://example.com/selected" }, { id: EXTENSION_ID, tab: tab("https://example.com/") });
+	assert.strictEqual(await listener({ type: "openArchive", service: "webcache.googleusercontent.com" }, sender), null);
+	assert.deepStrictEqual(browser.created.map((created) => created.url), ["https://web.archive.org/web/2005/https://example.com/selected"]);
+});
+
+test("search: with the default search engine or a search engine of the preferences", async () => {
+	let browser = createBrowser({ getarchive_search_engine: "auto" });
+	let context = loadBackground(browser);
+	browser.contextMenus.onClicked.fire({ menuItemId: "search", selectionText: "dead link" }, tab("https://example.com/"));
+	await wait();
+	assert.deepStrictEqual(plain(browser.searches), [{ query: "dead link", tabId: 1 }]);
+
+	await browser.storage.local.set({ getarchive_search_engine: "duckduckgo" });
+	await wait();
+	assert.strictEqual(context.GetArchive.background.getState().getarchive_search_engine, "duckduckgo");
+	browser.contextMenus.onClicked.fire({ menuItemId: "search", linkUrl: "https://example.com/files/report.pdf" }, tab("https://example.com/"));
+	await wait();
+	assert.deepStrictEqual(browser.updated, [[1, "https://duckduckgo.com/?q=site%3Aexample.com%20report.pdf"]]);
+});

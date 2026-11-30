@@ -1,36 +1,72 @@
 {
 	"name": "Get Archive",
-	"description": "Gets a previous version from a webpage using archive.org, archive.is, webcitation.org or Google Cache.",
-	"homepage_url": "http://hugsmile.eu",
+	"description": "__MSG_extensionDescription__",
+	"homepage_url": "https://github.com/Smile4ever/Get-Archive",
+	"manifest_version": 3,
+	"version": "2026.11.30",
 	"default_locale": "en",
-	"manifest_version": 2,
-	"version": "4.0.0",
-	"background": {
-		"scripts": ["background.js", "shared.js", "toolbaricon.js"]
-	},
 	"icons": {
 		"64": "icons/dark/getarchive-64.png"
 	},
-	"content_scripts": [
-		{
-			"matches": ["<all_urls>"],
-			"js": ["getarchive.js", "utils/keyutils.js", "shared.js"],
-			"run_at": "document_start"
-		}
+	"permissions": [
+		"storage",
+		"contextMenus",
+		"notifications",
+		"clipboardRead",
+		"clipboardWrite",
+		"history",
+		"search",
+		"webRequest"
 	],
-	"applications": {
-		"gecko": {
-			"id": "getarchive@hugsmile.eu",
-			"strict_min_version": "63.0"
-		}
-	},
-	"permissions": ["storage", "tabs", "contextMenus", "notifications", "clipboardRead", "clipboardWrite", "history", "activeTab", "search", "webRequest", "webRequestBlocking", "https://web.archive.org/*:80*", "<all_urls>"],
+	"host_permissions": [
+		"<all_urls>"
+	],
 	"options_ui": {
 		"page": "options.html",
-		"browser_style": true
+		"open_in_tab": true
 	},
-	"browser_action": {
+	"action": {
 		"default_icon": "icons/dark/getarchive-64.png",
-		"browser_style": true
+		"theme_icons": [
+			{
+				"light": "icons/light/getarchive-64.png",
+				"dark": "icons/dark/getarchive-64.png",
+				"size": 64
+			}
+		],
+		"default_title": "Get Archive"
+	},
+	"content_scripts": [
+		{
+			"matches": [
+				"<all_urls>"
+			],
+			"js": [
+				"src/core/defaults.js",
+				"src/core/services.js",
+				"src/content/keyutils.js",
+				"src/content/getarchive.js"
+			],
+			"run_at": "document_idle"
+		}
+	],
+	"background": {
+		"scripts": [
+			"src/core/defaults.js",
+			"src/core/services.js",
+			"src/core/migrate.js",
+			"src/background/background.js"
+		]
+	},
+	"browser_specific_settings": {
+		"gecko": {
+			"id": "getarchive@hugsmile.eu",
+			"strict_min_version": "140.0",
+			"data_collection_permissions": {
+				"required": [
+					"none"
+				]
+			}
+		}
 	}
 }
