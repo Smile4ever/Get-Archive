@@ -1,8 +1,9 @@
-// Builds Get Archive for Firefox.
-// Usage: node scripts/build.js [firefox]
-// Output: web-ext-artifacts/get_archive-<version>.<target>.zip, built from dist/<target>/ (also used by web-ext lint)
+// Builds Get Archive for Firefox and Chrome.
+// Usage: node scripts/build.js [firefox] [chrome]
+// Output: web-ext-artifacts/get_archive-<version>.<target>.zip, built from dist/<target>/ (also used by web-ext lint and the e2e test)
 //
-// The repository can be loaded without a build, a build only keeps the files that the add-on needs.
+// manifest.json in the repository works in both browsers. A build only keeps the files that one browser needs,
+// and removes the manifest keys and permissions of the other browser.
 "use strict";
 const fs = require("fs");
 const path = require("path");
@@ -16,12 +17,33 @@ const COMMON_FILES = [
 	"src/background/background.js", "src/content/keyutils.js", "src/content/getarchive.js"
 ];
 
+// Chrome: the service worker has no clipboard, an offscreen document does that
+const CHROME_PERMISSIONS = ["offscreen"];
+
 const TARGETS = {
 	firefox: {
 		files: [],
-		manifest: () => {}
+		manifest: (manifest) => {
+			delete manifest.background.service_worker;
+			delete manifest.minimum_chrome_version;
+			manifest.permissions = manifest.permissions.filter((permission) => !CHROME_PERMISSIONS.includes(permission));
+		}
+	},
+	chrome: {
+		files: ["offscreen.html", "src/background/chrome-sw.js", "src/background/offscreen-clipboard.js", "src/background/offscreen.js"],
+		manifest: (manifest) => {
+			delete manifest.background.scripts;
+			delete manifest.browser_specific_settings;
+			delete manifest.action.theme_icons;
+		}
 	}
 };
+
+function buildManifest(target){
+	let manifest = readJson("manifest.json");
+	TARGETS[target].manifest(manifest);
+	return manifest;
+}
 
 function readJson(file){
 	return JSON.parse(fs.readFileSync(path.join(ROOT, file), "utf8"));
@@ -121,8 +143,7 @@ function build(target){
 
 	for(let file of COMMON_FILES.concat(TARGETS[target].files)) copy(file, outDir);
 
-	let manifest = readJson("manifest.json");
-	TARGETS[target].manifest(manifest);
+	let manifest = buildManifest(target);
 	fs.writeFileSync(path.join(outDir, "manifest.json"), JSON.stringify(manifest, null, "\t") + "\n");
 
 	console.log("Built Get Archive " + manifest.version + " for " + target + ": " + path.relative(ROOT, outDir));
@@ -132,7 +153,11 @@ function build(target){
 	console.log("  " + path.relative(ROOT, zipFile));
 }
 
-let args = process.argv.slice(2);
-let targets = args.filter((arg) => TARGETS[arg]);
-if(targets.length == 0) targets = Object.keys(TARGETS);
-for(let target of targets) build(target);
+if(require.main === module){
+	let args = process.argv.slice(2);
+	let targets = args.filter((arg) => TARGETS[arg]);
+	if(targets.length == 0) targets = Object.keys(TARGETS);
+	for(let target of targets) build(target);
+}
+
+module.exports = { COMMON_FILES, TARGETS, buildManifest };

@@ -1,3 +1,5 @@
+globalThis.browser = globalThis.browser || globalThis.chrome;
+
 (function(root){
 	"use strict";
 
@@ -184,7 +186,11 @@
 	}
 
 	function copyText(text){
-		return navigator.clipboard.writeText(text).then(() => true, () => false);
+		try {
+			return navigator.clipboard.writeText(text).then(() => true, () => false);
+		} catch(error){
+			return Promise.resolve(false); // no navigator.clipboard on http pages
+		}
 	}
 
 	function readClipboard(){
@@ -192,7 +198,11 @@
 			if(typeof text == "string"){
 				return text;
 			}
-			return navigator.clipboard.readText().catch(() => null);
+			try {
+				return navigator.clipboard.readText().catch(() => null);
+			} catch(error){
+				return null;
+			}
 		});
 	}
 
@@ -305,20 +315,30 @@
 		}
 	}
 
-	browser.runtime.onMessage.addListener((message) => {
+	function answerMessage(message){
 		switch(message && message.type){
 			case "getPageInfo":
-				return Promise.resolve(getPageInfo());
+				return getPageInfo();
 			case "getSelectionLinks":
-				return Promise.resolve(getSelectionLinks());
+				return getSelectionLinks();
 			case "getArchiveTodayListing":
-				return Promise.resolve(getArchiveTodayListing());
+				return getArchiveTodayListing();
 			case "getLongLink":
-				return Promise.resolve(getLongLink());
+				return getLongLink();
 			case "copy":
 				return copyText(message.text);
 		}
 		return undefined;
+	}
+
+	// Answers with sendResponse: Chrome ignores a returned Promise
+	browser.runtime.onMessage.addListener((message, sender, sendResponse) => {
+		let answer = answerMessage(message);
+		if(answer === undefined){
+			return undefined;
+		}
+		Promise.resolve(answer).then(sendResponse, () => sendResponse(null));
+		return true;
 	});
 
 	browser.storage.onChanged.addListener((changes, area) => {

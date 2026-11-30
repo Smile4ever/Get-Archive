@@ -4,6 +4,8 @@ Get Archive opens an archived copy of a webpage from the [Wayback Machine](https
 
 [Download for Firefox][] (Firefox 140 or newer).
 
+Chrome, Edge and other Chromium-based browsers (version 121 or newer): download `get_archive-<version>.chrome.zip` from [Releases](https://github.com/Smile4ever/Get-Archive/releases), unzip it, open `chrome://extensions`, turn on Developer mode and click Load unpacked → the unzipped folder. See [Browser support](docs/browser-support.md) for the differences with Firefox.
+
 [Download for Firefox]: https://addons.mozilla.org/en-US/firefox/addon/get-archive/
 
 ![The options page of Get Archive](images/options.png)
@@ -36,7 +38,7 @@ All shortcuts are off after a new install: turn off **Disable all shortcuts** on
 | Pause | In a text field: paste the URL from the clipboard. On nl.wikipedia.org an archived URL becomes `\|archiefurl=… \|archiefdatum=… \|dodeurl=ja`, another URL becomes `<!-- Actuele link: … -->`. |
 | Alt+L | Find the pages of nl.wikipedia.org that link to the current page (Special:LinkSearch) |
 
-The keys 3, 4, 5, g, c and x work when no text is selected and no text field has focus. Shortcuts don't work on pages of Firefox itself (like error pages and about: pages) and on addons.mozilla.org.
+The keys 3, 4, 5, g, c and x work when no text is selected and no text field has focus. Shortcuts don't work on pages of the browser itself (like error pages, about: and chrome:// pages), on addons.mozilla.org and on the Chrome Web Store.
 
 ## Privacy
 
@@ -56,15 +58,16 @@ The options page has the tabs Preferences, Shortcuts and Appearance. Changes are
 
 Shortcuts: see [Keyboard shortcuts](#keyboard-shortcuts). A shortcut needs a modifier key (Ctrl, Alt, Shift or Meta) and one key, for example Ctrl+3 or Alt+Shift+A; leave a field empty to use no shortcut. With **Not in text fields** (on by default), Ctrl+C in a text field always copies as usual.
 
-Appearance: the **icon theme** of the toolbar button and the notifications. By default the icons follow the theme of the browser.
+Appearance: the **icon theme** of the toolbar button and the notifications. By default the icons follow the theme of the browser (in Chrome: always dark icons, see [Browser support](docs/browser-support.md)).
 
 ## Documentation
 
+* [Browser support](docs/browser-support.md): Firefox and Chrome
 * [Architecture](docs/architecture.md): how Get Archive works
 * [Development](docs/development.md): build, test and release
 
 ## History
 
-Get Archive started in 2015 as a XUL add-on (its code is in [firefoxaddons](https://github.com/Smile4ever/firefoxaddons/tree/master/GetArchive-xul)). Version 3.0 (2017) was a WebExtension, and version 2026.11.30 uses Manifest V3. See the [changelog](CHANGELOG.md).
+Get Archive started in 2015 as a XUL add-on (its code is in [firefoxaddons](https://github.com/Smile4ever/firefoxaddons/tree/master/GetArchive-xul)). Version 3.0 (2017) was a WebExtension, version 2026.11.30 uses Manifest V3, and 2026.11.30.1 added the Chrome version. See the [changelog](CHANGELOG.md).
 
 Automatic retrieval was based on [Error 404 Wayback Machine](https://addons.mozilla.org/en-US/firefox/addon/error-404-wayback-machine/) (AGPL-3).

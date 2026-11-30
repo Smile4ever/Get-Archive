@@ -8,6 +8,7 @@ const vm = require("vm");
 const { ROOT } = require("./helpers.js");
 
 const SCRIPTS = JSON.parse(fs.readFileSync(path.join(ROOT, "manifest.json"), "utf8")).background.scripts;
+const SERVICE_WORKER = JSON.parse(fs.readFileSync(path.join(ROOT, "manifest.json"), "utf8")).background.service_worker;
 const EXTENSION_ID = "getarchive@hugsmile.eu";
 
 function event(){
@@ -20,7 +21,9 @@ function event(){
 	};
 }
 
-function createBrowser(initialStorage){
+// A fake Firefox, or a fake Chrome with { chrome: true }: no theme_icons, menu icons, tab menus, event filters or clipboard in the background
+function createBrowser(initialStorage, options){
+	let chrome = options != null && options.chrome === true;
 	let local = Object.assign({}, initialStorage);
 	let session = {};
 	let onChanged = event();
@@ -53,6 +56,10 @@ function createBrowser(initialStorage){
 		removed: [],
 		shown: [],
 		clipboard: [],
+		// Text that the clipboard API reads
+		clipboardText: "https://example.com/clipboard",
+		icons: [],
+		offscreenDocuments: 0,
 		visited: [],
 		searches: [],
 		// Answers of the content script: (tabId, request) => answer
@@ -61,7 +68,7 @@ function createBrowser(initialStorage){
 			id: EXTENSION_ID,
 			lastError: null,
 			getManifest: () => ({ version: "2026.11.30" }),
-			getURL: (file) => "moz-extension://test/" + file,
+			getURL: (file) => (chrome ? "chrome-extension://test/" : "moz-extension://test/") + file,
 			onMessage: event(), onStartup: event(), onInstalled: event()
 		},
 		i18n: {
@@ -69,11 +76,14 @@ function createBrowser(initialStorage){
 			getUILanguage: () => "en-US"
 		},
 		storage: { local: area(local, "local"), session: area(session, "session"), onChanged: onChanged },
-		action: { setIcon: async () => {}, enable: async () => {}, disable: async () => {}, onClicked: event() },
+		action: { setIcon: async (details) => { browser.icons.push(details.path); }, enable: async () => {}, disable: async () => {}, onClicked: event() },
 		contextMenus: {
 			onClicked: event(),
 			removeAll: async () => { browser.menus.length = 0; },
 			create: (properties, callback) => {
+				if(chrome && (properties.icons != null || properties.contexts.includes("tab"))){
+					throw new TypeError("Error in invocation of contextMenus.create");
+				}
 				browser.runtime.lastError = browser.menus.some((menu) => menu.id == properties.id) ? { message: "duplicate id" } : null;
 				if(browser.runtime.lastError == null) browser.menus.push(properties);
 				if(callback) callback();
@@ -84,6 +94,7 @@ function createBrowser(initialStorage){
 			onUpdated: event(), onRemoved: event(),
 			create: async (properties) => { let tab = Object.assign({ id: nextTabId++ }, properties); browser.created.push(properties); return tab; },
 			update: async (tabId, properties) => { browser.updated.push([tabId, properties.url]); return { id: tabId, url: properties.url }; },
+			get: async (tabId) => ({ id: tabId, status: "loading", url: "about:blank" }),
 			remove: async (tabId) => { browser.removed.push(tabId); },
 			sendMessage: async (tabId, request) => browser.contentScript(tabId, request)
 		},
@@ -92,31 +103,79 @@ function createBrowser(initialStorage){
 			clear: async () => true
 		},
 		history: { addUrl: async (details) => { browser.visited.push(details.url); } },
-		search: { search: async (details) => { browser.searches.push(details); } },
+		search: { query: async (details) => { browser.searches.push(details); } },
 		webRequest: { onCompleted: event(), onErrorOccurred: event() }
 	};
+	if(chrome){
+		let onUpdated = browser.tabs.onUpdated;
+		let addListener = onUpdated.addListener;
+		onUpdated.addListener = (fn, filter) => {
+			if(filter !== undefined) throw new TypeError("This event does not support filters");
+			addListener(fn);
+		};
+		// The offscreen document (src/background/offscreen.js) answers messages with target "offscreen"
+		browser.offscreen = {
+			createDocument: async (details) => {
+				assert.strictEqual(details.url, "offscreen.html");
+				if(browser.offscreenDocuments > 0) throw new Error("Only a single offscreen document may be created.");
+				browser.offscreenDocuments++;
+			},
+			closeDocument: async () => {
+				if(browser.offscreenDocuments == 0) throw new Error("No current offscreen document.");
+				browser.offscreenDocuments--;
+			}
+		};
+		browser.runtime.sendMessage = async (request) => {
+			assert.strictEqual(browser.offscreenDocuments, 1, "the offscreen document is open");
+			assert.strictEqual(request.target, "offscreen");
+			if(request.type == "copy"){
+				browser.clipboard.push(request.text);
+				return true;
+			}
+			return request.type == "paste" ? browser.clipboardText : null;
+		};
+	} else {
+		browser.runtime.getBrowserInfo = async () => ({ name: "Firefox" });
+	}
 	return browser;
 }
 
 function loadBackground(browser){
 	let context = {
-		browser: browser,
 		console: console,
 		URL: URL,
 		Date: Date,
 		setTimeout: setTimeout,
-		clearTimeout: clearTimeout,
-		navigator: {
-			clipboard: {
-				writeText: async (text) => { browser.clipboard.push(text); },
-				readText: async () => "https://example.com/clipboard"
-			}
-		}
+		clearTimeout: clearTimeout
 	};
 	context.globalThis = context;
 	vm.createContext(context);
-	for(let script of SCRIPTS) vm.runInContext(fs.readFileSync(path.join(ROOT, script), "utf8"), context, { filename: script });
+	let run = (script) => vm.runInContext(fs.readFileSync(path.join(ROOT, script), "utf8"), context, { filename: script });
+	if(browser.offscreen != null){
+		// Chrome: a service worker without navigator.clipboard, that loads the scripts with importScripts()
+		context.chrome = browser;
+		context.navigator = {};
+		context.importScripts = (...scripts) => scripts.forEach((script) => run(path.posix.join(path.posix.dirname(SERVICE_WORKER), script)));
+		run(SERVICE_WORKER);
+	} else {
+		context.browser = browser;
+		context.navigator = {
+			clipboard: {
+				writeText: async (text) => { browser.clipboard.push(text); },
+				readText: async () => browser.clipboardText
+			}
+		};
+		for(let script of SCRIPTS) run(script);
+	}
 	return context;
+}
+
+// Sends a message like a content script does: the answer comes through sendResponse
+function ask(browser, request, sender){
+	return new Promise((resolve) => {
+		let keepOpen = browser.runtime.onMessage.listeners[0](request, sender, resolve);
+		if(keepOpen !== true) resolve(undefined);
+	});
 }
 
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms || 20));
@@ -124,12 +183,14 @@ const plain = (value) => JSON.parse(JSON.stringify(value));
 const tab = (url, id) => ({ id: id || 1, index: 0, windowId: 1, url: url });
 const failed = (url, tabId, statusCode) => ({ url: url, tabId: tabId || 1, method: "GET", type: "main_frame", statusCode: statusCode || 404, responseHeaders: [] });
 
-test("the listeners are registered synchronously", () => {
-	let browser = createBrowser();
-	loadBackground(browser);
-	for(let listeners of [browser.runtime.onInstalled, browser.runtime.onStartup, browser.runtime.onMessage, browser.contextMenus.onClicked,
-		browser.action.onClicked, browser.tabs.onUpdated, browser.tabs.onRemoved, browser.webRequest.onCompleted, browser.webRequest.onErrorOccurred, browser.storage.onChanged]){
-		assert.strictEqual(listeners.listeners.length, 1);
+test("the listeners are registered synchronously, in Firefox and Chrome", () => {
+	for(let chrome of [false, true]){
+		let browser = createBrowser({}, { chrome: chrome });
+		loadBackground(browser);
+		for(let listeners of [browser.runtime.onInstalled, browser.runtime.onStartup, browser.runtime.onMessage, browser.contextMenus.onClicked,
+			browser.action.onClicked, browser.tabs.onUpdated, browser.tabs.onRemoved, browser.webRequest.onCompleted, browser.webRequest.onErrorOccurred, browser.storage.onChanged]){
+			assert.strictEqual(listeners.listeners.length, 1);
+		}
 	}
 });
 
@@ -260,6 +321,38 @@ test("the toolbar button opens the archive next to the tab and copies the snapsh
 	assert.strictEqual(browser.clipboard.length, 1, "copied once");
 });
 
+test("a snapshot that loads before it was marked is copied", async () => {
+	let dead = "https://example.com/gone";
+	let snapshot = "https://web.archive.org/web/20190102030405/https://example.com/gone";
+	let browser = createBrowser();
+	loadBackground(browser);
+	browser.contentScript = (tabId, request) => request.type == "getPageInfo" ? { invalid: false } : null;
+
+	// Same tab: the dead page finishes loading and the snapshot loads before tabs.update() answers
+	let update = browser.tabs.update;
+	browser.tabs.update = async (tabId, properties) => {
+		browser.tabs.onUpdated.fire(1, { status: "complete" }, tab(dead));
+		await wait();
+		browser.tabs.onUpdated.fire(1, { status: "loading", url: snapshot }, tab(snapshot));
+		browser.tabs.onUpdated.fire(1, { status: "complete" }, tab(snapshot));
+		await wait();
+		return update(tabId, properties);
+	};
+	browser.webRequest.onCompleted.fire(failed(dead));
+	await wait(100);
+	assert.deepStrictEqual(browser.clipboard, [snapshot]);
+	assert.deepStrictEqual(plain(browser.sessionData.pendingTabs), {});
+
+	// New tab: it has loaded when tabs.create() answers
+	browser.tabs.get = async (tabId) => Object.assign(tab(snapshot, tabId), { status: "complete" });
+	browser.action.onClicked.fire(tab("https://example.com/page", 7));
+	await wait();
+	browser.tabs.onUpdated.fire(100, { status: "complete" }, tab(snapshot, 100));
+	await wait();
+	assert.deepStrictEqual(browser.clipboard, [snapshot, snapshot], "copied once");
+	assert.deepStrictEqual(plain(browser.sessionData.pendingTabs), {});
+});
+
 test("a dead page or an archive page is replaced, a page that loads is not", async () => {
 	let browser = createBrowser();
 	loadBackground(browser);
@@ -332,20 +425,19 @@ test("archive.today: no snapshots", async () => {
 test("messages of the content script", async () => {
 	let browser = createBrowser();
 	loadBackground(browser);
-	let listener = browser.runtime.onMessage.listeners[0];
 	let sender = { id: EXTENSION_ID, tab: tab("https://web.archive.org/web/20190102030405/https://example.com/") };
 
-	assert.strictEqual(listener({ type: "copyPageUrl" }, { id: "evil@example.com", tab: sender.tab }), undefined, "only messages of Get Archive");
-	assert.strictEqual(listener({ type: "copyPageUrl" }, { id: EXTENSION_ID }), undefined, "only messages of a tab");
+	assert.strictEqual(browser.runtime.onMessage.listeners[0]({ type: "copyPageUrl" }, { id: "evil@example.com", tab: sender.tab }, () => {}), undefined, "only messages of Get Archive");
+	assert.strictEqual(browser.runtime.onMessage.listeners[0]({ type: "copyPageUrl" }, { id: EXTENSION_ID }, () => {}), undefined, "only messages of a tab");
 
-	assert.strictEqual(await listener({ type: "copyPageUrl", close: true }, sender), true);
+	assert.strictEqual(await ask(browser, { type: "copyPageUrl", close: true }, sender), true);
 	assert.deepStrictEqual(browser.clipboard, [sender.tab.url]);
 	assert.deepStrictEqual(browser.removed, [1]);
-	assert.strictEqual(await listener({ type: "readClipboard" }, sender), "https://example.com/clipboard");
-	assert.strictEqual(await listener({ type: "copyPageUrl" }, { id: EXTENSION_ID, tab: tab("about:blank") }), false);
+	assert.strictEqual(await ask(browser, { type: "readClipboard" }, sender), "https://example.com/clipboard");
+	assert.strictEqual(await ask(browser, { type: "copyPageUrl" }, { id: EXTENSION_ID, tab: tab("about:blank") }), false);
 
-	await listener({ type: "openArchive", service: "archive.org", url: "https://example.com/selected" }, { id: EXTENSION_ID, tab: tab("https://example.com/") });
-	assert.strictEqual(await listener({ type: "openArchive", service: "webcache.googleusercontent.com" }, sender), null);
+	await ask(browser, { type: "openArchive", service: "archive.org", url: "https://example.com/selected" }, { id: EXTENSION_ID, tab: tab("https://example.com/") });
+	assert.strictEqual(await ask(browser, { type: "openArchive", service: "webcache.googleusercontent.com" }, sender), null);
 	assert.deepStrictEqual(browser.created.map((created) => created.url), ["https://web.archive.org/web/2005/https://example.com/selected"]);
 });
 
@@ -354,7 +446,7 @@ test("search: with the default search engine or a search engine of the preferenc
 	let context = loadBackground(browser);
 	browser.contextMenus.onClicked.fire({ menuItemId: "search", selectionText: "dead link" }, tab("https://example.com/"));
 	await wait();
-	assert.deepStrictEqual(plain(browser.searches), [{ query: "dead link", tabId: 1 }]);
+	assert.deepStrictEqual(plain(browser.searches), [{ text: "dead link", tabId: 1 }]);
 
 	await browser.storage.local.set({ getarchive_search_engine: "duckduckgo" });
 	await wait();
@@ -362,4 +454,87 @@ test("search: with the default search engine or a search engine of the preferenc
 	browser.contextMenus.onClicked.fire({ menuItemId: "search", linkUrl: "https://example.com/files/report.pdf" }, tab("https://example.com/"));
 	await wait();
 	assert.deepStrictEqual(browser.updated, [[1, "https://duckduckgo.com/?q=site%3Aexample.com%20report.pdf"]]);
+});
+
+test("Chrome: menus without icons and tab menu, the dark icon for the browser theme", async () => {
+	let browser = createBrowser({}, { chrome: true });
+	loadBackground(browser);
+	browser.runtime.onInstalled.fire({ reason: "install" });
+	await wait();
+	assert.deepStrictEqual(browser.menus.map((menu) => menu.id), [
+		"get:archive.org", "get:archive.is", "separator", "search", "save:archive.org", "save:archive.is",
+		"action:archive.org", "action:archive.is", "action:webcitation.org"
+	]);
+	assert.ok(browser.menus.every((menu) => menu.icons == null && !menu.contexts.includes("tab")));
+	assert.deepStrictEqual(browser.icons, ["/icons/dark/getarchive-64.png"]);
+
+	await browser.storage.local.set({ getarchive_icon_theme: "light" });
+	await wait();
+	assert.deepStrictEqual(browser.icons.slice(1), ["/icons/light/getarchive-64.png"]);
+});
+
+test("Firefox: menus with icons and tab menu, theme_icons for the browser theme", async () => {
+	let browser = createBrowser();
+	loadBackground(browser);
+	browser.runtime.onInstalled.fire({ reason: "install" });
+	await wait();
+	assert.ok(browser.menus.filter((menu) => menu.id != "separator").every((menu) => menu.icons != null));
+	assert.ok(browser.menus.find((menu) => menu.id == "get:archive.org").contexts.includes("tab"));
+	assert.deepStrictEqual(browser.icons, [null]);
+});
+
+test("Chrome: the clipboard through an offscreen document", async () => {
+	let browser = createBrowser({}, { chrome: true });
+	let context = loadBackground(browser);
+	let sender = { id: EXTENSION_ID, tab: tab("https://web.archive.org/web/20190102030405/https://example.com/") };
+
+	assert.strictEqual(await ask(browser, { type: "copyPageUrl" }, sender), true);
+	assert.deepStrictEqual(browser.clipboard, [sender.tab.url]);
+	assert.strictEqual(await ask(browser, { type: "readClipboard" }, sender), "https://example.com/clipboard");
+	assert.strictEqual(browser.offscreenDocuments, 0, "closed again");
+
+	// At the same time: one after another, so there is only one offscreen document
+	let answers = await Promise.all([
+		ask(browser, { type: "readClipboard" }, sender),
+		context.GetArchive.background.copyTabUrl(tab("https://archive.is/20120530154426/https://example.com/")),
+		ask(browser, { type: "readClipboard" }, sender)
+	]);
+	assert.deepStrictEqual(answers, ["https://example.com/clipboard", true, "https://example.com/clipboard"]);
+	assert.strictEqual(browser.offscreenDocuments, 0);
+
+	// An offscreen document that is still open (the service worker stopped) is used and closed
+	browser.offscreenDocuments = 1;
+	browser.clipboardText = "https://example.com/other";
+	assert.strictEqual(await ask(browser, { type: "readClipboard" }, sender), "https://example.com/other");
+	assert.strictEqual(browser.offscreenDocuments, 0);
+});
+
+test("Chrome: copying falls back to the page when the offscreen document fails", async () => {
+	let browser = createBrowser({}, { chrome: true });
+	loadBackground(browser);
+	browser.runtime.sendMessage = async () => { throw new Error("Could not establish connection"); };
+	let copied = [];
+	browser.contentScript = (tabId, request) => {
+		if(request.type == "copy"){
+			copied.push(request.text);
+			return true;
+		}
+		return null;
+	};
+	let sender = { id: EXTENSION_ID, tab: tab("https://web.archive.org/web/20190102030405/https://example.com/") };
+	assert.strictEqual(await ask(browser, { type: "copyPageUrl" }, sender), true);
+	assert.deepStrictEqual(copied, [sender.tab.url]);
+	assert.strictEqual(await ask(browser, { type: "readClipboard" }, sender), null);
+	assert.strictEqual(browser.offscreenDocuments, 0);
+});
+
+test("Chrome: network errors forward a dead page", async () => {
+	let browser = createBrowser({}, { chrome: true });
+	loadBackground(browser);
+	let details = (error, tabId) => ({ url: "https://dead.example.com/", tabId: tabId, method: "GET", type: "main_frame", error: error });
+	browser.webRequest.onErrorOccurred.fire(details("net::ERR_NAME_NOT_RESOLVED", 1));
+	browser.webRequest.onErrorOccurred.fire(details("net::ERR_ABORTED", 2));
+	browser.webRequest.onErrorOccurred.fire(details("net::ERR_CERT_DATE_INVALID", 3));
+	await wait();
+	assert.deepStrictEqual(browser.updated, [[1, "https://web.archive.org/web/2005/https://dead.example.com/"]]);
 });

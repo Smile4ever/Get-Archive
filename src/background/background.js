@@ -8,7 +8,9 @@ globalThis.browser = globalThis.browser || globalThis.chrome;
 	const services = GetArchive.services;
 	const { migrate, upgrade } = GetArchive.migrate;
 
-	const MENU_CONTEXTS = ["audio", "editable", "frame", "image", "link", "page", "selection", "tab", "video"];
+	// Chrome has no icons in menus, no context menu on tabs, no theme_icons and no clipboard in the background (a service worker)
+	const FIREFOX = typeof browser.runtime.getBrowserInfo == "function";
+	const MENU_CONTEXTS = ["audio", "editable", "frame", "image", "link", "page", "selection", "tab", "video"].filter((context) => FIREFOX || context != "tab");
 	const PENDING_KEY = "pendingTabs";
 	const RETRIEVED_KEY = "retrievedTabs";
 	// A tab opened by Get Archive copies the archive URL when it finishes loading, unless that takes longer than this
@@ -86,7 +88,8 @@ globalThis.browser = globalThis.browser || globalThis.chrome;
 			case "light_notifdark":
 				return ICON_LIGHT;
 			default:
-				return null; // theme_icons of the manifest follow the browser theme
+				// Firefox: theme_icons of the manifest follow the browser theme. Chrome: the service worker can't see the theme.
+				return FIREFOX ? null : ICON_DARK;
 		}
 	}
 
@@ -104,7 +107,12 @@ globalThis.browser = globalThis.browser || globalThis.chrome;
 	}
 
 	function updateToolbarIcon(){
-		return callAction("setIcon", { path: toolbarIcon() });
+		if(browser.action == null || typeof browser.action.setIcon != "function"){
+			return Promise.resolve();
+		}
+		let icon = toolbarIcon();
+		// Absolute: Chrome resolves a relative path from the service worker (src/background/)
+		return Promise.resolve(browser.action.setIcon({ path: icon && "/" + icon })).catch((error) => console.error("Get Archive:", error));
 	}
 
 	function updateActionForTab(tabId, url){
@@ -151,12 +159,20 @@ globalThis.browser = globalThis.browser || globalThis.chrome;
 		}
 	}
 
-	function createMenu(properties){
+	function createMenu(properties, icon){
+		if(icon && FIREFOX){
+			properties.icons = { "16": icon };
+		}
 		return new Promise((resolve) => {
-			browser.contextMenus.create(properties, () => {
-				// Reading lastError marks it as handled
-				resolve(browser.runtime.lastError == null);
-			});
+			try {
+				browser.contextMenus.create(properties, () => {
+					// Reading lastError marks it as handled
+					resolve(browser.runtime.lastError == null);
+				});
+			} catch(error){
+				console.error("Get Archive:", error);
+				resolve(false);
+			}
 		});
 	}
 
@@ -167,22 +183,22 @@ globalThis.browser = globalThis.browser || globalThis.chrome;
 		let menus = getServiceMenus();
 		for(let menu of menus){
 			if(prefs[menu.pref]){
-				await createMenu({ id: "get:" + menu.service, title: menu.get, contexts: MENU_CONTEXTS, icons: { "16": services.SERVICES[menu.service].icon } });
+				await createMenu({ id: "get:" + menu.service, title: menu.get, contexts: MENU_CONTEXTS }, services.SERVICES[menu.service].icon);
 			}
 		}
 
 		await createMenu({ id: "separator", type: "separator", contexts: MENU_CONTEXTS });
 		let search = getSearchMenu();
-		await createMenu({ id: "search", title: search.title, contexts: MENU_CONTEXTS, icons: { "16": search.icon } });
+		await createMenu({ id: "search", title: search.title, contexts: MENU_CONTEXTS }, search.icon);
 
 		for(let menu of menus){
 			if(menu.save != null){
-				await createMenu({ id: "save:" + menu.service, title: menu.save, contexts: MENU_CONTEXTS, icons: { "16": services.SERVICES[menu.service].icon } });
+				await createMenu({ id: "save:" + menu.service, title: menu.save, contexts: MENU_CONTEXTS }, services.SERVICES[menu.service].icon);
 			}
 		}
 
 		for(let menu of menus){
-			await createMenu({ id: "action:" + menu.service, title: menu.get, contexts: ["action"], icons: { "16": services.SERVICES[menu.service].icon } });
+			await createMenu({ id: "action:" + menu.service, title: menu.get, contexts: ["action"] }, services.SERVICES[menu.service].icon);
 		}
 	}
 
@@ -223,9 +239,10 @@ globalThis.browser = globalThis.browser || globalThis.chrome;
 		return next;
 	}
 
-	function markPending(tabId){
+	// "from" is the page that the tab leaves: until the tab reaches the archive, the events of that page don't count
+	function markPending(tabId, from){
 		return updateSessionMap(PENDING_KEY, (map) => {
-			map[tabId] = Date.now();
+			map[tabId] = { time: Date.now(), from: from || null };
 		});
 	}
 
@@ -235,23 +252,37 @@ globalThis.browser = globalThis.browser || globalThis.chrome;
 		});
 	}
 
-	async function openTab(url, tab, options){
-		let opened;
-		if(options.newTab || tab == null || tab.id == null || tab.id < 0){
-			let properties = { url: url, active: options.active !== false };
-			if(tab != null && tab.id != null && tab.id >= 0){
-				properties.windowId = tab.windowId;
-				if(prefs.getarchive_related_tabs){
-					properties.openerTabId = tab.id;
-					properties.index = tab.index + 1 + (options.offset || 0);
-				}
-			}
-			opened = await browser.tabs.create(properties);
-		} else {
-			opened = await browser.tabs.update(tab.id, { url: url });
+	// Marked before it navigates: a fast archive can finish loading before tabs.update() answers
+	async function updateTracked(tabId, url, from){
+		await markPending(tabId, from);
+		try {
+			return await browser.tabs.update(tabId, { url: url });
+		} catch(error){
+			await clearPending(tabId);
+			throw error;
 		}
+	}
+
+	async function openTab(url, tab, options){
+		if(!options.newTab && tab != null && tab.id != null && tab.id >= 0){
+			return options.track ? updateTracked(tab.id, url, tab.url) : browser.tabs.update(tab.id, { url: url });
+		}
+		let properties = { url: url, active: options.active !== false };
+		if(tab != null && tab.id != null && tab.id >= 0){
+			properties.windowId = tab.windowId;
+			if(prefs.getarchive_related_tabs){
+				properties.openerTabId = tab.id;
+				properties.index = tab.index + 1 + (options.offset || 0);
+			}
+		}
+		let opened = await browser.tabs.create(properties);
 		if(options.track && opened != null){
-			await markPending(opened.id);
+			await markPending(opened.id, null);
+			// The new tab can finish loading before it was marked
+			let current = await Promise.resolve().then(() => browser.tabs.get(opened.id)).catch(() => null);
+			if(current != null && current.status == "complete"){
+				await onTabUpdated(opened.id, { status: "complete" }, current);
+			}
 		}
 		return opened;
 	}
@@ -336,22 +367,40 @@ globalThis.browser = globalThis.browser || globalThis.chrome;
 
 		if(prefs.getarchive_search_engine == "auto"){
 			if(result.newTab){
-				return browser.search.search({ query: result.query, disposition: "NEW_TAB" });
+				return browser.search.query({ text: result.query, disposition: "NEW_TAB" });
 			}
-			return browser.search.search({ query: result.query, tabId: tab.id });
+			return browser.search.query({ text: result.query, tabId: tab.id });
 		}
 		return openTab(services.buildSearchUrl(prefs.getarchive_search_engine, result.query), tab, { newTab: result.newTab });
 	}
 
 	/* Clipboard */
 
+	function hasClipboard(){
+		return root.navigator != null && root.navigator.clipboard != null;
+	}
+
+	// Firefox: navigator.clipboard. Chrome: an offscreen document (offscreen-clipboard.js). Otherwise the page copies it.
 	async function writeClipboard(text, tabId){
-		try {
-			await root.navigator.clipboard.writeText(text);
+		if(hasClipboard()){
+			try {
+				await root.navigator.clipboard.writeText(text);
+				return true;
+			} catch(error){
+				// copy from the page instead
+			}
+		} else if(GetArchive.offscreenClipboard != null && await GetArchive.offscreenClipboard.copy(text)){
 			return true;
-		} catch(error){
-			return (await sendToTab(tabId, { type: "copy", text: text })) === true;
 		}
+		return (await sendToTab(tabId, { type: "copy", text: text })) === true;
+	}
+
+	async function readClipboard(){
+		if(hasClipboard()){
+			let text = await root.navigator.clipboard.readText().catch(() => null);
+			return typeof text == "string" ? text : null;
+		}
+		return GetArchive.offscreenClipboard != null ? GetArchive.offscreenClipboard.paste() : null;
 	}
 
 	async function getUrlToCopy(tab){
@@ -434,10 +483,12 @@ globalThis.browser = globalThis.browser || globalThis.chrome;
 				return copied;
 			}
 			case "readClipboard":
-				return root.navigator.clipboard.readText().catch(() => null);
+				return readClipboard();
 		}
 		return null;
 	}
+
+	const loadingTabs = new Set();
 
 	async function onTabUpdated(tabId, changeInfo, tab){
 		if(changeInfo.url != null || changeInfo.status == "loading"){
@@ -449,7 +500,7 @@ globalThis.browser = globalThis.browser || globalThis.chrome;
 				await updateSessionMap(RETRIEVED_KEY, (map) => delete map[tabId]);
 			}
 		}
-		if(changeInfo.status != "complete"){
+		if(changeInfo.status != "complete" && changeInfo.url == null){
 			return;
 		}
 
@@ -457,10 +508,40 @@ globalThis.browser = globalThis.browser || globalThis.chrome;
 		if(pending == null){
 			return;
 		}
-		if(Date.now() - pending > PENDING_TIMEOUT || !services.isArchiveUrl(tab.url)){
+		if(typeof pending != "object" || Date.now() - pending.time > PENDING_TIMEOUT){
 			return clearPending(tabId);
 		}
+		if(!services.isArchiveUrl(tab.url)){
+			// The page that the tab leaves, or about:blank before the archive
+			if((pending.from != null && tab.url == pending.from) || !services.isHttpUrl(tab.url)){
+				return;
+			}
+			return clearPending(tabId);
+		}
+		if(pending.from != null){
+			await updateSessionMap(PENDING_KEY, (map) => {
+				if(map[tabId] != null) map[tabId].from = null;
+			});
+		}
+		if(changeInfo.status != "complete"){
+			return;
+		}
 
+		// openTab() catches up with a new tab that loaded before it was marked, so this can run twice for the same page
+		let key = tabId + " " + tab.url;
+		if(loadingTabs.has(key)){
+			return;
+		}
+		loadingTabs.add(key);
+		try {
+			await onArchiveLoaded(tab);
+		} finally {
+			loadingTabs.delete(key);
+		}
+	}
+
+	async function onArchiveLoaded(tab){
+		let tabId = tab.id;
 		await ensureState();
 		if(services.isArchiveTodayListingUrl(tab.url)){
 			if(!prefs.getarchive_automatic_forward){
@@ -505,8 +586,7 @@ globalThis.browser = globalThis.browser || globalThis.chrome;
 		}
 		notify("retrieval", message("notify_load_failed_auto", [reason]) + text, null, NOTIFY_RETRIEVAL_TIMEOUT);
 		let archiveUrl = services.buildArchiveUrl(prefs.getarchive_default_archive_service, details.url);
-		await browser.tabs.update(details.tabId, { url: archiveUrl });
-		await markPending(details.tabId);
+		await updateTracked(details.tabId, archiveUrl, details.url);
 	}
 
 	async function onInstalled(details){
@@ -537,14 +617,24 @@ globalThis.browser = globalThis.browser || globalThis.chrome;
 		browser.action.onClicked.addListener((tab) => run(onActionClicked(tab)));
 	}
 
-	browser.runtime.onMessage.addListener((request, sender) => {
+	// Answers with sendResponse: Chrome ignores a returned Promise
+	browser.runtime.onMessage.addListener((request, sender, sendResponse) => {
 		if(request == null || typeof request.type != "string" || sender.tab == null || sender.id != browser.runtime.id){
 			return undefined;
 		}
-		return onMessage(request, sender.tab);
+		onMessage(request, sender.tab).then(sendResponse, (error) => {
+			console.error("Get Archive:", error);
+			sendResponse(null);
+		});
+		return true;
 	});
 
-	browser.tabs.onUpdated.addListener((tabId, changeInfo, tab) => run(onTabUpdated(tabId, changeInfo, tab)), { properties: ["status", "url"] });
+	let onUpdated = (tabId, changeInfo, tab) => run(onTabUpdated(tabId, changeInfo, tab));
+	if(FIREFOX){
+		browser.tabs.onUpdated.addListener(onUpdated, { properties: ["status", "url"] });
+	} else {
+		browser.tabs.onUpdated.addListener(onUpdated); // Chrome has no filter
+	}
 
 	browser.tabs.onRemoved.addListener((tabId) => {
 		run(updateSessionMap(PENDING_KEY, (map) => delete map[tabId]).then(() => updateSessionMap(RETRIEVED_KEY, (map) => delete map[tabId])));

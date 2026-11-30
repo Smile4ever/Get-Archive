@@ -34,8 +34,13 @@
 	// HTTP status codes of a main frame that mean "this page is (probably) gone", see automatic retrieval
 	const HTTP_FAIL_CODES = [404, 408, 410, 451, 500, 502, 503, 504, 509, 520, 521, 523, 524, 525, 526];
 
-	// Network errors of a main frame that mean "this site is (probably) gone". Aborted loads, certificate errors etc. are not in this list.
-	const NETWORK_FAIL_ERRORS = ["NS_ERROR_UNKNOWN_HOST", "NS_ERROR_CONNECTION_REFUSED", "NS_ERROR_NET_TIMEOUT", "NS_ERROR_NET_RESET", "NS_ERROR_NET_INTERRUPT"];
+	// Network errors of a main frame that mean "this site is (probably) gone": Firefox (NS_ERROR_*) and Chrome (net::ERR_*).
+	// Aborted loads, certificate errors, being offline etc. are not in this list.
+	const NETWORK_FAIL_ERRORS = [
+		"NS_ERROR_UNKNOWN_HOST", "NS_ERROR_CONNECTION_REFUSED", "NS_ERROR_NET_TIMEOUT", "NS_ERROR_NET_RESET", "NS_ERROR_NET_INTERRUPT",
+		"net::ERR_NAME_NOT_RESOLVED", "net::ERR_CONNECTION_REFUSED", "net::ERR_CONNECTION_TIMED_OUT", "net::ERR_TIMED_OUT",
+		"net::ERR_CONNECTION_RESET", "net::ERR_CONNECTION_CLOSED", "net::ERR_EMPTY_RESPONSE"
+	];
 
 	const ARCHIVE_TODAY_HOSTS = ["archive.is", "archive.ph", "archive.today", "archive.li", "archive.vn", "archive.fo", "archive.md"];
 
