@@ -189,7 +189,13 @@
 		"message": "Search with the default search engine"
 	},
 	"notify_copied_title": {
-		"message": "Copied URL to clipboard"
+		"message": "Copied URL ($HOST$) to clipboard",
+		"placeholders": {
+			"host": {
+				"content": "$1",
+				"example": "web.archive.org"
+			}
+		}
 	},
 	"notify_copy_failed": {
 		"message": "The URL could not be copied to the clipboard."

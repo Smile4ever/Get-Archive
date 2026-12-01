@@ -310,10 +310,10 @@ test("the toolbar button opens the archive next to the tab and copies the snapsh
 	// The redirect of the Wayback Machine to a snapshot
 	let snapshot = "https://web.archive.org/web/20190102030405/https://example.com/page";
 	browser.tabs.onUpdated.fire(100, { status: "loading", url: snapshot }, tab(snapshot, 100));
-	browser.tabs.onUpdated.fire(100, { status: "complete" }, tab(snapshot, 100));
+	browser.tabs.onUpdated.fire(100, { status: "complete" }, Object.assign(tab(snapshot, 100), { title: " Example page " }));
 	await wait();
 	assert.deepStrictEqual(browser.clipboard, [snapshot]);
-	assert.deepStrictEqual(plain(browser.shown.map((notification) => [notification.title, notification.message])), [["notify_copied_title", snapshot + "\nJanuary 2, 2019"]]);
+	assert.deepStrictEqual(plain(browser.shown.map((notification) => [notification.title, notification.message])), [["notify_copied_title:web.archive.org", "Example page\n" + snapshot + "\nJanuary 2, 2019"]]);
 	assert.deepStrictEqual(plain(browser.sessionData.pendingTabs), {});
 
 	browser.tabs.onUpdated.fire(100, { status: "complete" }, tab(snapshot, 100));
@@ -454,6 +454,23 @@ test("search: with the default search engine or a search engine of the preferenc
 	browser.contextMenus.onClicked.fire({ menuItemId: "search", linkUrl: "https://example.com/files/report.pdf" }, tab("https://example.com/"));
 	await wait();
 	assert.deepStrictEqual(browser.updated, [[1, "https://duckduckgo.com/?q=site%3Aexample.com%20report.pdf"]]);
+});
+
+test("search: on an edit page of a wiki the edit page stays open", async () => {
+	let browser = createBrowser({ getarchive_search_engine: "auto" });
+	let context = loadBackground(browser);
+	let edit = tab("https://nl.wikipedia.org/w/index.php?title=Voorbeeld&action=edit", 5);
+	browser.contextMenus.onClicked.fire({ menuItemId: "search", selectionText: "dead link" }, edit);
+	await wait();
+	assert.deepStrictEqual(plain(browser.searches), [{ text: "dead link", disposition: "NEW_TAB" }]);
+
+	await browser.storage.local.set({ getarchive_search_engine: "duckduckgo" });
+	await wait();
+	assert.strictEqual(context.GetArchive.background.getState().getarchive_search_engine, "duckduckgo");
+	browser.contextMenus.onClicked.fire({ menuItemId: "search", linkUrl: "https://example.com/files/report.pdf" }, edit);
+	await wait();
+	assert.deepStrictEqual(browser.updated, []);
+	assert.deepStrictEqual(browser.created.map((created) => created.url), ["https://duckduckgo.com/?q=site%3Aexample.com%20report.pdf"]);
 });
 
 test("Chrome: menus without icons and tab menu, the dark icon for the browser theme", async () => {

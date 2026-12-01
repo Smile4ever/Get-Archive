@@ -189,7 +189,13 @@
 		"message": "使用默认搜索引擎搜索"
 	},
 	"notify_copied_title": {
-		"message": "已将网址复制到剪贴板"
+		"message": "已将网址（$HOST$）复制到剪贴板",
+		"placeholders": {
+			"host": {
+				"content": "$1",
+				"example": "web.archive.org"
+			}
+		}
 	},
 	"notify_copy_failed": {
 		"message": "无法将网址复制到剪贴板。"

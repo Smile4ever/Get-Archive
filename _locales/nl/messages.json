@@ -189,7 +189,13 @@
 		"message": "Zoeken met de standaardzoekmachine"
 	},
 	"notify_copied_title": {
-		"message": "URL gekopieerd naar het klembord"
+		"message": "URL ($HOST$) gekopieerd naar het klembord",
+		"placeholders": {
+			"host": {
+				"content": "$1",
+				"example": "web.archive.org"
+			}
+		}
 	},
 	"notify_copy_failed": {
 		"message": "De URL kon niet naar het klembord gekopieerd worden."

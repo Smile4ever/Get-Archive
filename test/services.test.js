@@ -143,6 +143,17 @@ test("buildSearchQuery", () => {
 	assert.deepStrictEqual(services.buildSearchQuery("", "https://example.com/some_page-title"), { query: "https://example.com/some page title", newTab: false });
 });
 
+test("buildSearchQuery: on an edit page of a wiki the search opens in a new tab", () => {
+	let edit = "https://nl.wikipedia.org/w/index.php?title=Voorbeeld&action=edit&section=3";
+	assert.deepStrictEqual(services.buildSearchQuery("dead link", edit), { query: "dead link", newTab: true });
+	assert.deepStrictEqual(services.buildSearchQuery("", "https://example.com/files/report.pdf", edit), { query: "site:example.com report.pdf", newTab: true });
+	assert.deepStrictEqual(services.buildSearchQuery("dead link", "https://nl.wikipedia.org/w/index.php?title=Voorbeeld&action=submit"), { query: "dead link", newTab: true });
+	assert.deepStrictEqual(services.buildSearchQuery("dead link", "https://nl.wikipedia.org/wiki/Voorbeeld?veaction=edit"), { query: "dead link", newTab: true });
+	// Reading a wiki page: the search may replace the page
+	assert.deepStrictEqual(services.buildSearchQuery("dead link", "https://nl.wikipedia.org/wiki/Voorbeeld"), { query: "dead link", newTab: false });
+	assert.deepStrictEqual(services.buildSearchQuery("dead link", "https://nl.wikipedia.org/w/index.php?title=Voorbeeld&action=history"), { query: "dead link", newTab: false });
+});
+
 test("buildSearchUrl encodes the query", () => {
 	assert.strictEqual(services.buildSearchUrl("duckduckgo", "a&b c"), "https://duckduckgo.com/?q=a%26b%20c");
 	assert.strictEqual(services.buildSearchUrl("unknown", "x"), "https://www.google.com/search?q=x");

@@ -360,7 +360,7 @@ globalThis.browser = globalThis.browser || globalThis.chrome;
 	}
 
 	async function search(info, tab){
-		let result = services.buildSearchQuery(info.selectionText, isUsableUrl(info.linkUrl) ? info.linkUrl : tab.url);
+		let result = services.buildSearchQuery(info.selectionText, isUsableUrl(info.linkUrl) ? info.linkUrl : tab.url, tab.url);
 		if(!result.query){
 			return;
 		}
@@ -430,7 +430,10 @@ globalThis.browser = globalThis.browser || globalThis.chrome;
 			return false;
 		}
 		let date = services.formatDate(services.getDateFromUrl(url), browser.i18n.getUILanguage());
-		notify("copy", services.decodeUrlForDisplay(url) + (date ? "\n" + date : ""), message("notify_copied_title"));
+		// While a page loads, its title is its URL
+		let title = String(tab.title || "").trim();
+		let lines = [title != "" && title != tab.url && title != url ? title : null, services.decodeUrlForDisplay(url), date];
+		notify("copy", lines.filter(Boolean).join("\n"), message("notify_copied_title", [services.hostOf(url)]));
 		return true;
 	}
 

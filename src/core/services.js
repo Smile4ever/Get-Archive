@@ -346,8 +346,27 @@
 		return INVALID_CONTENT.some((invalid) => textLower.includes(invalid.toLowerCase())) || /\b(Not Found|NOT FOUND|Not found)\b/.test(text);
 	}
 
-	// Returns { query, newTab } for the "Search with" action
-	function buildSearchQuery(selectionText, url){
+	// True for the edit page of a wiki (MediaWiki: action=edit or action=submit, VisualEditor: veaction=edit)
+	function isEditPageUrl(url){
+		let parsed = parseUrl(url);
+		if(parsed == null){
+			return false;
+		}
+		let action = parsed.searchParams.get("action");
+		return action == "edit" || action == "submit" || parsed.searchParams.get("veaction") == "edit";
+	}
+
+	// Returns { query, newTab } for the "Search with" action.
+	// pageUrl is the URL of the tab (default: url). On an edit page the search opens in a new tab, to keep the unsaved changes.
+	function buildSearchQuery(selectionText, url, pageUrl){
+		let result = buildSearchQueryFor(selectionText, url);
+		if(isEditPageUrl(pageUrl === undefined ? url : pageUrl)){
+			result.newTab = true;
+		}
+		return result;
+	}
+
+	function buildSearchQueryFor(selectionText, url){
 		let selection = String(selectionText || "").trim();
 		if(selection != ""){
 			return { query: selection, newTab: false };
@@ -391,9 +410,9 @@
 
 	GetArchive.services = {
 		SERVICES, SEARCH_ENGINES, HTTP_FAIL_CODES, NETWORK_FAIL_ERRORS, ARCHIVE_TODAY_HOSTS,
-		isHttpUrl, isWaybackUrl, isArchiveTodayUrl, isWebCitationUrl, isArchiveUrl, isSnapshotUrl, isArchiveTodayListingUrl,
+		isHttpUrl, hostOf, isWaybackUrl, isArchiveTodayUrl, isWebCitationUrl, isArchiveUrl, isSnapshotUrl, isArchiveTodayListingUrl,
 		extractOriginalUrl, buildArchiveUrl, buildSaveUrl, getDateFromUrl, formatDate, toLongArchiveTodayUrl,
-		isGoodToArchive, isFailedResponse, cleanUrl, findUrlInText, getPasteComment, decodeUrlForDisplay, isInvalidPage, buildSearchQuery, buildSearchUrl
+		isGoodToArchive, isFailedResponse, cleanUrl, findUrlInText, getPasteComment, decodeUrlForDisplay, isInvalidPage, isEditPageUrl, buildSearchQuery, buildSearchUrl
 	};
 
 	if(typeof module === "object" && module.exports){

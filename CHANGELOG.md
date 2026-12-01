@@ -2,6 +2,8 @@
 =====
 * New: Get Archive for Chrome, Edge and other Chromium-based browsers (version 121 or newer). It has the same features as the Firefox version, except the context menu on a tab and the icons in the context menu; with "Follow the browser theme", Chrome always shows dark icons. See docs/browser-support.md. Until it is in the Chrome Web Store, the zip is on the Releases page of GitHub.
 * Fixed: after automatic retrieval or a click on the toolbar button, the URL of the archived page was sometimes not copied, when the archive loaded faster than Get Archive could mark the tab
+* Search from the edit page of a wiki (like Wikipedia) opens the results in a new tab, so your unsaved changes stay
+* The notification after copying the URL shows the title of the page, and the archive site in its title
 * Larger icon (128 pixels) for the add-ons page of the browser
 * End-to-end tests in Firefox and Chrome (npm run test:e2e)
 2026.11.30
