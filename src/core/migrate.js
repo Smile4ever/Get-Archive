@@ -25,29 +25,49 @@
 			set.getarchive_default_archive_service = migrateService(service);
 		}
 
+		// WebCite is hidden by default since 2026.12.2. Whoever used it (its menu item or as default archive service) keeps it.
+		if(!("getarchive_show_webcitation" in source) && (source.getarchive_show_contextmenu_item_webcitation === true ||
+			source.getarchive_show_actionmenu_item_webcitation === true || service == "webcitation.org")){
+			set.getarchive_show_webcitation = true;
+		}
+
 		return { set, remove };
 	}
 
-	// Changes for an update from a version before 2026 (version 4.0.0 and earlier):
-	// - those versions used the shortcuts when getarchive_disable_all_shortcuts was not saved, keep that
-	// - dark icons were the default and were saved with the other preferences, they become "Follow the browser theme" once
+	// -1, 0 or 1. "4.0.1resigned1" counts as 4.0.1.
+	function compareVersions(a, b){
+		const parts = (version) => String(version).split(".").map((part) => parseInt(part, 10) || 0);
+		const x = parts(a), y = parts(b);
+		for(let i = 0; i < Math.max(x.length, y.length); i++){
+			const difference = (x[i] || 0) - (y[i] || 0);
+			if(difference != 0){
+				return difference < 0 ? -1 : 1;
+			}
+		}
+		return 0;
+	}
+
+	// Changes for an update, once:
+	// - from a version before 2026.12.2: everybody gets the new defaults of the shortcuts, also when other values were saved
+	//   (the options page saves every preference). Only Ctrl+3, Ctrl+4 and Ctrl+5 work; Ctrl+C and the single keys are off.
+	//   The single keys are new in 2026.12.2, so their defaults apply anyway. The shortcuts themselves (like CTRL+3) stay.
+	// - from a version before 2026: dark icons were the default and were saved with the other preferences,
+	//   they become "Follow the browser theme"
 	function upgrade(stored, previousVersion){
 		const source = stored && typeof stored == "object" ? stored : {};
 		const set = {};
-		const major = parseInt(String(previousVersion || ""), 10);
-		if(!(major < 2026)){
+		if(previousVersion == null || compareVersions(previousVersion, "2026.12.2") >= 0){
 			return set;
 		}
-		if(!("getarchive_disable_all_shortcuts" in source)){
-			set.getarchive_disable_all_shortcuts = false;
-		}
-		if(source.getarchive_icon_theme == "dark"){
+		set.getarchive_disable_all_shortcuts = false;
+		set.getarchive_enable_ctrl_c = false;
+		if(compareVersions(previousVersion, "2026") < 0 && source.getarchive_icon_theme == "dark"){
 			set.getarchive_icon_theme = "auto";
 		}
 		return set;
 	}
 
-	GetArchive.migrate = { OBSOLETE_KEYS, migrate, upgrade };
+	GetArchive.migrate = { OBSOLETE_KEYS, migrate, upgrade, compareVersions };
 
 	if(typeof module === "object" && module.exports){
 		module.exports = GetArchive.migrate;

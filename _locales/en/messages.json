@@ -1,9 +1,12 @@
 {
 	"extensionDescription": {
-		"message": "Gets a previous version of a webpage from archive.org, archive.is or webcitation.org."
+		"message": "Gets a previous version of a webpage from archive.org, archive.today or webcitation.org."
 	},
 	"preferences": {
 		"message": "Preferences"
+	},
+	"menus": {
+		"message": "Context menus"
 	},
 	"shortcuts": {
 		"message": "Shortcuts"
@@ -13,9 +16,6 @@
 	},
 	"link_donate": {
 		"message": "Donate"
-	},
-	"link_github": {
-		"message": "GitHub"
 	},
 	"language": {
 		"message": "Language"
@@ -42,22 +42,22 @@
 		"message": "Open new tabs next to the current tab as related tabs."
 	},
 	"automatic_forward": {
-		"message": "Open a snapshot on archive.is automatically"
+		"message": "Open a snapshot on archive.today automatically"
 	},
 	"automatic_forward_descr": {
-		"message": "When archive.is shows the list of snapshots of a page, open the first one. When there is no snapshot, a notification tells you."
+		"message": "When archive.today shows the list of snapshots of a page, open the first one. When there is no snapshot, a notification tells you."
+	},
+	"hide_donation_banner": {
+		"message": "Hide the donation banner on archive.org"
+	},
+	"hide_donation_banner_descr": {
+		"message": "Hides the banner at the top of archive.org pages that asks for a donation."
 	},
 	"prefer_long_link": {
-		"message": "Copy the long link on archive.is"
+		"message": "Copy the long link on archive.today"
 	},
 	"prefer_long_link_descr": {
 		"message": "Copy a link with the date and the original URL, such as https://archive.is/20190101120000/https://example.com/, instead of the short link."
-	},
-	"search_engine": {
-		"message": "Search engine"
-	},
-	"search_engine_descr": {
-		"message": "Search engine used by the context menu and the key g."
 	},
 	"search_engine_auto": {
 		"message": "Default search engine of the browser"
@@ -66,61 +66,55 @@
 		"message": "Context menu"
 	},
 	"context_menu_descr": {
-		"message": "Archive services shown in the context menu of a page, link or selection."
+		"message": "Items shown in the context menu of a page, link, selection or text field."
 	},
-	"disable_all_shortcuts": {
-		"message": "Disable all shortcuts"
+	"context_menu_copy": {
+		"message": "On an archived page: copy the URL and close the tab"
 	},
-	"disable_all_shortcuts_descr": {
-		"message": "Turn this off to use the keyboard shortcuts below on web pages."
+	"context_menu_paste": {
+		"message": "In a text field: paste the URL from the clipboard"
+	},
+	"action_menu": {
+		"message": "Menu of the toolbar button"
+	},
+	"action_menu_descr": {
+		"message": "Items shown when you right-click the toolbar button."
 	},
 	"keyboard_shortcuts": {
-		"message": "Keyboard shortcuts"
+		"message": "Archive services"
 	},
 	"keyboard_shortcuts_descr": {
-		"message": "Open the selected link or the current page in an archive service, for example with Ctrl+3 or Alt+Shift+A. Leave a field empty to use no shortcut."
+		"message": "Open the selected link or the current page in an archive service. Click a field and press the shortcut, for example Ctrl+3 or Alt+Shift+A. Backspace removes it."
 	},
 	"shortcut_invalid": {
-		"message": "This shortcut can't be used. Use modifier keys and one key, such as Ctrl+3."
-	},
-	"ctrl_c": {
-		"message": "Ctrl+C"
+		"message": "This shortcut can't be used. Press Ctrl, Alt or Meta together with one key."
 	},
 	"ctrl_c_descr": {
-		"message": "Ctrl+C copies the URL of the page when no text is selected."
-	},
-	"ctrl_c_enable": {
-		"message": "Enable Ctrl+C"
+		"message": "Copy the URL of the page"
 	},
 	"ctrl_c_require_focus": {
 		"message": "Not in text fields"
 	},
-	"single_keys": {
-		"message": "Other keys"
-	},
-	"single_keys_descr": {
-		"message": "Insert and Pause work in a text field. The other keys work when no text is selected and no text field has focus."
-	},
 	"single_keys_services": {
-		"message": "Open the current page in archive.org, archive.is or webcitation.org"
+		"message": "Open the current page in archive.org, archive.today or webcitation.org"
 	},
 	"single_keys_search": {
 		"message": "Search for the page"
 	},
 	"single_keys_copy": {
-		"message": "On an archived page: copy the URL and close the tab"
+		"message": "Copy the URL and close the tab"
 	},
 	"single_keys_close": {
 		"message": "Close the tab"
 	},
 	"single_keys_insert": {
-		"message": "In a text field: paste the URL from the clipboard without spaces"
+		"message": "Paste the URL from the clipboard without spaces"
 	},
 	"single_keys_pause": {
-		"message": "In a text field: paste the URL from the clipboard, on nl.wikipedia.org as archive parameters (for an archived URL) or as a comment"
+		"message": "Paste the URL as an archive reference"
 	},
 	"single_keys_linksearch": {
-		"message": "Find the pages of nl.wikipedia.org that link to the current page"
+		"message": "Find the pages of your wiki that link to the current page"
 	},
 	"icon_theme": {
 		"message": "Icon theme"
@@ -149,32 +143,41 @@
 	"restore_defaults_descr": {
 		"message": "Put all preferences back to their default values. Save the preferences to keep them."
 	},
-	"unsaved_changes": {
-		"message": "Changes not saved yet"
-	},
 	"revert_changes": {
 		"message": "Undo changes"
 	},
-	"savepreferences": {
-		"message": "Save preferences"
+	"revert_changes_descr": {
+		"message": "Put back the preferences as they were when you opened this page."
 	},
 	"notify_preferences_saved": {
-		"message": "Saved preferences"
+		"message": "Saved"
 	},
 	"menu_get_archiveorg": {
-		"message": "Get Archive.org"
+		"message": "Get archive.org"
 	},
 	"menu_get_archiveis": {
-		"message": "Get Archive.is"
+		"message": "Get archive.today"
 	},
 	"menu_get_webcitation": {
 		"message": "Get WebCitation.org"
 	},
 	"menu_save_archiveorg": {
-		"message": "Save into Archive.org"
+		"message": "Save into archive.org"
 	},
 	"menu_save_archiveis": {
-		"message": "Save into Archive.is"
+		"message": "Save into archive.today"
+	},
+	"menu_copy_close": {
+		"message": "Copy URL and close tab"
+	},
+	"menu_paste": {
+		"message": "Paste URL"
+	},
+	"menu_paste_reference": {
+		"message": "Paste as archive reference"
+	},
+	"menu_options": {
+		"message": "Options"
 	},
 	"menu_search": {
 		"message": "Search with $ENGINE$",
@@ -221,6 +224,303 @@
 			"reason": {
 				"content": "$1",
 				"example": "404"
+			}
+		}
+	},
+	"group_general": {
+		"message": "General"
+	},
+	"shortcuts_enabled": {
+		"message": "Keyboard shortcuts"
+	},
+	"shortcuts_enabled_descr": {
+		"message": "Use the keyboard shortcuts below on web pages."
+	},
+	"shortcut_placeholder": {
+		"message": "Press a shortcut"
+	},
+	"shortcut_single_key": {
+		"message": "Add Ctrl, Alt or Meta: a key on its own would interfere with typing."
+	},
+	"shortcut_reserved": {
+		"message": "The browser keeps this shortcut for itself, so it does nothing on web pages."
+	},
+	"shortcut_duplicate": {
+		"message": "Also used for: $WHAT$",
+		"placeholders": {
+			"what": {
+				"content": "$1",
+				"example": "Ctrl+C"
+			}
+		}
+	},
+	"keys_page": {
+		"message": "On every page"
+	},
+	"keys_page_descr": {
+		"message": "When no text is selected and no text field has focus."
+	},
+	"keys_archive": {
+		"message": "On an archived page"
+	},
+	"keys_archive_descr": {
+		"message": "On archive.org, archive.today and the other archives."
+	},
+	"keys_field": {
+		"message": "In a text field"
+	},
+	"keys_field_descr": {
+		"message": "Where you type text, for example when you edit a wiki."
+	},
+	"single_keys_close_warning": {
+		"message": "Closes the tab right away, without asking."
+	},
+	"single_keys_pause_descr": {
+		"message": "On your wiki (see Preferences) an archived URL becomes the archive parameters of its citation template and another URL a comment. Elsewhere the same as Insert."
+	},
+	"preview": {
+		"message": "Preview"
+	},
+	"preview_empty": {
+		"message": "No items"
+	},
+	"preview_archive_only": {
+		"message": "archived page"
+	},
+	"preview_field_only": {
+		"message": "text field"
+	},
+	"search_engines": {
+		"message": "Search engines"
+	},
+	"search_engines_descr": {
+		"message": "The context menu has an item for each search engine you tick, so you choose when you search. The default one is used by the key g."
+	},
+	"search_engine_default": {
+		"message": "Default (key g)"
+	},
+	"search_add": {
+		"message": "Add a search engine"
+	},
+	"search_add_name": {
+		"message": "Name"
+	},
+	"search_add_url": {
+		"message": "https://example.com/search?q=%s"
+	},
+	"search_add_button": {
+		"message": "Add"
+	},
+	"search_add_descr": {
+		"message": "Search on the site, copy the address of the results and put %s where your search terms are."
+	},
+	"search_add_name_missing": {
+		"message": "Give the search engine a name."
+	},
+	"search_add_url_invalid": {
+		"message": "Use an address that starts with https:// or http:// and has %s where the search terms go."
+	},
+	"search_remove": {
+		"message": "Remove"
+	},
+	"archivetoday_domain": {
+		"message": "Domain"
+	},
+	"archivetoday_domain_descr": {
+		"message": "archive.today works on several domains. Choose another one when archive.is is slow or blocked where you are."
+	},
+	"menu_help": {
+		"message": "Help"
+	},
+	"link_help": {
+		"message": "Help"
+	},
+	"link_help_descr": {
+		"message": "How to use Get Archive (on GitHub)"
+	},
+	"link_feedback": {
+		"message": "Feedback"
+	},
+	"link_feedback_descr": {
+		"message": "Report a problem or suggest an idea (on GitHub)"
+	},
+	"retrieval_errors": {
+		"message": "Dead pages"
+	},
+	"retrieval_errors_descr": {
+		"message": "Which errors count as a dead page, for automatic retrieval and its notification."
+	},
+	"retrieval_errors_all": {
+		"message": "Page not found, server errors and network errors"
+	},
+	"retrieval_errors_gone": {
+		"message": "Only when the page or the site is gone (404, 410, unknown server)"
+	},
+	"retrieval_exclude": {
+		"message": "Skip these sites"
+	},
+	"retrieval_exclude_descr": {
+		"message": "Sites where a dead page is left alone. One site per line; * matches anything and a site also covers its subdomains. By default wikis on .org, which answer 404 for pages that don't exist yet."
+	},
+	"copy_on_load": {
+		"message": "Copy the URL of the archived page"
+	},
+	"copy_on_load_descr": {
+		"message": "When an archive that Get Archive opened has loaded, copy its URL to the clipboard. The key c and the context menu still copy when this is off."
+	},
+	"open_in_background": {
+		"message": "Open new tabs in the background"
+	},
+	"open_in_background_descr": {
+		"message": "Archives and searches that open in a new tab don't take you away from the current tab."
+	},
+	"notifications": {
+		"message": "Notifications"
+	},
+	"notifications_descr": {
+		"message": "The notifications that Get Archive shows. The toolbar button still shows ✓ or ! when a URL was copied or not."
+	},
+	"notifications_copy": {
+		"message": "The URL of an archived page was copied"
+	},
+	"notifications_retrieval": {
+		"message": "A page could not be loaded"
+	},
+	"notifications_errors": {
+		"message": "Something didn't work: not copied, no archived page found"
+	},
+	"wayback_snapshot": {
+		"message": "Snapshot"
+	},
+	"wayback_snapshot_descr": {
+		"message": "The Wayback Machine often has many snapshots of a page. The newest one is closest to the page as you knew it, but can itself be an error page."
+	},
+	"wayback_snapshot_oldest": {
+		"message": "The oldest snapshot"
+	},
+	"wayback_snapshot_newest": {
+		"message": "The newest snapshot"
+	},
+	"wayback_snapshot_calendar": {
+		"message": "The calendar with all snapshots"
+	},
+	"show_webcitation": {
+		"message": "Show WebCite"
+	},
+	"show_webcitation_descr": {
+		"message": "WebCite no longer archives new pages. Turn this on to get pages that it archived before: it then appears in the menus, the shortcuts and the default archive service."
+	},
+	"group_wiki": {
+		"message": "Wiki"
+	},
+	"wiki": {
+		"message": "Your wiki"
+	},
+	"wiki_descr": {
+		"message": "The key Pause and \"Paste as archive reference\" paste an archived URL there as the archive parameters of its citation template. Alt+L finds the pages of this wiki that link to the current page."
+	},
+	"export_preferences": {
+		"message": "Export"
+	},
+	"export_preferences_descr": {
+		"message": "Save the preferences in a file, for another browser or computer."
+	},
+	"import_preferences": {
+		"message": "Import"
+	},
+	"import_preferences_descr": {
+		"message": "Load the preferences from an exported file. \"Undo changes\" puts back the previous ones."
+	},
+	"import_failed": {
+		"message": "This file doesn't contain preferences of Get Archive."
+	},
+	"search_key_off": {
+		"message": "The key g is off, so the default search engine isn't used: only the context menu searches."
+	},
+	"search_picker_title": {
+		"message": "Search for this page with"
+	},
+	"key_search_choose": {
+		"message": "Choose the search engine when several are ticked (then 1, 2, 3…)"
+	},
+	"check_archives": {
+		"message": "Check whether archive.org has the current page"
+	},
+	"check_archives_descr": {
+		"message": "As soon as a page is in front, asks archive.org whether it has it. The toolbar button then shows ✓ (green) when archive.org has the page and ✕ (red) when it hasn't; its tooltip and menu show the date of the newest copy. When archive.org doesn't have the page, it offers to save it, and automatic retrieval opens archive.today instead. Links and archive.today are never checked. The address of every page you visit goes to archive.org; turn this off if you don't want that."
+	},
+	"menu_not_archived": {
+		"message": "not archived"
+	},
+	"notify_not_archived": {
+		"message": "$SERVICE$ has no copy of this page. Click here to save it.",
+		"placeholders": {
+			"service": {
+				"content": "$1",
+				"example": "archive.org"
+			}
+		}
+	},
+	"popup_not_archived": {
+		"message": "archive.org has no copy of this page."
+	},
+	"menu_copylink": {
+		"message": "Copy archive link"
+	},
+	"context_menu_copylink": {
+		"message": "Copy the archive link, without opening the archive"
+	},
+	"toolbar_action": {
+		"message": "Toolbar button"
+	},
+	"toolbar_action_descr": {
+		"message": "What a click on the toolbar button does, with the default archive service."
+	},
+	"toolbar_action_open": {
+		"message": "Open the archive"
+	},
+	"toolbar_action_copy": {
+		"message": "Copy the archive link, without opening it"
+	},
+	"toolbar_action_save": {
+		"message": "Save the page into the archive"
+	},
+	"toolbar_action_menu": {
+		"message": "Show a menu: open, copy or save, and search"
+	},
+	"notify_snapshot_failed": {
+		"message": "$SERVICE$ didn't answer, so no link was copied. Try again later, or open the archive.",
+		"placeholders": {
+			"service": {
+				"content": "$1",
+				"example": "archive.today"
+			}
+		}
+	},
+	"notify_snapshot_captcha": {
+		"message": "$SERVICE$ asks for a security check (captcha), so no link was copied. Click here to open the archive, do the check, then try again.",
+		"placeholders": {
+			"service": {
+				"content": "$1",
+				"example": "archive.today"
+			}
+		}
+	},
+	"notify_links_skipped": {
+		"message": "$COUNT$ links without a snapshot were left out.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"notify_copy_waiting": {
+		"message": "Asking $SERVICE$ for the link of its snapshot…",
+		"placeholders": {
+			"service": {
+				"content": "$1",
+				"example": "archive.today"
 			}
 		}
 	}

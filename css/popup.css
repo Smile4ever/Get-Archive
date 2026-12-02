@@ -1,0 +1,81 @@
+/* The popup of the toolbar button on a page that archive.org doesn't have; the colors of options.css */
+:root {
+	--background: #ffffff;
+	--text: #15141a;
+	--muted: #5b5b66;
+	--button: #f0f0f4;
+	--button-hover: #e0e0e6;
+	--accent: #0061e0;
+	color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root {
+		--background: #1c1b22;
+		--text: #fbfbfe;
+		--muted: #bfbfc9;
+		--button: #2b2a33;
+		--button-hover: #3a3944;
+		--accent: #00ddff;
+		color-scheme: dark;
+	}
+}
+
+body {
+	margin: 0;
+	padding: 12px;
+	width: 260px;
+	background: var(--background);
+	color: var(--text);
+	font: 14px/1.4 system-ui, sans-serif;
+}
+
+.title {
+	margin: 0 0 10px;
+	color: var(--muted);
+}
+
+.actions {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+button {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 7px 10px;
+	border: 0;
+	border-radius: 4px;
+	background: var(--button);
+	color: inherit;
+	font: inherit;
+	text-align: left;
+	cursor: pointer;
+}
+
+button:hover, button:focus-visible {
+	background: var(--button-hover);
+}
+
+button:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 1px;
+}
+
+button.primary {
+	font-weight: 600;
+}
+
+button img {
+	width: 16px;
+	height: 16px;
+}
+
+/* The black icons (archive.org, search) on a dark background */
+@media (prefers-color-scheme: dark) {
+	button img.mono {
+		filter: invert(1);
+	}
+}

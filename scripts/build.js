@@ -3,7 +3,8 @@
 // Output: web-ext-artifacts/get_archive-<version>.<target>.zip, built from dist/<target>/ (also used by web-ext lint and the e2e test)
 //
 // manifest.json in the repository works in both browsers. A build only keeps the files that one browser needs,
-// and removes the manifest keys and permissions of the other browser.
+// and removes the manifest keys of the other browser. Chrome-only permissions are not in manifest.json, because
+// Firefox warns about permissions it doesn't know: the Chrome build adds them.
 "use strict";
 const fs = require("fs");
 const path = require("path");
@@ -12,9 +13,9 @@ const zlib = require("zlib");
 const ROOT = path.join(__dirname, "..");
 
 const COMMON_FILES = [
-	"_locales", "css", "icons", "options.html", "options.js",
+	"_locales", "css", "icons", "options.html", "options.js", "popup.html", "popup.js",
 	"src/core/defaults.js", "src/core/services.js", "src/core/migrate.js",
-	"src/background/background.js", "src/content/keyutils.js", "src/content/getarchive.js"
+	"src/background/background.js", "src/content/keyutils.js", "src/content/getarchive.js", "src/content/archiveorg.js"
 ];
 
 // Chrome: the service worker has no clipboard, an offscreen document does that
@@ -26,7 +27,6 @@ const TARGETS = {
 		manifest: (manifest) => {
 			delete manifest.background.service_worker;
 			delete manifest.minimum_chrome_version;
-			manifest.permissions = manifest.permissions.filter((permission) => !CHROME_PERMISSIONS.includes(permission));
 		}
 	},
 	chrome: {
@@ -35,6 +35,7 @@ const TARGETS = {
 			delete manifest.background.scripts;
 			delete manifest.browser_specific_settings;
 			delete manifest.action.theme_icons;
+			manifest.permissions = manifest.permissions.concat(CHROME_PERMISSIONS);
 		}
 	}
 };
@@ -160,4 +161,4 @@ if(require.main === module){
 	for(let target of targets) build(target);
 }
 
-module.exports = { COMMON_FILES, TARGETS, buildManifest };
+module.exports = { COMMON_FILES, TARGETS, CHROME_PERMISSIONS, buildManifest };

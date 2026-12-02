@@ -18,7 +18,7 @@ test("every locale has every message of the default locale", () => {
 
 test("every data-i18n id in the pages exists", () => {
 	let english = read("en");
-	for(let page of ["options.html"]){
+	for(let page of ["options.html", "popup.html"]){
 		let html = fs.readFileSync(path.join(ROOT, page), "utf8");
 		let ids = Array.from(html.matchAll(/data-i18n(?:-placeholder)?="([^"]+)"/g), (match) => match[1]);
 		assert.deepStrictEqual(ids.filter((id) => !(id in english)), [], page);
@@ -33,7 +33,7 @@ test("the language picker of the options page has every locale", () => {
 
 test("every message id in the scripts exists", () => {
 	let english = read("en");
-	for(let script of ["options.js", "src/background/background.js"]){
+	for(let script of ["options.js", "src/background/background.js", "src/content/getarchive.js"]){
 		let code = fs.readFileSync(path.join(ROOT, script), "utf8");
 		let ids = Array.from(code.matchAll(/(?:\bmessage|getMessage)\("([^"]+)"/g), (match) => match[1]);
 		assert.ok(ids.length > 0, script);
@@ -42,7 +42,7 @@ test("every message id in the scripts exists", () => {
 });
 
 test("every message of the default locale is used", () => {
-	let sources = ["manifest.json", "options.html", "options.js", "src/background/background.js"].map((file) => fs.readFileSync(path.join(ROOT, file), "utf8")).join("\n");
+	let sources = ["manifest.json", "options.html", "options.js", "popup.html", "popup.js", "src/background/background.js", "src/content/getarchive.js"].map((file) => fs.readFileSync(path.join(ROOT, file), "utf8")).join("\n");
 	let unused = Object.keys(read("en")).filter((key) => !sources.includes('"' + key + '"') && !sources.includes("__MSG_" + key + "__"));
 	assert.deepStrictEqual(unused, []);
 });

@@ -1,0 +1,527 @@
+{
+	"extensionDescription": {
+		"message": "Obtém uma versão anterior de uma página da web no archive.org, archive.today ou webcitation.org."
+	},
+	"preferences": {
+		"message": "Preferências"
+	},
+	"menus": {
+		"message": "Menus de contexto"
+	},
+	"shortcuts": {
+		"message": "Atalhos"
+	},
+	"appearance": {
+		"message": "Aparência"
+	},
+	"link_donate": {
+		"message": "Doar"
+	},
+	"language": {
+		"message": "Idioma"
+	},
+	"language_browser": {
+		"message": "Idioma do navegador"
+	},
+	"default_archive_service": {
+		"message": "Serviço de arquivo padrão"
+	},
+	"default_archive_service_descr": {
+		"message": "Serviço de arquivo usado pelo botão da barra de ferramentas e pela recuperação automática."
+	},
+	"automatic_retrieval": {
+		"message": "Recuperação automática"
+	},
+	"automatic_retrieval_descr": {
+		"message": "Quando uma página não pode ser carregada ou o servidor retorna um erro como 404, abrir uma cópia arquivada do serviço de arquivo padrão. Quando isto está desativado, uma notificação indica o botão da barra de ferramentas."
+	},
+	"related_tabs": {
+		"message": "Abrir novas abas depois da aba atual"
+	},
+	"related_tabs_descr": {
+		"message": "Abrir novas abas ao lado da aba atual, como abas relacionadas."
+	},
+	"automatic_forward": {
+		"message": "Abrir um snapshot no archive.today automaticamente"
+	},
+	"automatic_forward_descr": {
+		"message": "Quando o archive.today mostra a lista de snapshots de uma página, abrir o primeiro. Quando não há snapshot, uma notificação avisa você."
+	},
+	"hide_donation_banner": {
+		"message": "Ocultar o banner de doação no archive.org"
+	},
+	"hide_donation_banner_descr": {
+		"message": "Oculta o banner no topo das páginas do archive.org que pede uma doação."
+	},
+	"prefer_long_link": {
+		"message": "Copiar o link longo no archive.today"
+	},
+	"prefer_long_link_descr": {
+		"message": "Copiar um link com a data e a URL original, como https://archive.is/20190101120000/https://example.com/, em vez do link curto."
+	},
+	"search_engine_auto": {
+		"message": "Mecanismo de pesquisa padrão do navegador"
+	},
+	"context_menu": {
+		"message": "Menu de contexto"
+	},
+	"context_menu_descr": {
+		"message": "Itens mostrados no menu de contexto de uma página, link, seleção ou campo de texto."
+	},
+	"context_menu_copy": {
+		"message": "Em uma página arquivada: copiar a URL e fechar a aba"
+	},
+	"context_menu_paste": {
+		"message": "Em um campo de texto: colar a URL da área de transferência"
+	},
+	"action_menu": {
+		"message": "Menu do botão da barra de ferramentas"
+	},
+	"action_menu_descr": {
+		"message": "Itens mostrados quando você clica com o botão direito no botão da barra de ferramentas."
+	},
+	"keyboard_shortcuts": {
+		"message": "Serviços de arquivo"
+	},
+	"keyboard_shortcuts_descr": {
+		"message": "Abre o link selecionado ou a página atual em um serviço de arquivo. Clique em um campo e pressione o atalho, por exemplo Ctrl+3 ou Alt+Shift+A. Backspace o remove."
+	},
+	"shortcut_invalid": {
+		"message": "Este atalho não pode ser usado. Pressione Ctrl, Alt ou Meta junto com uma tecla."
+	},
+	"ctrl_c_descr": {
+		"message": "Copiar a URL da página"
+	},
+	"ctrl_c_require_focus": {
+		"message": "Não em campos de texto"
+	},
+	"single_keys_services": {
+		"message": "Abrir a página atual no archive.org, archive.today ou webcitation.org"
+	},
+	"single_keys_search": {
+		"message": "Pesquisar a página"
+	},
+	"single_keys_copy": {
+		"message": "Copiar a URL e fechar a aba"
+	},
+	"single_keys_close": {
+		"message": "Fechar a aba"
+	},
+	"single_keys_insert": {
+		"message": "Colar a URL da área de transferência sem espaços"
+	},
+	"single_keys_pause": {
+		"message": "Colar a URL como referência de arquivo"
+	},
+	"single_keys_linksearch": {
+		"message": "Encontrar as páginas da sua wiki que têm links para a página atual"
+	},
+	"icon_theme": {
+		"message": "Tema dos ícones"
+	},
+	"icon_theme_descr": {
+		"message": "Por padrão, os ícones seguem o tema do navegador: ícones claros em um tema escuro, ícones escuros em um tema claro. Você também pode usar sempre ícones escuros ou claros."
+	},
+	"icon_theme_auto": {
+		"message": "Seguir o tema do navegador"
+	},
+	"icon_theme_dark": {
+		"message": "Usar sempre ícones escuros"
+	},
+	"icon_theme_light": {
+		"message": "Usar sempre ícones claros"
+	},
+	"icon_theme_dark_notiflight": {
+		"message": "Usar ícones escuros, exceto nas notificações"
+	},
+	"icon_theme_light_notifdark": {
+		"message": "Usar ícones claros, exceto nas notificações"
+	},
+	"restore_defaults": {
+		"message": "Restaurar padrões"
+	},
+	"restore_defaults_descr": {
+		"message": "Voltar todas as preferências aos valores padrão. Salve as preferências para mantê-las."
+	},
+	"revert_changes": {
+		"message": "Desfazer alterações"
+	},
+	"revert_changes_descr": {
+		"message": "Volta as preferências a como estavam quando você abriu esta página."
+	},
+	"notify_preferences_saved": {
+		"message": "Salvo"
+	},
+	"menu_get_archiveorg": {
+		"message": "Obter do archive.org"
+	},
+	"menu_get_archiveis": {
+		"message": "Obter do archive.today"
+	},
+	"menu_get_webcitation": {
+		"message": "Obter do WebCitation.org"
+	},
+	"menu_save_archiveorg": {
+		"message": "Salvar no archive.org"
+	},
+	"menu_save_archiveis": {
+		"message": "Salvar no archive.today"
+	},
+	"menu_copy_close": {
+		"message": "Copiar URL e fechar aba"
+	},
+	"menu_paste": {
+		"message": "Colar URL"
+	},
+	"menu_paste_reference": {
+		"message": "Colar como referência de arquivo"
+	},
+	"menu_options": {
+		"message": "Opções"
+	},
+	"menu_search": {
+		"message": "Pesquisar com $ENGINE$",
+		"placeholders": {
+			"engine": {
+				"content": "$1",
+				"example": "Google"
+			}
+		}
+	},
+	"menu_search_default_engine": {
+		"message": "Pesquisar com o mecanismo de pesquisa padrão"
+	},
+	"notify_copied_title": {
+		"message": "URL ($HOST$) copiada para a área de transferência",
+		"placeholders": {
+			"host": {
+				"content": "$1",
+				"example": "web.archive.org"
+			}
+		}
+	},
+	"notify_copy_failed": {
+		"message": "Não foi possível copiar a URL para a área de transferência."
+	},
+	"notify_not_found": {
+		"message": "O Get Archive não encontrou uma página arquivada. Tente pesquisar a página com a tecla g ou o menu de contexto."
+	},
+	"notify_unsupported_page": {
+		"message": "O Get Archive não consegue obter uma cópia arquivada desta página."
+	},
+	"notify_load_failed_auto": {
+		"message": "Não foi possível carregar esta página ($REASON$), obtendo a versão arquivada.",
+		"placeholders": {
+			"reason": {
+				"content": "$1",
+				"example": "404"
+			}
+		}
+	},
+	"notify_load_failed_manual": {
+		"message": "Não foi possível carregar esta página ($REASON$). Clique no botão da barra de ferramentas para obter uma versão arquivada.",
+		"placeholders": {
+			"reason": {
+				"content": "$1",
+				"example": "404"
+			}
+		}
+	},
+	"group_general": {
+		"message": "Geral"
+	},
+	"shortcuts_enabled": {
+		"message": "Atalhos de teclado"
+	},
+	"shortcuts_enabled_descr": {
+		"message": "Usar os atalhos de teclado abaixo nas páginas da web."
+	},
+	"shortcut_placeholder": {
+		"message": "Pressione um atalho"
+	},
+	"shortcut_single_key": {
+		"message": "Adicione Ctrl, Alt ou Meta: uma tecla sozinha atrapalharia a digitação."
+	},
+	"shortcut_reserved": {
+		"message": "O navegador reserva este atalho para si, então ele não faz nada nas páginas da web."
+	},
+	"shortcut_duplicate": {
+		"message": "Também usado para: $WHAT$",
+		"placeholders": {
+			"what": {
+				"content": "$1",
+				"example": "Ctrl+C"
+			}
+		}
+	},
+	"keys_page": {
+		"message": "Em todas as páginas"
+	},
+	"keys_page_descr": {
+		"message": "Quando nenhum texto está selecionado e nenhum campo de texto tem o foco."
+	},
+	"keys_archive": {
+		"message": "Em uma página arquivada"
+	},
+	"keys_archive_descr": {
+		"message": "No archive.org, archive.today e nos outros arquivos."
+	},
+	"keys_field": {
+		"message": "Em um campo de texto"
+	},
+	"keys_field_descr": {
+		"message": "Onde você digita texto, por exemplo ao editar uma wiki."
+	},
+	"single_keys_close_warning": {
+		"message": "Fecha a aba na hora, sem perguntar."
+	},
+	"single_keys_pause_descr": {
+		"message": "Na sua wiki (veja Preferências), uma URL arquivada vira os parâmetros de arquivo da predefinição de citação e outra URL um comentário. Em outros lugares, igual ao Insert."
+	},
+	"preview": {
+		"message": "Prévia"
+	},
+	"preview_empty": {
+		"message": "Nenhum item"
+	},
+	"preview_archive_only": {
+		"message": "página arquivada"
+	},
+	"preview_field_only": {
+		"message": "campo de texto"
+	},
+	"search_engines": {
+		"message": "Mecanismos de pesquisa"
+	},
+	"search_engines_descr": {
+		"message": "O menu de contexto tem um item para cada mecanismo marcado, assim você escolhe na hora de pesquisar. O padrão é usado pela tecla g."
+	},
+	"search_engine_default": {
+		"message": "Padrão (tecla g)"
+	},
+	"search_add": {
+		"message": "Adicionar um mecanismo de pesquisa"
+	},
+	"search_add_name": {
+		"message": "Nome"
+	},
+	"search_add_url": {
+		"message": "https://example.com/search?q=%s"
+	},
+	"search_add_button": {
+		"message": "Adicionar"
+	},
+	"search_add_descr": {
+		"message": "Pesquise no site, copie o endereço dos resultados e coloque %s onde estão os termos de pesquisa."
+	},
+	"search_add_name_missing": {
+		"message": "Dê um nome ao mecanismo de pesquisa."
+	},
+	"search_add_url_invalid": {
+		"message": "Use um endereço que comece com https:// ou http:// e tenha %s onde ficam os termos de pesquisa."
+	},
+	"search_remove": {
+		"message": "Remover"
+	},
+	"archivetoday_domain": {
+		"message": "Domínio"
+	},
+	"archivetoday_domain_descr": {
+		"message": "O archive.today funciona em vários domínios. Escolha outro se o archive.is estiver lento ou bloqueado onde você está."
+	},
+	"menu_help": {
+		"message": "Ajuda"
+	},
+	"link_help": {
+		"message": "Ajuda"
+	},
+	"link_help_descr": {
+		"message": "Como usar o Get Archive (no GitHub)"
+	},
+	"link_feedback": {
+		"message": "Feedback"
+	},
+	"link_feedback_descr": {
+		"message": "Relatar um problema ou sugerir uma ideia (no GitHub)"
+	},
+	"retrieval_errors": {
+		"message": "Páginas mortas"
+	},
+	"retrieval_errors_descr": {
+		"message": "Quais erros contam como página morta, para a recuperação automática e sua notificação."
+	},
+	"retrieval_errors_all": {
+		"message": "Página não encontrada, erros de servidor e erros de rede"
+	},
+	"retrieval_errors_gone": {
+		"message": "Só quando a página ou o site não existe mais (404, 410, servidor desconhecido)"
+	},
+	"retrieval_exclude": {
+		"message": "Ignorar estes sites"
+	},
+	"retrieval_exclude_descr": {
+		"message": "Sites em que uma página morta é deixada como está. Um site por linha; * corresponde a qualquer coisa e um site também abrange seus subdomínios. Por padrão, wikis em .org, que respondem 404 para páginas que ainda não existem."
+	},
+	"copy_on_load": {
+		"message": "Copiar a URL da página arquivada"
+	},
+	"copy_on_load_descr": {
+		"message": "Quando uma página arquivada aberta pelo Get Archive terminar de carregar, copiar a URL dela para a área de transferência. A tecla c e o menu de contexto continuam copiando quando isto está desativado."
+	},
+	"open_in_background": {
+		"message": "Abrir novas abas em segundo plano"
+	},
+	"open_in_background_descr": {
+		"message": "Páginas arquivadas e pesquisas que abrem em uma nova aba não tiram você da aba atual."
+	},
+	"notifications": {
+		"message": "Notificações"
+	},
+	"notifications_descr": {
+		"message": "As notificações que o Get Archive mostra. O botão da barra de ferramentas continua mostrando ✓ ou ! quando uma URL foi copiada ou não."
+	},
+	"notifications_copy": {
+		"message": "A URL de uma página arquivada foi copiada"
+	},
+	"notifications_retrieval": {
+		"message": "Uma página não pôde ser carregada"
+	},
+	"notifications_errors": {
+		"message": "Algo não funcionou: não copiado, nenhuma página arquivada encontrada"
+	},
+	"wayback_snapshot": {
+		"message": "Snapshot"
+	},
+	"wayback_snapshot_descr": {
+		"message": "A Wayback Machine costuma ter muitos snapshots de uma página. O mais recente é o mais próximo da página como você a conhecia, mas pode ser ele mesmo uma página de erro."
+	},
+	"wayback_snapshot_oldest": {
+		"message": "O snapshot mais antigo"
+	},
+	"wayback_snapshot_newest": {
+		"message": "O snapshot mais recente"
+	},
+	"wayback_snapshot_calendar": {
+		"message": "O calendário com todos os snapshots"
+	},
+	"show_webcitation": {
+		"message": "Mostrar o WebCite"
+	},
+	"show_webcitation_descr": {
+		"message": "O WebCite não arquiva mais páginas novas. Ative isto para obter páginas que ele arquivou antes: ele aparece então nos menus, nos atalhos e no serviço de arquivo padrão."
+	},
+	"group_wiki": {
+		"message": "Wiki"
+	},
+	"wiki": {
+		"message": "Sua wiki"
+	},
+	"wiki_descr": {
+		"message": "A tecla Pause e \"Colar como referência de arquivo\" colam ali uma URL arquivada como os parâmetros de arquivo da predefinição de citação. Alt+L encontra as páginas desta wiki que têm links para a página atual."
+	},
+	"export_preferences": {
+		"message": "Exportar"
+	},
+	"export_preferences_descr": {
+		"message": "Salvar as preferências em um arquivo, para outro navegador ou computador."
+	},
+	"import_preferences": {
+		"message": "Importar"
+	},
+	"import_preferences_descr": {
+		"message": "Carregar as preferências de um arquivo exportado. \"Desfazer alterações\" restaura as anteriores."
+	},
+	"import_failed": {
+		"message": "Este arquivo não contém preferências do Get Archive."
+	},
+	"search_key_off": {
+		"message": "A tecla g está desativada, então o mecanismo de pesquisa padrão não é usado: só o menu de contexto pesquisa."
+	},
+	"search_picker_title": {
+		"message": "Pesquisar esta página com"
+	},
+	"key_search_choose": {
+		"message": "Escolher o mecanismo de pesquisa quando vários estão marcados (depois 1, 2, 3…)"
+	},
+	"check_archives": {
+		"message": "Verificar se o archive.org tem a página atual"
+	},
+	"check_archives_descr": {
+		"message": "Assim que uma página fica em primeiro plano, o Get Archive pergunta ao archive.org se ele a tem. O botão da barra de ferramentas mostra então ✓ (verde) quando o archive.org tem a página e ✕ (vermelho) quando não tem; a dica e o menu mostram a data da cópia mais recente. Quando o archive.org não tem a página, oferece salvá-la, e a recuperação automática abre o archive.today em vez disso. Links e o archive.today nunca são verificados. O endereço de cada página que você visita é enviado ao archive.org; desative isto se não quiser."
+	},
+	"menu_not_archived": {
+		"message": "não arquivada"
+	},
+	"notify_not_archived": {
+		"message": "O $SERVICE$ não tem uma cópia desta página. Clique aqui para salvá-la.",
+		"placeholders": {
+			"service": {
+				"content": "$1",
+				"example": "archive.org"
+			}
+		}
+	},
+	"popup_not_archived": {
+		"message": "O archive.org não tem uma cópia desta página."
+	},
+	"menu_copylink": {
+		"message": "Copiar link do arquivo"
+	},
+	"context_menu_copylink": {
+		"message": "Copiar o link do arquivo, sem abrir o arquivo"
+	},
+	"toolbar_action": {
+		"message": "Botão da barra de ferramentas"
+	},
+	"toolbar_action_descr": {
+		"message": "O que um clique no botão da barra de ferramentas faz, com o serviço de arquivo padrão."
+	},
+	"toolbar_action_open": {
+		"message": "Abrir o arquivo"
+	},
+	"toolbar_action_copy": {
+		"message": "Copiar o link do arquivo, sem abrir"
+	},
+	"toolbar_action_save": {
+		"message": "Salvar a página no arquivo"
+	},
+	"toolbar_action_menu": {
+		"message": "Mostrar um menu: abrir, copiar ou salvar, e pesquisar"
+	},
+	"notify_snapshot_failed": {
+		"message": "O $SERVICE$ não respondeu, então nenhum link foi copiado. Tente novamente mais tarde ou abra o arquivo.",
+		"placeholders": {
+			"service": {
+				"content": "$1",
+				"example": "archive.today"
+			}
+		}
+	},
+	"notify_snapshot_captcha": {
+		"message": "O $SERVICE$ pede uma verificação de segurança (captcha), então nenhum link foi copiado. Clique aqui para abrir o arquivo, faça a verificação e tente novamente.",
+		"placeholders": {
+			"service": {
+				"content": "$1",
+				"example": "archive.today"
+			}
+		}
+	},
+	"notify_links_skipped": {
+		"message": "$COUNT$ links sem snapshot foram deixados de fora.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"notify_copy_waiting": {
+		"message": "Pedindo ao $SERVICE$ o link do snapshot…",
+		"placeholders": {
+			"service": {
+				"content": "$1",
+				"example": "archive.today"
+			}
+		}
+	}
+}

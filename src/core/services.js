@@ -5,17 +5,18 @@
 
 	const SERVICES = {
 		"archive.org": {
-			name: "Archive.org",
+			name: "archive.org",
 			icon: "icons/archiveorg32.png",
-			// /web/2005/ redirects to the snapshot closest to 2005, so the oldest version of a page is usually shown
-			get: (url) => "https://web.archive.org/web/2005/" + url,
+			// A short timestamp redirects to the closest snapshot: /web/1/ the oldest, /web/2/ the newest; /web/*/ is the calendar
+			get: (url) => "https://web.archive.org/web/" + WAYBACK_PATHS[waybackMode] + "/" + url,
 			save: (url) => "https://web.archive.org/save/" + url
 		},
+		// archive.today: the id stays "archive.is" (it is in the saved preferences), the domain is a preference
 		"archive.is": {
-			name: "Archive.is",
+			name: "archive.today",
 			icon: "icons/archiveis32.png",
-			get: (url) => "https://archive.is/" + url,
-			save: (url) => "https://archive.is/?run=1&url=" + encodeURIComponent(url)
+			get: (url) => "https://" + archiveTodayHost + "/" + url,
+			save: (url) => "https://" + archiveTodayHost + "/?run=1&url=" + encodeURIComponent(url)
 		},
 		"webcitation.org": {
 			name: "WebCitation.org",
@@ -28,7 +29,18 @@
 	const SEARCH_ENGINES = {
 		"google": "https://www.google.com/search?q=",
 		"duckduckgo": "https://duckduckgo.com/?q=",
-		"bing": "https://www.bing.com/search?q="
+		"bing": "https://www.bing.com/search?q=",
+		"brave": "https://search.brave.com/search?q=",
+		"startpage": "https://www.startpage.com/sp/search?query=",
+		"ecosia": "https://www.ecosia.org/search?q=",
+		"qwant": "https://www.qwant.com/?q="
+		// "wiki" searches the wiki of getarchive_wiki, see buildSearchUrl()
+	};
+
+	// The names of the built-in search engines; "auto" (the default search engine of the browser) and "wiki" (the host of
+	// getarchive_wiki) are named by the caller
+	const SEARCH_ENGINE_NAMES = {
+		"google": "Google", "duckduckgo": "DuckDuckGo", "bing": "Bing", "brave": "Brave Search", "startpage": "Startpage", "ecosia": "Ecosia", "qwant": "Qwant"
 	};
 
 	// HTTP status codes of a main frame that mean "this page is (probably) gone", see automatic retrieval
@@ -42,7 +54,47 @@
 		"net::ERR_CONNECTION_RESET", "net::ERR_CONNECTION_CLOSED", "net::ERR_EMPTY_RESPONSE"
 	];
 
+	// The domains of archive.today (the same list as getarchive_archivetoday_domain in defaults.js)
 	const ARCHIVE_TODAY_HOSTS = ["archive.is", "archive.ph", "archive.today", "archive.li", "archive.vn", "archive.fo", "archive.md"];
+
+	// The domain that Get Archive opens and copies for archive.today, see setArchiveTodayHost()
+	let archiveTodayHost = "archive.is";
+
+	function setArchiveTodayHost(host){
+		archiveTodayHost = ARCHIVE_TODAY_HOSTS.includes(host) ? host : "archive.is";
+	}
+
+	// Which snapshot of the Wayback Machine opens (getarchive_wayback_snapshot), see setWaybackMode()
+	const WAYBACK_PATHS = { "oldest": "1", "newest": "2", "calendar": "*" };
+	let waybackMode = "oldest";
+
+	function setWaybackMode(mode){
+		waybackMode = mode in WAYBACK_PATHS ? mode : "oldest";
+	}
+
+	// Errors that mean that a page or a whole site is gone for good (getarchive_retrieval_errors "gone")
+	const GONE_HTTP_CODES = [404, 410];
+	const GONE_NETWORK_ERRORS = ["NS_ERROR_UNKNOWN_HOST", "net::ERR_NAME_NOT_RESOLVED"];
+
+	// The wikis of the key Pause: the parameters of their citation template for an archived URL, and a comment for another URL
+	const WIKIS = {
+		"nl.wikipedia.org": {
+			archive: (url, date) => " |archiefurl=" + url + " |archiefdatum=" + formatDate(date, "nl-BE") + " |dodeurl=ja",
+			comment: (url) => "<!-- Actuele link: " + url + " -->"
+		},
+		"en.wikipedia.org": {
+			archive: (url, date) => " |archive-url=" + url + " |archive-date=" + isoDate(date) + " |url-status=dead",
+			comment: (url) => "<!-- Current link: " + url + " -->"
+		},
+		"de.wikipedia.org": {
+			archive: (url, date) => " |archiv-url=" + url + " |archiv-datum=" + isoDate(date) + " |offline=ja",
+			comment: (url) => "<!-- Aktueller Link: " + url + " -->"
+		}
+	};
+
+	function isoDate(date){
+		return date instanceof Date && !isNaN(date) ? date.toISOString().substring(0, 10) : "";
+	}
 
 	const ARCHIVE_TODAY_DATE = /^(\d{4})\.?(\d{2})\.?(\d{2})-?(\d{2})(\d{2})(\d{2})$/;
 
@@ -75,6 +127,17 @@
 	function isArchiveUrl(url){
 		let host = hostOf(url);
 		return host == "archive.org" || host.endsWith(".archive.org") || ARCHIVE_TODAY_HOSTS.includes(host) || host == "webcitation.org" || host == "archive.wikiwix.com";
+	}
+
+	// The service that serves this archive page, or null. Its own "Get" and "Save" menu items make no sense there.
+	function serviceOfArchiveUrl(url){
+		if(isWaybackUrl(url)){
+			return "archive.org";
+		}
+		if(isArchiveTodayUrl(url)){
+			return "archive.is";
+		}
+		return isWebCitationUrl(url) ? "webcitation.org" : null;
 	}
 
 	function isHttpUrl(url){
@@ -235,7 +298,7 @@
 		}
 	}
 
-	// "https://archive.ph/2012.05.30-154426/http://example.com/" => "https://archive.is/20120530154426/http://example.com/"
+	// "https://archive.ph/2012.05.30-154426/http://example.com/" => "https://archive.is/20120530154426/http://example.com/" (with the domain of setArchiveTodayHost())
 	function toLongArchiveTodayUrl(url){
 		let parsed = parseUrl(url);
 		if(parsed == null || !isArchiveTodayUrl(url)){
@@ -248,7 +311,7 @@
 		if(match == null){
 			return null;
 		}
-		return "https://archive.is/" + match.slice(1).join("") + path.substring(slash);
+		return "https://" + archiveTodayHost + "/" + match.slice(1).join("") + path.substring(slash);
 	}
 
 	function isPrivateHost(hostname){
@@ -262,20 +325,46 @@
 		return host.includes(":"); // IPv6 literal
 	}
 
-	// Decides if automatic retrieval may forward a failed page to an archive
-	function isGoodToArchive(url){
+	// The sites of getarchive_retrieval_exclude: one per line, * matches anything, a site also covers its subdomains.
+	// A pasted URL counts as its host. Empty lines and lines that start with # are skipped.
+	function parseHostPatterns(text){
+		return String(text || "").split(/\r?\n/).map((line) => line.trim().toLowerCase())
+			.filter((line) => line != "" && !line.startsWith("#"))
+			.map((line) => line.replace(/^[a-z]+:\/\//, "").replace(/[/?#].*$/, "").replace(/:\d+$/, ""))
+			.filter((line) => line != "");
+	}
+
+	function matchesHostPattern(host, pattern){
+		if(pattern.includes("*")){
+			let regex = new RegExp("^" + pattern.split("*").map((part) => part.replace(/[.+?^${}()|[\]\\]/g, "\\$&")).join(".*") + "$");
+			return regex.test(host);
+		}
+		return host == pattern || host.endsWith("." + pattern);
+	}
+
+	function isExcludedHost(hostname, exclude){
+		let host = String(hostname || "").toLowerCase();
+		return parseHostPatterns(exclude).some((pattern) => matchesHostPattern(host, pattern));
+	}
+
+	// Decides if automatic retrieval may forward a failed page to an archive.
+	// exclude: the sites of getarchive_retrieval_exclude (by default wikis on .org, which answer 404 for pages that don't exist yet)
+	function isGoodToArchive(url, exclude){
 		let parsed = parseUrl(url);
 		if(parsed == null || !isHttpUrl(url) || isArchiveUrl(url) || isPrivateHost(parsed.hostname)){
 			return false;
 		}
-		// Wikis answer with 404 for pages that do not exist yet, which is not a dead link
-		let host = parsed.hostname.toLowerCase();
-		return !(host.includes("wiki") && host.endsWith(".org"));
+		return !isExcludedHost(parsed.hostname, exclude === undefined ? "*wiki*.org" : exclude);
 	}
 
-	// True when a main frame response means that the page is (probably) gone
-	function isFailedResponse(statusCode, responseHeaders){
-		if(!HTTP_FAIL_CODES.includes(statusCode)){
+	// True when a network error of a main frame means that the site is (probably) gone. mode: getarchive_retrieval_errors.
+	function isFailedNetworkError(error, mode){
+		return (mode == "gone" ? GONE_NETWORK_ERRORS : NETWORK_FAIL_ERRORS).includes(error);
+	}
+
+	// True when a main frame response means that the page is (probably) gone. mode: getarchive_retrieval_errors.
+	function isFailedResponse(statusCode, responseHeaders, mode){
+		if(!(mode == "gone" ? GONE_HTTP_CODES : HTTP_FAIL_CODES).includes(statusCode)){
 			return false;
 		}
 		// A bot check (Cloudflare) answers with an error code, but the page itself is fine
@@ -305,15 +394,77 @@
 		return isHttpUrl(url) || /^ftp:\/\//i.test(url) ? url : null;
 	}
 
-	// Text to paste on nl.wikipedia.org: archive parameters for {{Citeer web}}, or a comment with the current URL
-	function getPasteComment(url, hostname){
-		if(hostname != "nl.wikipedia.org"){
+	// Text to paste on the chosen wiki (getarchive_wiki, nl.wikipedia.org by default): the archive parameters of its
+	// citation template ({{Citeer web}}, {{Cite web}}, {{Internetquelle}}), or a comment with the current URL. Elsewhere the URL.
+	function getPasteComment(url, hostname, wiki){
+		let chosen = wiki === undefined ? "nl.wikipedia.org" : wiki;
+		if(hostname != chosen || WIKIS[chosen] == null){
 			return url;
 		}
 		if(isArchiveUrl(url)){
-			return " |archiefurl=" + url + " |archiefdatum=" + formatDate(getDateFromUrl(url), "nl-BE") + " |dodeurl=ja";
+			return WIKIS[chosen].archive(url, getDateFromUrl(url));
 		}
-		return "<!-- Actuele link: " + url + " -->";
+		return WIKIS[chosen].comment(url);
+	}
+
+	/// Checking whether archive.org has a page (getarchive_check_archives; archive.today is never asked: it has no API and
+	/// limits such questions). A check gives { state, date, url }: state "found" or "none", or null when the answer can't be
+	/// read: then nothing is known.
+
+	// Wayback Machine availability API: the snapshot closest to the timestamp, the newest without one
+	function buildWaybackCheckUrl(url, oldest){
+		return "https://archive.org/wayback/available?url=" + encodeURIComponent(url) + (oldest ? "&timestamp=1" : "");
+	}
+
+	function parseWaybackCheck(data){
+		if(data == null || typeof data != "object" || data.archived_snapshots == null || typeof data.archived_snapshots != "object"){
+			return null;
+		}
+		let closest = data.archived_snapshots.closest;
+		if(closest == null || closest.available !== true || typeof closest.url != "string"){
+			return { state: "none", date: null, url: null };
+		}
+		return { state: "found", date: getDateFromUrl(closest.url), url: closest.url.replace(/^http:/, "https:") };
+	}
+
+	// archive.today has no API, but a Memento TimeMap: one line per snapshot, <url>; rel="...memento..."; datetime="...".
+	// Only asked when the user copies an archive link (never in the background).
+	// Always on archive.today, whatever the domain of the options: archive.is and archive.ph answer every request without
+	// their cookie with a captcha (status 200), archive.today answers with the TimeMap. The copied link gets the domain of the options.
+	const ARCHIVE_TODAY_TIMEMAP_HOST = "archive.today";
+
+	function buildArchiveTodayTimemapUrl(url){
+		return "https://" + ARCHIVE_TODAY_TIMEMAP_HOST + "/timemap/" + url;
+	}
+
+	// The newest snapshot of a TimeMap, as the long link with the date on the domain of the options: { state, date, url },
+	// state "none" when archive.today answers 404, state "captcha" when it asks for its security check (with status 200 or 429),
+	// or null when the answer can't be read (an error).
+	function parseArchiveTodayTimemap(status, text){
+		if(status == 404){
+			return { state: "none", date: null, url: null };
+		}
+		let body = String(text || "");
+		let isTimemap = status == 200 && /rel="[^"]*original/.test(body);
+		if(!isTimemap && /recaptcha|hcaptcha|cf-turnstile|security check/i.test(body)){
+			return { state: "captcha", date: null, url: null };
+		}
+		if(!isTimemap){
+			return null;
+		}
+		let mementos = Array.from(body.matchAll(/<([^>]+)>;\s*rel="[^"]*\bmemento\b[^"]*";[^,\n]*?datetime="([^"]+)"/g));
+		if(mementos.length == 0){
+			return { state: "none", date: null, url: null };
+		}
+		let last = mementos[mementos.length - 1];
+		let date = new Date(last[2]);
+		let url = toLongArchiveTodayUrl(last[1]) || last[1].replace(/^http:/, "https:");
+		return { state: "found", date: isNaN(date) ? null : date, url: url };
+	}
+
+	// Special:LinkSearch of a wiki: the pages that link to this URL
+	function buildLinkSearchUrl(wiki, url){
+		return "https://" + wiki + "/w/index.php?title=Special:LinkSearch&target=" + encodeURIComponent(url);
 	}
 
 	function decodeUrlForDisplay(url){
@@ -403,14 +554,25 @@
 		return { query: decodeUrlForDisplay(target).replace(/[_-]/g, " "), newTab: false };
 	}
 
-	function buildSearchUrl(engine, query){
+	// engine: a built-in search engine or the id of one of customEngines ({ id, name, url } with %s for the search terms)
+	// wiki: the host of getarchive_wiki, for the search engine "wiki" (its own search, Special:Search)
+	function buildSearchUrl(engine, query, customEngines, wiki){
+		let custom = (customEngines || []).find((other) => other.id == engine);
+		if(custom != null){
+			return custom.url.split("%s").join(encodeURIComponent(query));
+		}
+		if(engine == "wiki"){
+			return "https://" + (wiki || "nl.wikipedia.org") + "/w/index.php?search=" + encodeURIComponent(query);
+		}
 		let base = SEARCH_ENGINES[engine] || SEARCH_ENGINES.google;
 		return base + encodeURIComponent(query);
 	}
 
 	GetArchive.services = {
-		SERVICES, SEARCH_ENGINES, HTTP_FAIL_CODES, NETWORK_FAIL_ERRORS, ARCHIVE_TODAY_HOSTS,
-		isHttpUrl, hostOf, isWaybackUrl, isArchiveTodayUrl, isWebCitationUrl, isArchiveUrl, isSnapshotUrl, isArchiveTodayListingUrl,
+		SERVICES, SEARCH_ENGINES, SEARCH_ENGINE_NAMES, HTTP_FAIL_CODES, NETWORK_FAIL_ERRORS, ARCHIVE_TODAY_HOSTS, WIKIS, setArchiveTodayHost, setWaybackMode,
+		parseHostPatterns, isExcludedHost, isFailedNetworkError, buildLinkSearchUrl,
+		buildWaybackCheckUrl, parseWaybackCheck, buildArchiveTodayTimemapUrl, parseArchiveTodayTimemap,
+		isHttpUrl, hostOf, isWaybackUrl, isArchiveTodayUrl, isWebCitationUrl, isArchiveUrl, serviceOfArchiveUrl, isSnapshotUrl, isArchiveTodayListingUrl,
 		extractOriginalUrl, buildArchiveUrl, buildSaveUrl, getDateFromUrl, formatDate, toLongArchiveTodayUrl,
 		isGoodToArchive, isFailedResponse, cleanUrl, findUrlInText, getPasteComment, decodeUrlForDisplay, isInvalidPage, isEditPageUrl, buildSearchQuery, buildSearchUrl
 	};

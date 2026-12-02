@@ -1,0 +1,527 @@
+{
+	"extensionDescription": {
+		"message": "Obtiene una versión anterior de una página web desde archive.org, archive.today o webcitation.org."
+	},
+	"preferences": {
+		"message": "Preferencias"
+	},
+	"menus": {
+		"message": "Menús contextuales"
+	},
+	"shortcuts": {
+		"message": "Atajos"
+	},
+	"appearance": {
+		"message": "Apariencia"
+	},
+	"link_donate": {
+		"message": "Donar"
+	},
+	"language": {
+		"message": "Idioma"
+	},
+	"language_browser": {
+		"message": "Idioma del navegador"
+	},
+	"default_archive_service": {
+		"message": "Servicio de archivo predeterminado"
+	},
+	"default_archive_service_descr": {
+		"message": "Servicio de archivo que usan el botón de la barra de herramientas y la recuperación automática."
+	},
+	"automatic_retrieval": {
+		"message": "Recuperación automática"
+	},
+	"automatic_retrieval_descr": {
+		"message": "Cuando una página no se puede cargar o el servidor devuelve un error como 404, abrir una copia archivada del servicio de archivo predeterminado. Si está desactivado, una notificación te remite al botón de la barra de herramientas."
+	},
+	"related_tabs": {
+		"message": "Abrir pestañas nuevas después de la pestaña actual"
+	},
+	"related_tabs_descr": {
+		"message": "Abrir las pestañas nuevas junto a la pestaña actual, como pestañas relacionadas."
+	},
+	"automatic_forward": {
+		"message": "Abrir automáticamente una captura en archive.today"
+	},
+	"automatic_forward_descr": {
+		"message": "Cuando archive.today muestra la lista de capturas de una página, abrir la primera. Si no hay ninguna captura, una notificación te avisa."
+	},
+	"hide_donation_banner": {
+		"message": "Ocultar el banner de donación en archive.org"
+	},
+	"hide_donation_banner_descr": {
+		"message": "Oculta el banner de la parte superior de las páginas de archive.org que pide una donación."
+	},
+	"prefer_long_link": {
+		"message": "Copiar el enlace largo en archive.today"
+	},
+	"prefer_long_link_descr": {
+		"message": "Copiar un enlace con la fecha y la URL original, como https://archive.is/20190101120000/https://example.com/, en lugar del enlace corto."
+	},
+	"search_engine_auto": {
+		"message": "Motor de búsqueda predeterminado del navegador"
+	},
+	"context_menu": {
+		"message": "Menú contextual"
+	},
+	"context_menu_descr": {
+		"message": "Elementos que se muestran en el menú contextual de una página, un enlace, una selección o un campo de texto."
+	},
+	"context_menu_copy": {
+		"message": "En una página archivada: copiar la URL y cerrar la pestaña"
+	},
+	"context_menu_paste": {
+		"message": "En un campo de texto: pegar la URL del portapapeles"
+	},
+	"action_menu": {
+		"message": "Menú del botón de la barra de herramientas"
+	},
+	"action_menu_descr": {
+		"message": "Elementos que se muestran al hacer clic derecho en el botón de la barra de herramientas."
+	},
+	"keyboard_shortcuts": {
+		"message": "Servicios de archivo"
+	},
+	"keyboard_shortcuts_descr": {
+		"message": "Abre el enlace seleccionado o la página actual en un servicio de archivo. Haz clic en un campo y pulsa el atajo, por ejemplo Ctrl+3 o Alt+Mayús+A. Retroceso lo elimina."
+	},
+	"shortcut_invalid": {
+		"message": "No se puede usar este atajo. Pulsa Ctrl, Alt o Meta junto con una tecla."
+	},
+	"ctrl_c_descr": {
+		"message": "Copiar la URL de la página"
+	},
+	"ctrl_c_require_focus": {
+		"message": "No en campos de texto"
+	},
+	"single_keys_services": {
+		"message": "Abrir la página actual en archive.org, archive.today o webcitation.org"
+	},
+	"single_keys_search": {
+		"message": "Buscar la página"
+	},
+	"single_keys_copy": {
+		"message": "Copiar la URL y cerrar la pestaña"
+	},
+	"single_keys_close": {
+		"message": "Cerrar la pestaña"
+	},
+	"single_keys_insert": {
+		"message": "Pegar la URL del portapapeles sin espacios"
+	},
+	"single_keys_pause": {
+		"message": "Pegar la URL como referencia de archivo"
+	},
+	"single_keys_linksearch": {
+		"message": "Buscar las páginas de tu wiki que enlazan a la página actual"
+	},
+	"icon_theme": {
+		"message": "Tema de iconos"
+	},
+	"icon_theme_descr": {
+		"message": "De forma predeterminada, los iconos siguen el tema del navegador: iconos claros en un tema oscuro, iconos oscuros en un tema claro. También puedes usar siempre iconos oscuros o claros."
+	},
+	"icon_theme_auto": {
+		"message": "Seguir el tema del navegador"
+	},
+	"icon_theme_dark": {
+		"message": "Usar siempre iconos oscuros"
+	},
+	"icon_theme_light": {
+		"message": "Usar siempre iconos claros"
+	},
+	"icon_theme_dark_notiflight": {
+		"message": "Usar iconos oscuros, excepto en las notificaciones"
+	},
+	"icon_theme_light_notifdark": {
+		"message": "Usar iconos claros, excepto en las notificaciones"
+	},
+	"restore_defaults": {
+		"message": "Restaurar valores predeterminados"
+	},
+	"restore_defaults_descr": {
+		"message": "Devolver todas las preferencias a sus valores predeterminados. Guarda las preferencias para conservarlas."
+	},
+	"revert_changes": {
+		"message": "Deshacer cambios"
+	},
+	"revert_changes_descr": {
+		"message": "Devuelve las preferencias a como estaban al abrir esta página."
+	},
+	"notify_preferences_saved": {
+		"message": "Guardado"
+	},
+	"menu_get_archiveorg": {
+		"message": "Obtener de archive.org"
+	},
+	"menu_get_archiveis": {
+		"message": "Obtener de archive.today"
+	},
+	"menu_get_webcitation": {
+		"message": "Obtener de WebCitation.org"
+	},
+	"menu_save_archiveorg": {
+		"message": "Guardar en archive.org"
+	},
+	"menu_save_archiveis": {
+		"message": "Guardar en archive.today"
+	},
+	"menu_copy_close": {
+		"message": "Copiar URL y cerrar pestaña"
+	},
+	"menu_paste": {
+		"message": "Pegar URL"
+	},
+	"menu_paste_reference": {
+		"message": "Pegar como referencia de archivo"
+	},
+	"menu_options": {
+		"message": "Opciones"
+	},
+	"menu_search": {
+		"message": "Buscar con $ENGINE$",
+		"placeholders": {
+			"engine": {
+				"content": "$1",
+				"example": "Google"
+			}
+		}
+	},
+	"menu_search_default_engine": {
+		"message": "Buscar con el motor de búsqueda predeterminado"
+	},
+	"notify_copied_title": {
+		"message": "URL ($HOST$) copiada al portapapeles",
+		"placeholders": {
+			"host": {
+				"content": "$1",
+				"example": "web.archive.org"
+			}
+		}
+	},
+	"notify_copy_failed": {
+		"message": "No se pudo copiar la URL al portapapeles."
+	},
+	"notify_not_found": {
+		"message": "Get Archive no encontró ninguna página archivada. Prueba a buscar la página con la tecla g o el menú contextual."
+	},
+	"notify_unsupported_page": {
+		"message": "Get Archive no puede obtener una copia archivada de esta página."
+	},
+	"notify_load_failed_auto": {
+		"message": "No se pudo cargar esta página ($REASON$); obteniendo la versión archivada.",
+		"placeholders": {
+			"reason": {
+				"content": "$1",
+				"example": "404"
+			}
+		}
+	},
+	"notify_load_failed_manual": {
+		"message": "No se pudo cargar esta página ($REASON$). Haz clic en el botón de la barra de herramientas para obtener una versión archivada.",
+		"placeholders": {
+			"reason": {
+				"content": "$1",
+				"example": "404"
+			}
+		}
+	},
+	"group_general": {
+		"message": "General"
+	},
+	"shortcuts_enabled": {
+		"message": "Atajos de teclado"
+	},
+	"shortcuts_enabled_descr": {
+		"message": "Usar los atajos de teclado de abajo en las páginas web."
+	},
+	"shortcut_placeholder": {
+		"message": "Pulsa un atajo"
+	},
+	"shortcut_single_key": {
+		"message": "Añade Ctrl, Alt o Meta: una tecla sola molestaría al escribir."
+	},
+	"shortcut_reserved": {
+		"message": "El navegador se reserva este atajo, así que no hace nada en las páginas web."
+	},
+	"shortcut_duplicate": {
+		"message": "También se usa para: $WHAT$",
+		"placeholders": {
+			"what": {
+				"content": "$1",
+				"example": "Ctrl+C"
+			}
+		}
+	},
+	"keys_page": {
+		"message": "En todas las páginas"
+	},
+	"keys_page_descr": {
+		"message": "Cuando no hay texto seleccionado y ningún campo de texto tiene el foco."
+	},
+	"keys_archive": {
+		"message": "En una página archivada"
+	},
+	"keys_archive_descr": {
+		"message": "En archive.org, archive.today y los demás archivos."
+	},
+	"keys_field": {
+		"message": "En un campo de texto"
+	},
+	"keys_field_descr": {
+		"message": "Donde escribes texto, por ejemplo al editar una wiki."
+	},
+	"single_keys_close_warning": {
+		"message": "Cierra la pestaña al instante, sin preguntar."
+	},
+	"single_keys_pause_descr": {
+		"message": "En tu wiki (ver Preferencias), una URL archivada se convierte en los parámetros de archivo de su plantilla de cita y otra URL en un comentario. En otros sitios, igual que Insert."
+	},
+	"preview": {
+		"message": "Vista previa"
+	},
+	"preview_empty": {
+		"message": "Sin elementos"
+	},
+	"preview_archive_only": {
+		"message": "página archivada"
+	},
+	"preview_field_only": {
+		"message": "campo de texto"
+	},
+	"search_engines": {
+		"message": "Motores de búsqueda"
+	},
+	"search_engines_descr": {
+		"message": "El menú contextual tiene un elemento por cada motor de búsqueda que marques, así eliges al buscar. El predeterminado lo usa la tecla g."
+	},
+	"search_engine_default": {
+		"message": "Predeterminado (tecla g)"
+	},
+	"search_add": {
+		"message": "Añadir un motor de búsqueda"
+	},
+	"search_add_name": {
+		"message": "Nombre"
+	},
+	"search_add_url": {
+		"message": "https://example.com/search?q=%s"
+	},
+	"search_add_button": {
+		"message": "Añadir"
+	},
+	"search_add_descr": {
+		"message": "Busca en el sitio, copia la dirección de los resultados y pon %s donde están los términos de búsqueda."
+	},
+	"search_add_name_missing": {
+		"message": "Dale un nombre al motor de búsqueda."
+	},
+	"search_add_url_invalid": {
+		"message": "Usa una dirección que empiece por https:// o http:// y tenga %s donde van los términos de búsqueda."
+	},
+	"search_remove": {
+		"message": "Quitar"
+	},
+	"archivetoday_domain": {
+		"message": "Dominio"
+	},
+	"archivetoday_domain_descr": {
+		"message": "archive.today funciona en varios dominios. Elige otro si archive.is va lento o está bloqueado donde estás."
+	},
+	"menu_help": {
+		"message": "Ayuda"
+	},
+	"link_help": {
+		"message": "Ayuda"
+	},
+	"link_help_descr": {
+		"message": "Cómo usar Get Archive (en GitHub)"
+	},
+	"link_feedback": {
+		"message": "Comentarios"
+	},
+	"link_feedback_descr": {
+		"message": "Informar de un problema o proponer una idea (en GitHub)"
+	},
+	"retrieval_errors": {
+		"message": "Páginas muertas"
+	},
+	"retrieval_errors_descr": {
+		"message": "Qué errores cuentan como página muerta, para la recuperación automática y su notificación."
+	},
+	"retrieval_errors_all": {
+		"message": "Página no encontrada, errores del servidor y errores de red"
+	},
+	"retrieval_errors_gone": {
+		"message": "Solo cuando la página o el sitio ya no existe (404, 410, servidor desconocido)"
+	},
+	"retrieval_exclude": {
+		"message": "Omitir estos sitios"
+	},
+	"retrieval_exclude_descr": {
+		"message": "Sitios donde una página muerta se deja como está. Un sitio por línea; * equivale a cualquier cosa y un sitio también abarca sus subdominios. De forma predeterminada, los wikis en .org, que devuelven 404 para páginas que aún no existen."
+	},
+	"copy_on_load": {
+		"message": "Copiar la URL de la página archivada"
+	},
+	"copy_on_load_descr": {
+		"message": "Cuando una página archivada que abrió Get Archive termina de cargar, copiar su URL al portapapeles. La tecla c y el menú contextual siguen copiando aunque esto esté desactivado."
+	},
+	"open_in_background": {
+		"message": "Abrir pestañas nuevas en segundo plano"
+	},
+	"open_in_background_descr": {
+		"message": "Las páginas archivadas y las búsquedas que se abren en una pestaña nueva no te sacan de la pestaña actual."
+	},
+	"notifications": {
+		"message": "Notificaciones"
+	},
+	"notifications_descr": {
+		"message": "Las notificaciones que muestra Get Archive. El botón de la barra de herramientas sigue mostrando ✓ o ! según se haya copiado o no una URL."
+	},
+	"notifications_copy": {
+		"message": "Se copió la URL de una página archivada"
+	},
+	"notifications_retrieval": {
+		"message": "No se pudo cargar una página"
+	},
+	"notifications_errors": {
+		"message": "Algo no funcionó: no se copió, no se encontró ninguna página archivada"
+	},
+	"wayback_snapshot": {
+		"message": "Captura"
+	},
+	"wayback_snapshot_descr": {
+		"message": "La Wayback Machine suele tener muchas capturas de una página. La más reciente es la más parecida a la página que conocías, pero puede ser ella misma una página de error."
+	},
+	"wayback_snapshot_oldest": {
+		"message": "La captura más antigua"
+	},
+	"wayback_snapshot_newest": {
+		"message": "La captura más reciente"
+	},
+	"wayback_snapshot_calendar": {
+		"message": "El calendario con todas las capturas"
+	},
+	"show_webcitation": {
+		"message": "Mostrar WebCite"
+	},
+	"show_webcitation_descr": {
+		"message": "WebCite ya no archiva páginas nuevas. Activa esta opción para obtener páginas que archivó antes: entonces aparece en los menús, los atajos y el servicio de archivo predeterminado."
+	},
+	"group_wiki": {
+		"message": "Wiki"
+	},
+	"wiki": {
+		"message": "Tu wiki"
+	},
+	"wiki_descr": {
+		"message": "La tecla Pause y «Pegar como referencia de archivo» pegan allí una URL archivada como los parámetros de archivo de su plantilla de cita. Alt+L busca las páginas de este wiki que enlazan a la página actual."
+	},
+	"export_preferences": {
+		"message": "Exportar"
+	},
+	"export_preferences_descr": {
+		"message": "Guardar las preferencias en un fichero, para otro navegador u ordenador."
+	},
+	"import_preferences": {
+		"message": "Importar"
+	},
+	"import_preferences_descr": {
+		"message": "Cargar las preferencias desde un fichero exportado. «Deshacer cambios» restaura las anteriores."
+	},
+	"import_failed": {
+		"message": "Este fichero no contiene preferencias de Get Archive."
+	},
+	"search_key_off": {
+		"message": "La tecla g está desactivada, así que el motor de búsqueda predeterminado no se usa: solo busca el menú contextual."
+	},
+	"search_picker_title": {
+		"message": "Buscar esta página con"
+	},
+	"key_search_choose": {
+		"message": "Elegir el motor de búsqueda cuando hay varios marcados (después 1, 2, 3…)"
+	},
+	"check_archives": {
+		"message": "Comprobar si archive.org tiene la página actual"
+	},
+	"check_archives_descr": {
+		"message": "En cuanto una página está en primer plano, Get Archive pregunta a archive.org si la tiene. El botón de la barra de herramientas muestra entonces ✓ (verde) si archive.org tiene la página y ✕ (rojo) si no; su información emergente y su menú muestran la fecha de la copia más reciente. Si archive.org no tiene la página, se ofrece guardarla, y la recuperación automática abre archive.today en su lugar. Los enlaces y archive.today nunca se comprueban. La dirección de cada página que visitas se envía a archive.org; desactiva esta opción si no quieres que sea así."
+	},
+	"menu_not_archived": {
+		"message": "no archivada"
+	},
+	"notify_not_archived": {
+		"message": "$SERVICE$ no tiene ninguna copia de esta página. Haz clic aquí para guardarla.",
+		"placeholders": {
+			"service": {
+				"content": "$1",
+				"example": "archive.org"
+			}
+		}
+	},
+	"popup_not_archived": {
+		"message": "archive.org no tiene ninguna copia de esta página."
+	},
+	"menu_copylink": {
+		"message": "Copiar enlace del archivo"
+	},
+	"context_menu_copylink": {
+		"message": "Copiar el enlace del archivo, sin abrir el archivo"
+	},
+	"toolbar_action": {
+		"message": "Botón de la barra de herramientas"
+	},
+	"toolbar_action_descr": {
+		"message": "Lo que hace un clic en el botón de la barra de herramientas, con el servicio de archivo predeterminado."
+	},
+	"toolbar_action_open": {
+		"message": "Abrir el archivo"
+	},
+	"toolbar_action_copy": {
+		"message": "Copiar el enlace del archivo, sin abrirlo"
+	},
+	"toolbar_action_save": {
+		"message": "Guardar la página en el archivo"
+	},
+	"toolbar_action_menu": {
+		"message": "Mostrar un menú: abrir, copiar o guardar, y buscar"
+	},
+	"notify_snapshot_failed": {
+		"message": "$SERVICE$ no respondió, así que no se copió ningún enlace. Inténtalo más tarde o abre el archivo.",
+		"placeholders": {
+			"service": {
+				"content": "$1",
+				"example": "archive.today"
+			}
+		}
+	},
+	"notify_snapshot_captcha": {
+		"message": "$SERVICE$ pide una verificación de seguridad (captcha), así que no se copió ningún enlace. Haz clic aquí para abrir el archivo, completa la verificación y vuelve a intentarlo.",
+		"placeholders": {
+			"service": {
+				"content": "$1",
+				"example": "archive.today"
+			}
+		}
+	},
+	"notify_links_skipped": {
+		"message": "Se omitieron $COUNT$ enlaces sin captura.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"notify_copy_waiting": {
+		"message": "Pidiendo a $SERVICE$ el enlace de su captura…",
+		"placeholders": {
+			"service": {
+				"content": "$1",
+				"example": "archive.today"
+			}
+		}
+	}
+}

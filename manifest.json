@@ -3,7 +3,7 @@
 	"description": "__MSG_extensionDescription__",
 	"homepage_url": "https://github.com/Smile4ever/Get-Archive",
 	"manifest_version": 3,
-	"version": "2026.11.30.1",
+	"version": "2026.12.2",
 	"default_locale": "en",
 	"icons": {
 		"64": "icons/dark/getarchive-64.png",
@@ -17,8 +17,7 @@
 		"clipboardWrite",
 		"history",
 		"search",
-		"webRequest",
-		"offscreen"
+		"webRequest"
 	],
 	"host_permissions": [
 		"<all_urls>"
@@ -36,7 +35,8 @@
 				"size": 64
 			}
 		],
-		"default_title": "Get Archive"
+		"default_title": "Get Archive",
+		"default_popup": "popup.html"
 	},
 	"content_scripts": [
 		{
@@ -50,6 +50,17 @@
 				"src/content/getarchive.js"
 			],
 			"run_at": "document_idle"
+		},
+		{
+			"matches": [
+				"*://archive.org/*",
+				"*://*.archive.org/*"
+			],
+			"js": [
+				"src/core/defaults.js",
+				"src/content/archiveorg.js"
+			],
+			"run_at": "document_start"
 		}
 	],
 	"background": {
@@ -67,7 +78,7 @@
 			"strict_min_version": "140.0",
 			"data_collection_permissions": {
 				"required": [
-					"none"
+					"browsingActivity"
 				]
 			}
 		}

@@ -1,9 +1,12 @@
 {
 	"extensionDescription": {
-		"message": "Een oude versie ophalen van een webpagina via archive.org, archive.is of webcitation.org."
+		"message": "Een oude versie ophalen van een webpagina via archive.org, archive.today of webcitation.org."
 	},
 	"preferences": {
 		"message": "Voorkeuren"
+	},
+	"menus": {
+		"message": "Contextmenu's"
 	},
 	"shortcuts": {
 		"message": "Sneltoetsen"
@@ -13,9 +16,6 @@
 	},
 	"link_donate": {
 		"message": "Doneren"
-	},
-	"link_github": {
-		"message": "GitHub"
 	},
 	"language": {
 		"message": "Taal"
@@ -42,22 +42,22 @@
 		"message": "Nieuwe tabbladen naast het huidige tabblad openen als gerelateerde tabbladen."
 	},
 	"automatic_forward": {
-		"message": "Automatisch een momentopname openen op archive.is"
+		"message": "Automatisch een momentopname openen op archive.today"
 	},
 	"automatic_forward_descr": {
-		"message": "Als archive.is de lijst met momentopnamen van een pagina toont, de eerste openen. Is er geen momentopname, dan krijg je een melding."
+		"message": "Als archive.today de lijst met momentopnamen van een pagina toont, de eerste openen. Is er geen momentopname, dan krijg je een melding."
+	},
+	"hide_donation_banner": {
+		"message": "De donatiebanner op archive.org verbergen"
+	},
+	"hide_donation_banner_descr": {
+		"message": "Verbergt de banner bovenaan de pagina's van archive.org die om een donatie vraagt."
 	},
 	"prefer_long_link": {
-		"message": "De lange link kopiëren op archive.is"
+		"message": "De lange link kopiëren op archive.today"
 	},
 	"prefer_long_link_descr": {
 		"message": "Een link met de datum en de oorspronkelijke URL kopiëren, zoals https://archive.is/20190101120000/https://example.com/, in plaats van de korte link."
-	},
-	"search_engine": {
-		"message": "Zoekmachine"
-	},
-	"search_engine_descr": {
-		"message": "Zoekmachine die het contextmenu en de toets g gebruiken."
 	},
 	"search_engine_auto": {
 		"message": "Standaardzoekmachine van de browser"
@@ -66,61 +66,55 @@
 		"message": "Contextmenu"
 	},
 	"context_menu_descr": {
-		"message": "Archiefdiensten in het contextmenu van een pagina, link of selectie."
+		"message": "Items in het contextmenu van een pagina, link, selectie of tekstveld."
 	},
-	"disable_all_shortcuts": {
-		"message": "Alle sneltoetsen uitschakelen"
+	"context_menu_copy": {
+		"message": "Op een gearchiveerde pagina: de URL kopiëren en het tabblad sluiten"
 	},
-	"disable_all_shortcuts_descr": {
-		"message": "Zet dit uit om de sneltoetsen hieronder op webpagina's te gebruiken."
+	"context_menu_paste": {
+		"message": "In een tekstveld: de URL van het klembord plakken"
+	},
+	"action_menu": {
+		"message": "Menu van de werkbalkknop"
+	},
+	"action_menu_descr": {
+		"message": "Items die je ziet als je met rechts op de werkbalkknop klikt."
 	},
 	"keyboard_shortcuts": {
-		"message": "Sneltoetsen"
+		"message": "Archiefdiensten"
 	},
 	"keyboard_shortcuts_descr": {
-		"message": "De geselecteerde link of de huidige pagina openen in een archiefdienst, bijvoorbeeld met Ctrl+3 of Alt+Shift+A. Laat een veld leeg om geen sneltoets te gebruiken."
+		"message": "De geselecteerde link of de huidige pagina openen in een archiefdienst. Klik in een veld en druk de sneltoets in, bijvoorbeeld Ctrl+3 of Alt+Shift+A. Backspace verwijdert hem."
 	},
 	"shortcut_invalid": {
-		"message": "Deze sneltoets kan niet gebruikt worden. Gebruik wijzigingstoetsen en één toets, zoals Ctrl+3."
-	},
-	"ctrl_c": {
-		"message": "Ctrl+C"
+		"message": "Deze sneltoets kan niet gebruikt worden. Druk Ctrl, Alt of Meta samen met één toets in."
 	},
 	"ctrl_c_descr": {
-		"message": "Ctrl+C kopieert de URL van de pagina als er geen tekst geselecteerd is."
-	},
-	"ctrl_c_enable": {
-		"message": "Ctrl+C gebruiken"
+		"message": "De URL van de pagina kopiëren"
 	},
 	"ctrl_c_require_focus": {
 		"message": "Niet in tekstvelden"
 	},
-	"single_keys": {
-		"message": "Andere toetsen"
-	},
-	"single_keys_descr": {
-		"message": "Insert en Pause werken in een tekstveld. De andere toetsen werken als er geen tekst geselecteerd is en geen tekstveld de focus heeft."
-	},
 	"single_keys_services": {
-		"message": "De huidige pagina openen in archive.org, archive.is of webcitation.org"
+		"message": "De huidige pagina openen in archive.org, archive.today of webcitation.org"
 	},
 	"single_keys_search": {
 		"message": "De pagina opzoeken"
 	},
 	"single_keys_copy": {
-		"message": "Op een gearchiveerde pagina: de URL kopiëren en het tabblad sluiten"
+		"message": "De URL kopiëren en het tabblad sluiten"
 	},
 	"single_keys_close": {
 		"message": "Het tabblad sluiten"
 	},
 	"single_keys_insert": {
-		"message": "In een tekstveld: de URL van het klembord plakken zonder spaties"
+		"message": "De URL van het klembord plakken zonder spaties"
 	},
 	"single_keys_pause": {
-		"message": "In een tekstveld: de URL van het klembord plakken, op nl.wikipedia.org als archiefparameters (voor een gearchiveerde URL) of als commentaar"
+		"message": "De URL plakken als archiefverwijzing"
 	},
 	"single_keys_linksearch": {
-		"message": "De pagina's van nl.wikipedia.org zoeken die naar de huidige pagina linken"
+		"message": "De pagina's van jouw wiki zoeken die naar de huidige pagina linken"
 	},
 	"icon_theme": {
 		"message": "Icoonthema"
@@ -149,32 +143,41 @@
 	"restore_defaults_descr": {
 		"message": "Alle voorkeuren terugzetten naar hun standaardwaarde. Sla de voorkeuren op om ze te bewaren."
 	},
-	"unsaved_changes": {
-		"message": "Wijzigingen nog niet opgeslagen"
-	},
 	"revert_changes": {
 		"message": "Wijzigingen ongedaan maken"
 	},
-	"savepreferences": {
-		"message": "Voorkeuren opslaan"
+	"revert_changes_descr": {
+		"message": "De voorkeuren terugzetten zoals ze waren toen je deze pagina opende."
 	},
 	"notify_preferences_saved": {
-		"message": "Voorkeuren opgeslagen"
+		"message": "Opgeslagen"
 	},
 	"menu_get_archiveorg": {
-		"message": "Ophalen via Archive.org"
+		"message": "Ophalen via archive.org"
 	},
 	"menu_get_archiveis": {
-		"message": "Ophalen via Archive.is"
+		"message": "Ophalen via archive.today"
 	},
 	"menu_get_webcitation": {
 		"message": "Ophalen via WebCitation.org"
 	},
 	"menu_save_archiveorg": {
-		"message": "Opslaan in Archive.org"
+		"message": "Opslaan in archive.org"
 	},
 	"menu_save_archiveis": {
-		"message": "Opslaan in Archive.is"
+		"message": "Opslaan in archive.today"
+	},
+	"menu_copy_close": {
+		"message": "URL kopiëren en tabblad sluiten"
+	},
+	"menu_paste": {
+		"message": "URL plakken"
+	},
+	"menu_paste_reference": {
+		"message": "Plakken als archiefverwijzing"
+	},
+	"menu_options": {
+		"message": "Opties"
 	},
 	"menu_search": {
 		"message": "Zoeken met $ENGINE$",
@@ -221,6 +224,303 @@
 			"reason": {
 				"content": "$1",
 				"example": "404"
+			}
+		}
+	},
+	"group_general": {
+		"message": "Algemeen"
+	},
+	"shortcuts_enabled": {
+		"message": "Sneltoetsen"
+	},
+	"shortcuts_enabled_descr": {
+		"message": "De sneltoetsen hieronder gebruiken op webpagina's."
+	},
+	"shortcut_placeholder": {
+		"message": "Druk een sneltoets in"
+	},
+	"shortcut_single_key": {
+		"message": "Voeg Ctrl, Alt of Meta toe: een toets alleen zou het typen hinderen."
+	},
+	"shortcut_reserved": {
+		"message": "De browser houdt deze sneltoets voor zichzelf, dus hij doet niets op webpagina's."
+	},
+	"shortcut_duplicate": {
+		"message": "Ook gebruikt voor: $WHAT$",
+		"placeholders": {
+			"what": {
+				"content": "$1",
+				"example": "Ctrl+C"
+			}
+		}
+	},
+	"keys_page": {
+		"message": "Op elke pagina"
+	},
+	"keys_page_descr": {
+		"message": "Als er geen tekst geselecteerd is en geen tekstveld de focus heeft."
+	},
+	"keys_archive": {
+		"message": "Op een gearchiveerde pagina"
+	},
+	"keys_archive_descr": {
+		"message": "Op archive.org, archive.today en de andere archieven."
+	},
+	"keys_field": {
+		"message": "In een tekstveld"
+	},
+	"keys_field_descr": {
+		"message": "Waar je tekst typt, bijvoorbeeld als je een wiki bewerkt."
+	},
+	"single_keys_close_warning": {
+		"message": "Sluit het tabblad meteen, zonder te vragen."
+	},
+	"single_keys_pause_descr": {
+		"message": "Op jouw wiki (zie Voorkeuren) wordt een gearchiveerde URL de archiefparameters van het citeersjabloon en een andere URL een commentaar. Elders hetzelfde als Insert."
+	},
+	"preview": {
+		"message": "Voorbeeld"
+	},
+	"preview_empty": {
+		"message": "Geen items"
+	},
+	"preview_archive_only": {
+		"message": "gearchiveerde pagina"
+	},
+	"preview_field_only": {
+		"message": "tekstveld"
+	},
+	"search_engines": {
+		"message": "Zoekmachines"
+	},
+	"search_engines_descr": {
+		"message": "Het contextmenu heeft een item voor elke zoekmachine die je aanvinkt, zodat je kiest wanneer je zoekt. De standaard wordt gebruikt door de toets g."
+	},
+	"search_engine_default": {
+		"message": "Standaard (toets g)"
+	},
+	"search_add": {
+		"message": "Een zoekmachine toevoegen"
+	},
+	"search_add_name": {
+		"message": "Naam"
+	},
+	"search_add_url": {
+		"message": "https://example.com/search?q=%s"
+	},
+	"search_add_button": {
+		"message": "Toevoegen"
+	},
+	"search_add_descr": {
+		"message": "Zoek op de site, kopieer het adres van de resultaten en zet %s waar je zoektermen staan."
+	},
+	"search_add_name_missing": {
+		"message": "Geef de zoekmachine een naam."
+	},
+	"search_add_url_invalid": {
+		"message": "Gebruik een adres dat begint met https:// of http:// en %s bevat op de plaats van de zoektermen."
+	},
+	"search_remove": {
+		"message": "Verwijderen"
+	},
+	"archivetoday_domain": {
+		"message": "Domein"
+	},
+	"archivetoday_domain_descr": {
+		"message": "archive.today werkt op meerdere domeinen. Kies een ander als archive.is traag of geblokkeerd is waar je bent."
+	},
+	"menu_help": {
+		"message": "Help"
+	},
+	"link_help": {
+		"message": "Help"
+	},
+	"link_help_descr": {
+		"message": "Hoe je Get Archive gebruikt (op GitHub)"
+	},
+	"link_feedback": {
+		"message": "Feedback"
+	},
+	"link_feedback_descr": {
+		"message": "Een probleem melden of een idee voorstellen (op GitHub)"
+	},
+	"retrieval_errors": {
+		"message": "Dode pagina's"
+	},
+	"retrieval_errors_descr": {
+		"message": "Welke fouten tellen als een dode pagina, voor automatisch ophalen en de melding daarvan."
+	},
+	"retrieval_errors_all": {
+		"message": "Pagina niet gevonden, serverfouten en netwerkfouten"
+	},
+	"retrieval_errors_gone": {
+		"message": "Alleen als de pagina of de site weg is (404, 410, onbekende server)"
+	},
+	"retrieval_exclude": {
+		"message": "Deze sites overslaan"
+	},
+	"retrieval_exclude_descr": {
+		"message": "Sites waar een dode pagina met rust gelaten wordt. Eén site per regel; * staat voor alles en een site omvat ook zijn subdomeinen. Standaard wiki's op .org, die 404 geven voor pagina's die nog niet bestaan."
+	},
+	"copy_on_load": {
+		"message": "De URL van de gearchiveerde pagina kopiëren"
+	},
+	"copy_on_load_descr": {
+		"message": "Als een archief dat Get Archive opende geladen is, de URL ervan naar het klembord kopiëren. De toets c en het contextmenu kopiëren ook als dit uit staat."
+	},
+	"open_in_background": {
+		"message": "Nieuwe tabbladen op de achtergrond openen"
+	},
+	"open_in_background_descr": {
+		"message": "Archieven en zoekopdrachten die in een nieuw tabblad openen, halen je niet weg van het huidige tabblad."
+	},
+	"notifications": {
+		"message": "Meldingen"
+	},
+	"notifications_descr": {
+		"message": "De meldingen die Get Archive toont. De werkbalkknop toont nog altijd ✓ of ! als een URL wel of niet gekopieerd is."
+	},
+	"notifications_copy": {
+		"message": "De URL van een gearchiveerde pagina is gekopieerd"
+	},
+	"notifications_retrieval": {
+		"message": "Een pagina kon niet geladen worden"
+	},
+	"notifications_errors": {
+		"message": "Iets lukte niet: niet gekopieerd, geen gearchiveerde pagina gevonden"
+	},
+	"wayback_snapshot": {
+		"message": "Momentopname"
+	},
+	"wayback_snapshot_descr": {
+		"message": "De Wayback Machine heeft vaak veel momentopnamen van een pagina. De nieuwste ligt het dichtst bij de pagina zoals je die kende, maar kan zelf een foutpagina zijn."
+	},
+	"wayback_snapshot_oldest": {
+		"message": "De oudste momentopname"
+	},
+	"wayback_snapshot_newest": {
+		"message": "De nieuwste momentopname"
+	},
+	"wayback_snapshot_calendar": {
+		"message": "De kalender met alle momentopnamen"
+	},
+	"show_webcitation": {
+		"message": "WebCite tonen"
+	},
+	"show_webcitation_descr": {
+		"message": "WebCite archiveert geen nieuwe pagina's meer. Zet dit aan om pagina's op te halen die het vroeger archiveerde: het verschijnt dan in de menu's, de sneltoetsen en bij de standaard archiefdienst."
+	},
+	"group_wiki": {
+		"message": "Wiki"
+	},
+	"wiki": {
+		"message": "Jouw wiki"
+	},
+	"wiki_descr": {
+		"message": "De toets Pause en \"Plakken als archiefverwijzing\" plakken daar een gearchiveerde URL als de archiefparameters van het citeersjabloon. Alt+L zoekt de pagina's van deze wiki die naar de huidige pagina linken."
+	},
+	"export_preferences": {
+		"message": "Exporteren"
+	},
+	"export_preferences_descr": {
+		"message": "De voorkeuren in een bestand bewaren, voor een andere browser of computer."
+	},
+	"import_preferences": {
+		"message": "Importeren"
+	},
+	"import_preferences_descr": {
+		"message": "De voorkeuren uit een geëxporteerd bestand laden. \"Wijzigingen ongedaan maken\" zet de vorige terug."
+	},
+	"import_failed": {
+		"message": "Dit bestand bevat geen voorkeuren van Get Archive."
+	},
+	"search_key_off": {
+		"message": "De toets g staat uit, dus de standaardzoekmachine wordt niet gebruikt: alleen het contextmenu zoekt."
+	},
+	"search_picker_title": {
+		"message": "Deze pagina zoeken met"
+	},
+	"key_search_choose": {
+		"message": "De zoekmachine kiezen als er meerdere aangevinkt zijn (daarna 1, 2, 3…)"
+	},
+	"check_archives": {
+		"message": "Controleren of archive.org de huidige pagina heeft"
+	},
+	"check_archives_descr": {
+		"message": "Zodra een pagina vooraan staat, vraagt Get Archive aan archive.org of het die heeft. De werkbalkknop toont dan ✓ (groen) als archive.org de pagina heeft en ✕ (rood) als niet; de tooltip en het menu tonen de datum van de nieuwste kopie. Heeft archive.org de pagina niet, dan krijg je het aanbod om ze op te slaan, en automatisch ophalen opent archive.today. Links en archive.today worden nooit gecontroleerd. Het adres van elke pagina die je bezoekt gaat naar archive.org; zet dit uit als je dat niet wilt."
+	},
+	"menu_not_archived": {
+		"message": "niet gearchiveerd"
+	},
+	"notify_not_archived": {
+		"message": "$SERVICE$ heeft geen kopie van deze pagina. Klik hier om ze op te slaan.",
+		"placeholders": {
+			"service": {
+				"content": "$1",
+				"example": "archive.org"
+			}
+		}
+	},
+	"popup_not_archived": {
+		"message": "archive.org heeft geen kopie van deze pagina."
+	},
+	"menu_copylink": {
+		"message": "Archieflink kopiëren"
+	},
+	"context_menu_copylink": {
+		"message": "De archieflink kopiëren, zonder het archief te openen"
+	},
+	"toolbar_action": {
+		"message": "Werkbalkknop"
+	},
+	"toolbar_action_descr": {
+		"message": "Wat een klik op de werkbalkknop doet, met de standaard archiefdienst."
+	},
+	"toolbar_action_open": {
+		"message": "Het archief openen"
+	},
+	"toolbar_action_copy": {
+		"message": "De archieflink kopiëren, zonder te openen"
+	},
+	"toolbar_action_save": {
+		"message": "De pagina in het archief opslaan"
+	},
+	"toolbar_action_menu": {
+		"message": "Een menu tonen: openen, kopiëren of opslaan, en zoeken"
+	},
+	"notify_snapshot_failed": {
+		"message": "$SERVICE$ antwoordde niet, dus er is geen link gekopieerd. Probeer het later opnieuw, of open het archief.",
+		"placeholders": {
+			"service": {
+				"content": "$1",
+				"example": "archive.today"
+			}
+		}
+	},
+	"notify_snapshot_captcha": {
+		"message": "$SERVICE$ vraagt een beveiligingscontrole (captcha), dus er is geen link gekopieerd. Klik hier om het archief te openen, doe de controle en probeer het opnieuw.",
+		"placeholders": {
+			"service": {
+				"content": "$1",
+				"example": "archive.today"
+			}
+		}
+	},
+	"notify_links_skipped": {
+		"message": "$COUNT$ links zonder momentopname zijn weggelaten.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"notify_copy_waiting": {
+		"message": "$SERVICE$ wordt gevraagd naar de link van zijn momentopname…",
+		"placeholders": {
+			"service": {
+				"content": "$1",
+				"example": "archive.today"
 			}
 		}
 	}

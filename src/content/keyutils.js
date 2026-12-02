@@ -70,7 +70,53 @@
 		return false;
 	}
 
-	GetArchive.keyutils = { parseShortcut, isSingleKey, matchesShortcut };
+	// How formatShortcut() writes keys whose name has more than one capital
+	const KEY_NAMES = {
+		"pageup": "PageUp", "pagedown": "PageDown", "arrowup": "ArrowUp", "arrowdown": "ArrowDown", "arrowleft": "ArrowLeft", "arrowright": "ArrowRight",
+		"printscreen": "PrintScreen", "scrolllock": "ScrollLock", "numlock": "NumLock", "capslock": "CapsLock", "contextmenu": "ContextMenu"
+	};
+
+	// "CTRL+3", "alt-shift-a" => "Ctrl+3", "Alt+Shift+A". An invalid shortcut is returned as it is.
+	function formatShortcut(shortcut){
+		let parsed = parseShortcut(shortcut);
+		if(parsed == null){
+			return String(shortcut || "").trim();
+		}
+		let parts = [];
+		if(parsed.ctrl) parts.push("Ctrl");
+		if(parsed.alt) parts.push("Alt");
+		if(parsed.shift) parts.push("Shift");
+		if(parsed.meta) parts.push("Meta");
+		let key = parsed.key;
+		parts.push(KEY_NAMES[key] || (key.length == 1 ? key.toUpperCase() : key.charAt(0).toUpperCase() + key.substring(1)));
+		return parts.join("+");
+	}
+
+	// The shortcut of a keydown event, like "Ctrl+Shift+A", or null while only modifier keys are down.
+	// Letters and digits by position, so a shortcut works the same on QWERTY and AZERTY (see matchesShortcut()).
+	function shortcutFromEvent(event){
+		let key = String(event.key || "");
+		if(["Control", "Alt", "Shift", "Meta", "OS", "AltGraph", "Hyper", "Super", "Dead", "Unidentified", ""].includes(key)){
+			return null;
+		}
+		let code = String(event.code || "");
+		let match = /^(?:Digit|Numpad)(\d)$/.exec(code) || /^Key([A-Z])$/.exec(code);
+		if(match){
+			key = match[1];
+		} else if(key == " "){
+			key = "Space";
+		}
+		// A key "+" or "-" is fine: parseShortcut() reads a trailing + or - as the key
+		let parts = [];
+		if(event.ctrlKey) parts.push("ctrl");
+		if(event.altKey) parts.push("alt");
+		if(event.shiftKey) parts.push("shift");
+		if(event.metaKey) parts.push("meta");
+		parts.push(key);
+		return formatShortcut(parts.join("+"));
+	}
+
+	GetArchive.keyutils = { parseShortcut, isSingleKey, matchesShortcut, formatShortcut, shortcutFromEvent };
 
 	if(typeof module === "object" && module.exports){
 		module.exports = GetArchive.keyutils;

@@ -5,7 +5,7 @@ const assert = require("node:assert");
 const fs = require("fs");
 const path = require("path");
 const { ROOT } = require("./helpers.js");
-const { COMMON_FILES, TARGETS, buildManifest } = require("../scripts/build.js");
+const { COMMON_FILES, TARGETS, CHROME_PERMISSIONS, buildManifest } = require("../scripts/build.js");
 
 function inBuild(target, file){
 	return COMMON_FILES.concat(TARGETS[target].files).some((included) => file == included || file.startsWith(included + "/"));
@@ -29,6 +29,13 @@ for(let target of Object.keys(TARGETS)){
 		}
 	});
 }
+
+test("manifest.json in the repository has no Chrome-only permissions, so Firefox loads it without warnings", () => {
+	let manifest = JSON.parse(fs.readFileSync(path.join(ROOT, "manifest.json"), "utf8"));
+	for(let permission of CHROME_PERMISSIONS){
+		assert.ok(!manifest.permissions.includes(permission), permission);
+	}
+});
 
 test("firefox: background scripts, without the keys and permissions of Chrome", () => {
 	let manifest = buildManifest("firefox");
@@ -70,4 +77,21 @@ test("chrome: the offscreen document and its scripts are only in the Chrome buil
 		assert.ok(inBuild("chrome", file) && !inBuild("firefox", file), file);
 	}
 	assert.match(fs.readFileSync(path.join(ROOT, "src/background/offscreen-clipboard.js"), "utf8"), /url: "offscreen\.html"/);
+});
+
+test("the popup of the toolbar button and its files are in both builds", () => {
+	let html = fs.readFileSync(path.join(ROOT, "popup.html"), "utf8");
+	let script = fs.readFileSync(path.join(ROOT, "popup.js"), "utf8");
+	let files = ["popup.html"].concat(Array.from(html.matchAll(/(?:src|href)="([^"]+)"/g), (match) => match[1]));
+	assert.deepStrictEqual(files, ["popup.html", "css/popup.css", "src/core/defaults.js", "src/core/services.js", "popup.js"]);
+	// The icons of the buttons are in popup.js
+	let icons = Array.from(new Set(Array.from(script.matchAll(/"(icons\/[^"]+)"/g), (match) => match[1])));
+	assert.deepStrictEqual(icons.sort(), ["icons/archiveis32.png", "icons/archiveorg32.png", "icons/search/auto.svg"]);
+	files = files.concat(icons);
+	for(let target of Object.keys(TARGETS)){
+		for(let file of files){
+			assert.ok(inBuild(target, file) && fs.existsSync(path.join(ROOT, file)), target + ": " + file);
+		}
+	}
+	assert.match(fs.readFileSync(path.join(ROOT, "src/background/background.js"), "utf8"), /const POPUP = "popup.html";/);
 });

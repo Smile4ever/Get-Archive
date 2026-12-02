@@ -45,3 +45,28 @@ test("matchesShortcut: letters by position only with Ctrl, Alt or Meta", () => {
 	assert.ok(keyutils.matchesShortcut("pause", key({ key: "Pause", code: "Pause" })));
 	assert.ok(keyutils.matchesShortcut("insert", key({ key: "Insert", code: "Insert" })));
 });
+
+test("formatShortcut writes a shortcut the same way, whatever was typed", () => {
+	assert.strictEqual(keyutils.formatShortcut("CTRL+3"), "Ctrl+3");
+	assert.strictEqual(keyutils.formatShortcut("alt-shift-a"), "Alt+Shift+A");
+	assert.strictEqual(keyutils.formatShortcut("ctrl+-"), "Ctrl+-");
+	assert.strictEqual(keyutils.formatShortcut("ctrl+pagedown"), "Ctrl+PageDown");
+	assert.strictEqual(keyutils.formatShortcut(" "), "");
+	assert.strictEqual(keyutils.formatShortcut("hyper+x"), "Meta+X");
+	assert.strictEqual(keyutils.formatShortcut("bogus+x"), "bogus+x", "an invalid shortcut stays as it is");
+});
+
+test("shortcutFromEvent: the shortcut that the options page records", () => {
+	assert.strictEqual(keyutils.shortcutFromEvent(key({ key: "Control", code: "ControlLeft", ctrlKey: true })), null, "only a modifier so far");
+	// AZERTY: Ctrl with the key of 3 gives the character "
+	assert.strictEqual(keyutils.shortcutFromEvent(key({ key: "\"", code: "Digit3", ctrlKey: true })), "Ctrl+3");
+	assert.strictEqual(keyutils.shortcutFromEvent(key({ key: "Å", code: "KeyA", altKey: true, shiftKey: true })), "Alt+Shift+A");
+	assert.strictEqual(keyutils.shortcutFromEvent(key({ key: " ", code: "Space", ctrlKey: true })), "Ctrl+Space");
+	assert.strictEqual(keyutils.shortcutFromEvent(key({ key: "PageDown", code: "PageDown", ctrlKey: true })), "Ctrl+PageDown");
+	assert.strictEqual(keyutils.shortcutFromEvent(key({ key: "F5", code: "F5" })), "F5");
+
+	// What is recorded also works on a web page
+	for(let event of [key({ key: "\"", code: "Digit3", ctrlKey: true }), key({ key: " ", code: "Space", ctrlKey: true }), key({ key: "+", code: "Equal", ctrlKey: true, shiftKey: true })]){
+		assert.ok(keyutils.matchesShortcut(keyutils.shortcutFromEvent(event), event), JSON.stringify(event));
+	}
+});

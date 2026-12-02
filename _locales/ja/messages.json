@@ -1,0 +1,527 @@
+{
+	"extensionDescription": {
+		"message": "archive.org、archive.today、webcitation.org からウェブページの以前のバージョンを取得します。"
+	},
+	"preferences": {
+		"message": "設定"
+	},
+	"menus": {
+		"message": "コンテキストメニュー"
+	},
+	"shortcuts": {
+		"message": "ショートカット"
+	},
+	"appearance": {
+		"message": "外観"
+	},
+	"link_donate": {
+		"message": "寄付"
+	},
+	"language": {
+		"message": "言語"
+	},
+	"language_browser": {
+		"message": "ブラウザーの言語"
+	},
+	"default_archive_service": {
+		"message": "既定のアーカイブサービス"
+	},
+	"default_archive_service_descr": {
+		"message": "ツールバーボタンと自動取得で使うアーカイブサービスです。"
+	},
+	"automatic_retrieval": {
+		"message": "自動取得"
+	},
+	"automatic_retrieval_descr": {
+		"message": "ページを読み込めないとき、またはサーバーが 404 などのエラーを返したときに、既定のアーカイブサービスからアーカイブを開きます。オフの場合は、ツールバーボタンを使うよう通知で案内します。"
+	},
+	"related_tabs": {
+		"message": "新しいタブを現在のタブの後ろに開く"
+	},
+	"related_tabs_descr": {
+		"message": "新しいタブを関連タブとして現在のタブの隣に開きます。"
+	},
+	"automatic_forward": {
+		"message": "archive.today でスナップショットを自動的に開く"
+	},
+	"automatic_forward_descr": {
+		"message": "archive.today がページのスナップショット一覧を表示したら、最初のものを開きます。スナップショットがない場合は通知でお知らせします。"
+	},
+	"hide_donation_banner": {
+		"message": "archive.org の寄付バナーを隠す"
+	},
+	"hide_donation_banner_descr": {
+		"message": "archive.org のページ上部に表示される、寄付をお願いするバナーを隠します。"
+	},
+	"prefer_long_link": {
+		"message": "archive.today で長いリンクをコピー"
+	},
+	"prefer_long_link_descr": {
+		"message": "短いリンクの代わりに、日付と元の URL を含むリンク (例: https://archive.is/20190101120000/https://example.com/) をコピーします。"
+	},
+	"search_engine_auto": {
+		"message": "ブラウザーの既定の検索エンジン"
+	},
+	"context_menu": {
+		"message": "コンテキストメニュー"
+	},
+	"context_menu_descr": {
+		"message": "ページ、リンク、選択範囲、テキスト欄のコンテキストメニューに表示する項目です。"
+	},
+	"context_menu_copy": {
+		"message": "アーカイブページで: URL をコピーしてタブを閉じる"
+	},
+	"context_menu_paste": {
+		"message": "テキスト欄で: クリップボードの URL を貼り付ける"
+	},
+	"action_menu": {
+		"message": "ツールバーボタンのメニュー"
+	},
+	"action_menu_descr": {
+		"message": "ツールバーボタンを右クリックしたときに表示する項目です。"
+	},
+	"keyboard_shortcuts": {
+		"message": "アーカイブサービス"
+	},
+	"keyboard_shortcuts_descr": {
+		"message": "選択したリンクまたは現在のページをアーカイブサービスで開きます。欄をクリックしてショートカットを押します（例: Ctrl+3、Alt+Shift+A）。Backspace で削除します。"
+	},
+	"shortcut_invalid": {
+		"message": "このショートカットは使えません。Ctrl、Alt、Meta のいずれかと 1 つのキーを一緒に押してください。"
+	},
+	"ctrl_c_descr": {
+		"message": "ページの URL をコピー"
+	},
+	"ctrl_c_require_focus": {
+		"message": "テキスト欄では無効"
+	},
+	"single_keys_services": {
+		"message": "現在のページを archive.org、archive.today、webcitation.org で開く"
+	},
+	"single_keys_search": {
+		"message": "このページを検索"
+	},
+	"single_keys_copy": {
+		"message": "URL をコピーしてタブを閉じる"
+	},
+	"single_keys_close": {
+		"message": "タブを閉じる"
+	},
+	"single_keys_insert": {
+		"message": "クリップボードの URL を空白なしで貼り付け"
+	},
+	"single_keys_pause": {
+		"message": "URL をアーカイブ参照として貼り付け"
+	},
+	"single_keys_linksearch": {
+		"message": "現在のページにリンクしている、使用するウィキのページを探す"
+	},
+	"icon_theme": {
+		"message": "アイコンのテーマ"
+	},
+	"icon_theme_descr": {
+		"message": "既定では、アイコンはブラウザーのテーマに合わせて変わります。暗いテーマでは明るいアイコン、明るいテーマでは暗いアイコンです。常に暗いアイコンまたは明るいアイコンを使うこともできます。"
+	},
+	"icon_theme_auto": {
+		"message": "ブラウザーのテーマに合わせる"
+	},
+	"icon_theme_dark": {
+		"message": "常に暗いアイコンを使う"
+	},
+	"icon_theme_light": {
+		"message": "常に明るいアイコンを使う"
+	},
+	"icon_theme_dark_notiflight": {
+		"message": "通知以外は暗いアイコンを使う"
+	},
+	"icon_theme_light_notifdark": {
+		"message": "通知以外は明るいアイコンを使う"
+	},
+	"restore_defaults": {
+		"message": "既定値に戻す"
+	},
+	"restore_defaults_descr": {
+		"message": "すべての設定を既定値に戻します。保持するには設定を保存してください。"
+	},
+	"revert_changes": {
+		"message": "変更を元に戻す"
+	},
+	"revert_changes_descr": {
+		"message": "このページを開いたときの設定に戻します。"
+	},
+	"notify_preferences_saved": {
+		"message": "保存しました"
+	},
+	"menu_get_archiveorg": {
+		"message": "archive.org から取得"
+	},
+	"menu_get_archiveis": {
+		"message": "archive.today から取得"
+	},
+	"menu_get_webcitation": {
+		"message": "WebCitation.org から取得"
+	},
+	"menu_save_archiveorg": {
+		"message": "archive.org に保存"
+	},
+	"menu_save_archiveis": {
+		"message": "archive.today に保存"
+	},
+	"menu_copy_close": {
+		"message": "URL をコピーしてタブを閉じる"
+	},
+	"menu_paste": {
+		"message": "URL を貼り付け"
+	},
+	"menu_paste_reference": {
+		"message": "アーカイブ参照として貼り付け"
+	},
+	"menu_options": {
+		"message": "オプション"
+	},
+	"menu_search": {
+		"message": "$ENGINE$ で検索",
+		"placeholders": {
+			"engine": {
+				"content": "$1",
+				"example": "Google"
+			}
+		}
+	},
+	"menu_search_default_engine": {
+		"message": "既定の検索エンジンで検索"
+	},
+	"notify_copied_title": {
+		"message": "URL ($HOST$) をクリップボードにコピーしました",
+		"placeholders": {
+			"host": {
+				"content": "$1",
+				"example": "web.archive.org"
+			}
+		}
+	},
+	"notify_copy_failed": {
+		"message": "URL をクリップボードにコピーできませんでした。"
+	},
+	"notify_not_found": {
+		"message": "Get Archive はアーカイブされたページを見つけられませんでした。g キーまたはコンテキストメニューでページを検索してみてください。"
+	},
+	"notify_unsupported_page": {
+		"message": "Get Archive はこのページのアーカイブを取得できません。"
+	},
+	"notify_load_failed_auto": {
+		"message": "このページを読み込めませんでした ($REASON$)。アーカイブ版を取得しています。",
+		"placeholders": {
+			"reason": {
+				"content": "$1",
+				"example": "404"
+			}
+		}
+	},
+	"notify_load_failed_manual": {
+		"message": "このページを読み込めませんでした ($REASON$)。ツールバーボタンをクリックしてアーカイブ版を取得してください。",
+		"placeholders": {
+			"reason": {
+				"content": "$1",
+				"example": "404"
+			}
+		}
+	},
+	"group_general": {
+		"message": "一般"
+	},
+	"shortcuts_enabled": {
+		"message": "キーボードショートカット"
+	},
+	"shortcuts_enabled_descr": {
+		"message": "下のキーボードショートカットをウェブページで使います。"
+	},
+	"shortcut_placeholder": {
+		"message": "ショートカットを押してください"
+	},
+	"shortcut_single_key": {
+		"message": "Ctrl、Alt、Meta を加えてください。キー単独では文字入力の邪魔になります。"
+	},
+	"shortcut_reserved": {
+		"message": "このショートカットはブラウザーが使うため、ウェブページでは動作しません。"
+	},
+	"shortcut_duplicate": {
+		"message": "次にも使われています: $WHAT$",
+		"placeholders": {
+			"what": {
+				"content": "$1",
+				"example": "Ctrl+C"
+			}
+		}
+	},
+	"keys_page": {
+		"message": "すべてのページ"
+	},
+	"keys_page_descr": {
+		"message": "テキストが選択されておらず、テキスト欄にフォーカスがないとき。"
+	},
+	"keys_archive": {
+		"message": "アーカイブされたページ"
+	},
+	"keys_archive_descr": {
+		"message": "archive.org、archive.today などのアーカイブ上。"
+	},
+	"keys_field": {
+		"message": "テキスト欄"
+	},
+	"keys_field_descr": {
+		"message": "文字を入力する場所。たとえば wiki の編集中。"
+	},
+	"single_keys_close_warning": {
+		"message": "確認せずにすぐタブを閉じます。"
+	},
+	"single_keys_pause_descr": {
+		"message": "使用するウィキ (設定 を参照) では、アーカイブの URL は出典テンプレートのアーカイブ用パラメーターに、それ以外の URL はコメントになります。その他の場所では Insert と同じです。"
+	},
+	"preview": {
+		"message": "プレビュー"
+	},
+	"preview_empty": {
+		"message": "項目なし"
+	},
+	"preview_archive_only": {
+		"message": "アーカイブページ"
+	},
+	"preview_field_only": {
+		"message": "テキスト欄"
+	},
+	"search_engines": {
+		"message": "検索エンジン"
+	},
+	"search_engines_descr": {
+		"message": "チェックした検索エンジンごとにコンテキストメニューの項目ができるので、検索するときに選べます。既定の検索エンジンは g キーで使われます。"
+	},
+	"search_engine_default": {
+		"message": "既定 (g キー)"
+	},
+	"search_add": {
+		"message": "検索エンジンを追加"
+	},
+	"search_add_name": {
+		"message": "名前"
+	},
+	"search_add_url": {
+		"message": "https://example.com/search?q=%s"
+	},
+	"search_add_button": {
+		"message": "追加"
+	},
+	"search_add_descr": {
+		"message": "サイトで検索し、結果ページのアドレスをコピーして、検索語の部分を %s にします。"
+	},
+	"search_add_name_missing": {
+		"message": "検索エンジンに名前を付けてください。"
+	},
+	"search_add_url_invalid": {
+		"message": "https:// または http:// で始まり、検索語の位置に %s を含むアドレスを使ってください。"
+	},
+	"search_remove": {
+		"message": "削除"
+	},
+	"archivetoday_domain": {
+		"message": "ドメイン"
+	},
+	"archivetoday_domain_descr": {
+		"message": "archive.today は複数のドメインで動いています。archive.is が遅い、またはブロックされている場合は別のドメインを選んでください。"
+	},
+	"menu_help": {
+		"message": "ヘルプ"
+	},
+	"link_help": {
+		"message": "ヘルプ"
+	},
+	"link_help_descr": {
+		"message": "Get Archive の使い方 (GitHub)"
+	},
+	"link_feedback": {
+		"message": "フィードバック"
+	},
+	"link_feedback_descr": {
+		"message": "問題の報告やアイデアの提案 (GitHub)"
+	},
+	"retrieval_errors": {
+		"message": "リンク切れページ"
+	},
+	"retrieval_errors_descr": {
+		"message": "自動取得とその通知で、どのエラーをリンク切れとみなすかです。"
+	},
+	"retrieval_errors_all": {
+		"message": "ページが見つからない、サーバーエラー、ネットワークエラー"
+	},
+	"retrieval_errors_gone": {
+		"message": "ページまたはサイトが消えた場合のみ (404、410、不明なサーバー)"
+	},
+	"retrieval_exclude": {
+		"message": "これらのサイトをスキップ"
+	},
+	"retrieval_exclude_descr": {
+		"message": "リンク切れのページをそのままにするサイトです。1 行に 1 サイト。* は任意の文字列に一致し、サイトにはそのサブドメインも含まれます。既定では .org のウィキです (まだ存在しないページに 404 を返すため)。"
+	},
+	"copy_on_load": {
+		"message": "アーカイブページの URL をコピー"
+	},
+	"copy_on_load_descr": {
+		"message": "Get Archive が開いたアーカイブの読み込みが終わったら、その URL をクリップボードにコピーします。オフでも c キーとコンテキストメニューではコピーできます。"
+	},
+	"open_in_background": {
+		"message": "新しいタブをバックグラウンドで開く"
+	},
+	"open_in_background_descr": {
+		"message": "新しいタブで開くアーカイブや検索で、現在のタブから移動しません。"
+	},
+	"notifications": {
+		"message": "通知"
+	},
+	"notifications_descr": {
+		"message": "Get Archive が表示する通知です。URL をコピーできたかどうかは、ツールバーボタンに ✓ または ! で引き続き表示されます。"
+	},
+	"notifications_copy": {
+		"message": "アーカイブページの URL をコピーしたとき"
+	},
+	"notifications_retrieval": {
+		"message": "ページを読み込めなかったとき"
+	},
+	"notifications_errors": {
+		"message": "うまくいかなかったとき (コピー失敗、アーカイブが見つからない)"
+	},
+	"wayback_snapshot": {
+		"message": "スナップショット"
+	},
+	"wayback_snapshot_descr": {
+		"message": "Wayback Machine には 1 つのページのスナップショットが多数あることがよくあります。最新のものが記憶にあるページに最も近いですが、それ自体がエラーページの場合もあります。"
+	},
+	"wayback_snapshot_oldest": {
+		"message": "最も古いスナップショット"
+	},
+	"wayback_snapshot_newest": {
+		"message": "最新のスナップショット"
+	},
+	"wayback_snapshot_calendar": {
+		"message": "すべてのスナップショットのカレンダー"
+	},
+	"show_webcitation": {
+		"message": "WebCite を表示"
+	},
+	"show_webcitation_descr": {
+		"message": "WebCite は新しいページをアーカイブしなくなりました。以前にアーカイブされたページを取得するにはオンにしてください。メニュー、ショートカット、既定のアーカイブサービスに表示されます。"
+	},
+	"group_wiki": {
+		"message": "ウィキ"
+	},
+	"wiki": {
+		"message": "使用するウィキ"
+	},
+	"wiki_descr": {
+		"message": "Pause キーと「アーカイブ参照として貼り付け」は、アーカイブの URL をそのウィキの出典テンプレートのアーカイブ用パラメーターとして貼り付けます。Alt+L は現在のページにリンクしているこのウィキのページを探します。"
+	},
+	"export_preferences": {
+		"message": "エクスポート"
+	},
+	"export_preferences_descr": {
+		"message": "設定をファイルに保存します (別のブラウザーやコンピューター用)。"
+	},
+	"import_preferences": {
+		"message": "インポート"
+	},
+	"import_preferences_descr": {
+		"message": "エクスポートしたファイルから設定を読み込みます。「変更を元に戻す」で以前の設定に戻せます。"
+	},
+	"import_failed": {
+		"message": "このファイルには Get Archive の設定が含まれていません。"
+	},
+	"search_key_off": {
+		"message": "g キーがオフのため、既定の検索エンジンは使われません。検索はコンテキストメニューからのみです。"
+	},
+	"search_picker_title": {
+		"message": "このページを検索:"
+	},
+	"key_search_choose": {
+		"message": "複数がチェックされているときに検索エンジンを選ぶ (続けて 1、2、3…)"
+	},
+	"check_archives": {
+		"message": "現在のページが archive.org にあるか確認する"
+	},
+	"check_archives_descr": {
+		"message": "ページが前面に表示されるとすぐに、archive.org にそのページがあるか問い合わせます。ツールバーボタンには、archive.org にページがあれば ✓ (緑)、なければ ✕ (赤) が表示され、ツールチップとメニューには最新のコピーの日付が表示されます。archive.org にページがない場合は保存を提案し、自動取得では代わりに archive.today を開きます。リンクと archive.today は確認しません。閲覧するすべてのページのアドレスが archive.org に送信されます。送信したくない場合はオフにしてください。"
+	},
+	"menu_not_archived": {
+		"message": "未アーカイブ"
+	},
+	"notify_not_archived": {
+		"message": "$SERVICE$ にはこのページのコピーがありません。ここをクリックすると保存します。",
+		"placeholders": {
+			"service": {
+				"content": "$1",
+				"example": "archive.org"
+			}
+		}
+	},
+	"popup_not_archived": {
+		"message": "archive.org にはこのページのコピーがありません。"
+	},
+	"menu_copylink": {
+		"message": "アーカイブのリンクをコピー"
+	},
+	"context_menu_copylink": {
+		"message": "アーカイブを開かずに、アーカイブのリンクをコピー"
+	},
+	"toolbar_action": {
+		"message": "ツールバーボタン"
+	},
+	"toolbar_action_descr": {
+		"message": "既定のアーカイブサービスで、ツールバーボタンをクリックしたときの動作です。"
+	},
+	"toolbar_action_open": {
+		"message": "アーカイブを開く"
+	},
+	"toolbar_action_copy": {
+		"message": "開かずにアーカイブのリンクをコピー"
+	},
+	"toolbar_action_save": {
+		"message": "ページをアーカイブに保存"
+	},
+	"toolbar_action_menu": {
+		"message": "メニューを表示: 開く、コピー、保存、検索"
+	},
+	"notify_snapshot_failed": {
+		"message": "$SERVICE$ から応答がなかったため、リンクはコピーされませんでした。後でもう一度試すか、アーカイブを開いてください。",
+		"placeholders": {
+			"service": {
+				"content": "$1",
+				"example": "archive.today"
+			}
+		}
+	},
+	"notify_snapshot_captcha": {
+		"message": "$SERVICE$ がセキュリティチェック（CAPTCHA）を求めているため、リンクはコピーされませんでした。ここをクリックしてアーカイブを開き、チェックを済ませてからもう一度試してください。",
+		"placeholders": {
+			"service": {
+				"content": "$1",
+				"example": "archive.today"
+			}
+		}
+	},
+	"notify_links_skipped": {
+		"message": "スナップショットのない $COUNT$ 件のリンクを除外しました。",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"notify_copy_waiting": {
+		"message": "$SERVICE$ にスナップショットのリンクを問い合わせています…",
+		"placeholders": {
+			"service": {
+				"content": "$1",
+				"example": "archive.today"
+			}
+		}
+	}
+}

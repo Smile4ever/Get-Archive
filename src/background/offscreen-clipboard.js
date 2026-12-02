@@ -8,6 +8,8 @@
 
 	// Requests run one after another: each one opens the offscreen document and closes it again
 	function request(message){
+		// Without the permission "offscreen" (the repository loaded in Chrome without a build) the page copies
+		if(chrome.offscreen == null) return Promise.resolve(null);
 		let next = queue.then(async () => {
 			try {
 				await chrome.offscreen.createDocument({

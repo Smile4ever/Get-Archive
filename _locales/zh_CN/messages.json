@@ -1,9 +1,12 @@
 {
 	"extensionDescription": {
-		"message": "使用 archive.org, archive.is 或 webcitation.org 获取一个网页从前的版本。"
+		"message": "使用 archive.org, archive.today 或 webcitation.org 获取一个网页从前的版本。"
 	},
 	"preferences": {
 		"message": "偏好设置"
+	},
+	"menus": {
+		"message": "菜单"
 	},
 	"shortcuts": {
 		"message": "快捷键"
@@ -13,9 +16,6 @@
 	},
 	"link_donate": {
 		"message": "捐赠"
-	},
-	"link_github": {
-		"message": "GitHub"
 	},
 	"language": {
 		"message": "语言"
@@ -42,22 +42,22 @@
 		"message": "将新的标签页作为相关标签页在当前标签页的旁边打开。"
 	},
 	"automatic_forward": {
-		"message": "在 archive.is 上自动打开快照"
+		"message": "在 archive.today 上自动打开快照"
 	},
 	"automatic_forward_descr": {
-		"message": "当 archive.is 显示一个网页的快照列表时，打开第一个快照。没有快照时会显示通知。"
+		"message": "当 archive.today 显示一个网页的快照列表时，打开第一个快照。没有快照时会显示通知。"
+	},
+	"hide_donation_banner": {
+		"message": "隐藏 archive.org 上的捐赠横幅"
+	},
+	"hide_donation_banner_descr": {
+		"message": "隐藏 archive.org 页面顶部请求捐赠的横幅。"
 	},
 	"prefer_long_link": {
-		"message": "在 archive.is 上复制长链接"
+		"message": "在 archive.today 上复制长链接"
 	},
 	"prefer_long_link_descr": {
 		"message": "复制包含日期和原始网址的链接（例如 https://archive.is/20190101120000/https://example.com/），而不是短链接。"
-	},
-	"search_engine": {
-		"message": "搜索引擎"
-	},
-	"search_engine_descr": {
-		"message": "右键菜单和 g 键所使用的搜索引擎。"
 	},
 	"search_engine_auto": {
 		"message": "浏览器的默认搜索引擎"
@@ -66,61 +66,55 @@
 		"message": "右键菜单"
 	},
 	"context_menu_descr": {
-		"message": "在网页、链接或选中文本的右键菜单中显示的存档服务。"
+		"message": "在网页、链接、选中文本或文本框的右键菜单中显示的项目。"
 	},
-	"disable_all_shortcuts": {
-		"message": "禁用所有快捷键"
+	"context_menu_copy": {
+		"message": "在存档网页上：复制网址并关闭标签页"
 	},
-	"disable_all_shortcuts_descr": {
-		"message": "关闭此选项以在网页上使用下面的快捷键。"
+	"context_menu_paste": {
+		"message": "在文本框中：粘贴剪贴板中的网址"
+	},
+	"action_menu": {
+		"message": "工具栏按钮菜单"
+	},
+	"action_menu_descr": {
+		"message": "右键单击工具栏按钮时显示的项目。"
 	},
 	"keyboard_shortcuts": {
-		"message": "键盘快捷键"
+		"message": "存档服务"
 	},
 	"keyboard_shortcuts_descr": {
-		"message": "在存档服务中打开选中的链接或当前网页，例如 Ctrl+3 或 Alt+Shift+A。留空则不使用快捷键。"
+		"message": "在存档服务中打开选中的链接或当前网页。点击输入框后按下快捷键，例如 Ctrl+3 或 Alt+Shift+A。按 Backspace 删除。"
 	},
 	"shortcut_invalid": {
-		"message": "无法使用此快捷键。请使用修饰键加一个按键，例如 Ctrl+3。"
-	},
-	"ctrl_c": {
-		"message": "Ctrl+C"
+		"message": "无法使用此快捷键。请同时按下 Ctrl、Alt 或 Meta 和一个键。"
 	},
 	"ctrl_c_descr": {
-		"message": "如果没有选中文本，Ctrl+C 将复制网页的网址。"
-	},
-	"ctrl_c_enable": {
-		"message": "启用 Ctrl+C"
+		"message": "复制网页的网址"
 	},
 	"ctrl_c_require_focus": {
 		"message": "在文本框中不生效"
 	},
-	"single_keys": {
-		"message": "其他按键"
-	},
-	"single_keys_descr": {
-		"message": "Insert 和 Pause 在文本框中生效。其他按键在没有选中文本且焦点不在文本框中时生效。"
-	},
 	"single_keys_services": {
-		"message": "在 archive.org、archive.is 或 webcitation.org 中打开当前网页"
+		"message": "在 archive.org、archive.today 或 webcitation.org 中打开当前网页"
 	},
 	"single_keys_search": {
 		"message": "搜索该网页"
 	},
 	"single_keys_copy": {
-		"message": "在存档网页上：复制网址并关闭标签页"
+		"message": "复制网址并关闭标签页"
 	},
 	"single_keys_close": {
 		"message": "关闭标签页"
 	},
 	"single_keys_insert": {
-		"message": "在文本框中：粘贴剪贴板中的网址（不含空格）"
+		"message": "粘贴剪贴板中的网址（不含空格）"
 	},
 	"single_keys_pause": {
-		"message": "在文本框中：粘贴剪贴板中的网址，在 nl.wikipedia.org 上粘贴为存档参数（对于存档网址）或注释"
+		"message": "将网址粘贴为存档引用"
 	},
 	"single_keys_linksearch": {
-		"message": "查找 nl.wikipedia.org 上链接到当前页面的页面"
+		"message": "查找你的维基中链接到当前页面的页面"
 	},
 	"icon_theme": {
 		"message": "图标主题"
@@ -149,32 +143,41 @@
 	"restore_defaults_descr": {
 		"message": "将所有偏好设置恢复为默认值。保存偏好设置后生效。"
 	},
-	"unsaved_changes": {
-		"message": "更改尚未保存"
-	},
 	"revert_changes": {
 		"message": "撤销更改"
 	},
-	"savepreferences": {
-		"message": "保存偏好设置"
+	"revert_changes_descr": {
+		"message": "将设置恢复为打开此页面时的状态。"
 	},
 	"notify_preferences_saved": {
-		"message": "偏好设置已保存"
+		"message": "已保存"
 	},
 	"menu_get_archiveorg": {
-		"message": "从 Archive.org 获取"
+		"message": "从 archive.org 获取"
 	},
 	"menu_get_archiveis": {
-		"message": "从 Archive.is 获取"
+		"message": "从 archive.today 获取"
 	},
 	"menu_get_webcitation": {
 		"message": "从 WebCitation.org 获取"
 	},
 	"menu_save_archiveorg": {
-		"message": "保存到 Archive.org"
+		"message": "保存到 archive.org"
 	},
 	"menu_save_archiveis": {
-		"message": "保存到 Archive.is"
+		"message": "保存到 archive.today"
+	},
+	"menu_copy_close": {
+		"message": "复制网址并关闭标签页"
+	},
+	"menu_paste": {
+		"message": "粘贴网址"
+	},
+	"menu_paste_reference": {
+		"message": "粘贴为存档引用"
+	},
+	"menu_options": {
+		"message": "选项"
 	},
 	"menu_search": {
 		"message": "使用 $ENGINE$ 搜索",
@@ -221,6 +224,303 @@
 			"reason": {
 				"content": "$1",
 				"example": "404"
+			}
+		}
+	},
+	"group_general": {
+		"message": "常规"
+	},
+	"shortcuts_enabled": {
+		"message": "键盘快捷键"
+	},
+	"shortcuts_enabled_descr": {
+		"message": "在网页上使用下面的键盘快捷键。"
+	},
+	"shortcut_placeholder": {
+		"message": "请按下快捷键"
+	},
+	"shortcut_single_key": {
+		"message": "请加上 Ctrl、Alt 或 Meta：单个按键会干扰打字。"
+	},
+	"shortcut_reserved": {
+		"message": "浏览器保留了此快捷键，因此它在网页上不起作用。"
+	},
+	"shortcut_duplicate": {
+		"message": "也用于：$WHAT$",
+		"placeholders": {
+			"what": {
+				"content": "$1",
+				"example": "Ctrl+C"
+			}
+		}
+	},
+	"keys_page": {
+		"message": "在每个网页上"
+	},
+	"keys_page_descr": {
+		"message": "没有选中文本且焦点不在文本框中时。"
+	},
+	"keys_archive": {
+		"message": "在存档网页上"
+	},
+	"keys_archive_descr": {
+		"message": "在 archive.org、archive.today 和其他存档网站上。"
+	},
+	"keys_field": {
+		"message": "在文本框中"
+	},
+	"keys_field_descr": {
+		"message": "在输入文字的地方，例如编辑维基时。"
+	},
+	"single_keys_close_warning": {
+		"message": "会立即关闭标签页，不再询问。"
+	},
+	"single_keys_pause_descr": {
+		"message": "在你的维基上（见偏好设置），存档 URL 会变成引用模板的存档参数，其他 URL 会变成注释。在其他地方与 Insert 相同。"
+	},
+	"preview": {
+		"message": "预览"
+	},
+	"preview_empty": {
+		"message": "没有项目"
+	},
+	"preview_archive_only": {
+		"message": "存档网页"
+	},
+	"preview_field_only": {
+		"message": "文本框"
+	},
+	"search_engines": {
+		"message": "搜索引擎"
+	},
+	"search_engines_descr": {
+		"message": "右键菜单会为每个勾选的搜索引擎显示一项，搜索时再选择。默认搜索引擎由 g 键使用。"
+	},
+	"search_engine_default": {
+		"message": "默认（g 键）"
+	},
+	"search_add": {
+		"message": "添加搜索引擎"
+	},
+	"search_add_name": {
+		"message": "名称"
+	},
+	"search_add_url": {
+		"message": "https://example.com/search?q=%s"
+	},
+	"search_add_button": {
+		"message": "添加"
+	},
+	"search_add_descr": {
+		"message": "在该网站上搜索，复制结果页的地址，并把搜索词的位置换成 %s。"
+	},
+	"search_add_name_missing": {
+		"message": "请为搜索引擎命名。"
+	},
+	"search_add_url_invalid": {
+		"message": "请使用以 https:// 或 http:// 开头、并在搜索词位置包含 %s 的地址。"
+	},
+	"search_remove": {
+		"message": "删除"
+	},
+	"archivetoday_domain": {
+		"message": "域名"
+	},
+	"archivetoday_domain_descr": {
+		"message": "archive.today 有多个域名。如果 archive.is 在你所在的地方很慢或被屏蔽，请选择其他域名。"
+	},
+	"menu_help": {
+		"message": "帮助"
+	},
+	"link_help": {
+		"message": "帮助"
+	},
+	"link_help_descr": {
+		"message": "如何使用 Get Archive（GitHub）"
+	},
+	"link_feedback": {
+		"message": "反馈"
+	},
+	"link_feedback_descr": {
+		"message": "报告问题或提出建议（GitHub）"
+	},
+	"retrieval_errors": {
+		"message": "失效页面"
+	},
+	"retrieval_errors_descr": {
+		"message": "哪些错误算作失效页面，用于自动获取及其通知。"
+	},
+	"retrieval_errors_all": {
+		"message": "页面未找到、服务器错误和网络错误"
+	},
+	"retrieval_errors_gone": {
+		"message": "仅当页面或网站已不存在时（404、410、未知服务器）"
+	},
+	"retrieval_exclude": {
+		"message": "跳过这些网站"
+	},
+	"retrieval_exclude_descr": {
+		"message": "失效页面保持原样的网站。每行一个网站；* 匹配任意内容，网站也包括其子域名。默认是 .org 上的维基，它们对尚不存在的页面返回 404。"
+	},
+	"copy_on_load": {
+		"message": "复制存档页面的 URL"
+	},
+	"copy_on_load_descr": {
+		"message": "Get Archive 打开的存档加载完成后，将其 URL 复制到剪贴板。关闭此选项后，按键 c 和右键菜单仍可复制。"
+	},
+	"open_in_background": {
+		"message": "在后台打开新标签页"
+	},
+	"open_in_background_descr": {
+		"message": "在新标签页中打开的存档和搜索不会让你离开当前标签页。"
+	},
+	"notifications": {
+		"message": "通知"
+	},
+	"notifications_descr": {
+		"message": "Get Archive 显示的通知。工具栏按钮仍会用 ✓ 或 ! 表示 URL 是否已复制。"
+	},
+	"notifications_copy": {
+		"message": "已复制存档页面的 URL"
+	},
+	"notifications_retrieval": {
+		"message": "无法加载页面"
+	},
+	"notifications_errors": {
+		"message": "出现问题：未复制、未找到存档页面"
+	},
+	"wayback_snapshot": {
+		"message": "快照"
+	},
+	"wayback_snapshot_descr": {
+		"message": "Wayback Machine 通常有一个页面的许多快照。最新的快照最接近你所熟悉的页面，但它本身也可能是错误页面。"
+	},
+	"wayback_snapshot_oldest": {
+		"message": "最早的快照"
+	},
+	"wayback_snapshot_newest": {
+		"message": "最新的快照"
+	},
+	"wayback_snapshot_calendar": {
+		"message": "包含所有快照的日历"
+	},
+	"show_webcitation": {
+		"message": "显示 WebCite"
+	},
+	"show_webcitation_descr": {
+		"message": "WebCite 已不再存档新页面。打开此选项可获取它以前存档的页面：之后它会出现在菜单、快捷键和默认存档服务中。"
+	},
+	"group_wiki": {
+		"message": "维基"
+	},
+	"wiki": {
+		"message": "你的维基"
+	},
+	"wiki_descr": {
+		"message": "按键 Pause 和“粘贴为存档引用”会在该维基上将存档 URL 粘贴为其引用模板的存档参数。Alt+L 查找该维基中链接到当前页面的页面。"
+	},
+	"export_preferences": {
+		"message": "导出"
+	},
+	"export_preferences_descr": {
+		"message": "将偏好设置保存到文件，用于其他浏览器或电脑。"
+	},
+	"import_preferences": {
+		"message": "导入"
+	},
+	"import_preferences_descr": {
+		"message": "从导出的文件加载偏好设置。“撤销更改”可恢复之前的设置。"
+	},
+	"import_failed": {
+		"message": "此文件不包含 Get Archive 的偏好设置。"
+	},
+	"search_key_off": {
+		"message": "按键 g 已关闭，因此不会使用默认搜索引擎：只能通过右键菜单搜索。"
+	},
+	"search_picker_title": {
+		"message": "用以下方式搜索此页面"
+	},
+	"key_search_choose": {
+		"message": "勾选了多个搜索引擎时进行选择（然后按 1、2、3…）"
+	},
+	"check_archives": {
+		"message": "检查 archive.org 中是否有当前页面"
+	},
+	"check_archives_descr": {
+		"message": "页面一显示在前台，Get Archive 就会询问 archive.org 是否有该页面。如果 archive.org 有该页面，工具栏按钮会显示 ✓（绿色），没有则显示 ✕（红色）；其提示和菜单会显示最新副本的日期。archive.org 没有该页面时会提供保存选项，自动获取会改为打开 archive.today。从不检查链接和 archive.today。你访问的每个页面的地址都会发送给 archive.org；如果不希望这样，请关闭此选项。"
+	},
+	"menu_not_archived": {
+		"message": "未存档"
+	},
+	"notify_not_archived": {
+		"message": "$SERVICE$ 没有此页面的副本。点击此处保存。",
+		"placeholders": {
+			"service": {
+				"content": "$1",
+				"example": "archive.org"
+			}
+		}
+	},
+	"popup_not_archived": {
+		"message": "archive.org 没有此页面的副本。"
+	},
+	"menu_copylink": {
+		"message": "复制存档链接"
+	},
+	"context_menu_copylink": {
+		"message": "复制存档链接，无需打开存档"
+	},
+	"toolbar_action": {
+		"message": "工具栏按钮"
+	},
+	"toolbar_action_descr": {
+		"message": "点击工具栏按钮时对默认存档服务执行的操作。"
+	},
+	"toolbar_action_open": {
+		"message": "打开存档"
+	},
+	"toolbar_action_copy": {
+		"message": "复制存档链接，不打开"
+	},
+	"toolbar_action_save": {
+		"message": "将页面保存到存档"
+	},
+	"toolbar_action_menu": {
+		"message": "显示菜单：打开、复制或保存，以及搜索"
+	},
+	"notify_snapshot_failed": {
+		"message": "$SERVICE$ 没有响应，因此未复制任何链接。请稍后重试，或打开存档。",
+		"placeholders": {
+			"service": {
+				"content": "$1",
+				"example": "archive.today"
+			}
+		}
+	},
+	"notify_snapshot_captcha": {
+		"message": "$SERVICE$ 要求进行安全验证（验证码），因此未复制任何链接。点击此处打开存档，完成验证后再试一次。",
+		"placeholders": {
+			"service": {
+				"content": "$1",
+				"example": "archive.today"
+			}
+		}
+	},
+	"notify_links_skipped": {
+		"message": "已省略 $COUNT$ 个没有快照的链接。",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"notify_copy_waiting": {
+		"message": "正在向 $SERVICE$ 请求快照链接…",
+		"placeholders": {
+			"service": {
+				"content": "$1",
+				"example": "archive.today"
 			}
 		}
 	}

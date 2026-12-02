@@ -1,0 +1,527 @@
+{
+	"extensionDescription": {
+		"message": "Получает предыдущую версию веб-страницы с archive.org, archive.today или webcitation.org."
+	},
+	"preferences": {
+		"message": "Настройки"
+	},
+	"menus": {
+		"message": "Контекстные меню"
+	},
+	"shortcuts": {
+		"message": "Сочетания клавиш"
+	},
+	"appearance": {
+		"message": "Внешний вид"
+	},
+	"link_donate": {
+		"message": "Пожертвовать"
+	},
+	"language": {
+		"message": "Язык"
+	},
+	"language_browser": {
+		"message": "Язык браузера"
+	},
+	"default_archive_service": {
+		"message": "Архивный сервис по умолчанию"
+	},
+	"default_archive_service_descr": {
+		"message": "Архивный сервис для кнопки на панели инструментов и автоматического получения."
+	},
+	"automatic_retrieval": {
+		"message": "Автоматическое получение"
+	},
+	"automatic_retrieval_descr": {
+		"message": "Если страница не загружается или сервер возвращает ошибку, например 404, открыть архивную копию из архивного сервиса по умолчанию. Если это выключено, уведомление подскажет воспользоваться кнопкой на панели инструментов."
+	},
+	"related_tabs": {
+		"message": "Открывать новые вкладки после текущей"
+	},
+	"related_tabs_descr": {
+		"message": "Открывать новые вкладки рядом с текущей вкладкой как связанные."
+	},
+	"automatic_forward": {
+		"message": "Автоматически открывать снимок на archive.today"
+	},
+	"automatic_forward_descr": {
+		"message": "Когда archive.today показывает список снимков страницы, открыть первый. Если снимков нет, появится уведомление."
+	},
+	"hide_donation_banner": {
+		"message": "Скрывать баннер пожертвований на archive.org"
+	},
+	"hide_donation_banner_descr": {
+		"message": "Скрывает баннер вверху страниц archive.org с просьбой о пожертвовании."
+	},
+	"prefer_long_link": {
+		"message": "Копировать длинную ссылку на archive.today"
+	},
+	"prefer_long_link_descr": {
+		"message": "Копировать ссылку с датой и исходным URL, например https://archive.is/20190101120000/https://example.com/, вместо короткой ссылки."
+	},
+	"search_engine_auto": {
+		"message": "Поисковая система браузера по умолчанию"
+	},
+	"context_menu": {
+		"message": "Контекстное меню"
+	},
+	"context_menu_descr": {
+		"message": "Пункты контекстного меню страницы, ссылки, выделения или текстового поля."
+	},
+	"context_menu_copy": {
+		"message": "На архивной странице: скопировать URL и закрыть вкладку"
+	},
+	"context_menu_paste": {
+		"message": "В текстовом поле: вставить URL из буфера обмена"
+	},
+	"action_menu": {
+		"message": "Меню кнопки на панели инструментов"
+	},
+	"action_menu_descr": {
+		"message": "Пункты, которые показываются при щелчке правой кнопкой мыши по кнопке на панели инструментов."
+	},
+	"keyboard_shortcuts": {
+		"message": "Службы архивов"
+	},
+	"keyboard_shortcuts_descr": {
+		"message": "Открыть выделенную ссылку или текущую страницу в службе архива. Щёлкните поле и нажмите сочетание, например Ctrl+3 или Alt+Shift+A. Backspace удаляет его."
+	},
+	"shortcut_invalid": {
+		"message": "Это сочетание нельзя использовать. Нажмите Ctrl, Alt или Meta вместе с одной клавишей."
+	},
+	"ctrl_c_descr": {
+		"message": "Скопировать URL страницы"
+	},
+	"ctrl_c_require_focus": {
+		"message": "Не в текстовых полях"
+	},
+	"single_keys_services": {
+		"message": "Открыть текущую страницу в archive.org, archive.today или webcitation.org"
+	},
+	"single_keys_search": {
+		"message": "Искать страницу"
+	},
+	"single_keys_copy": {
+		"message": "Скопировать URL и закрыть вкладку"
+	},
+	"single_keys_close": {
+		"message": "Закрыть вкладку"
+	},
+	"single_keys_insert": {
+		"message": "Вставить URL из буфера обмена без пробелов"
+	},
+	"single_keys_pause": {
+		"message": "Вставить URL как ссылку на архив"
+	},
+	"single_keys_linksearch": {
+		"message": "Найти страницы вашей вики, ссылающиеся на текущую страницу"
+	},
+	"icon_theme": {
+		"message": "Тема значков"
+	},
+	"icon_theme_descr": {
+		"message": "По умолчанию значки следуют теме браузера: светлые значки на тёмной теме, тёмные значки на светлой. Можно также всегда использовать тёмные или светлые значки."
+	},
+	"icon_theme_auto": {
+		"message": "Следовать теме браузера"
+	},
+	"icon_theme_dark": {
+		"message": "Всегда использовать тёмные значки"
+	},
+	"icon_theme_light": {
+		"message": "Всегда использовать светлые значки"
+	},
+	"icon_theme_dark_notiflight": {
+		"message": "Тёмные значки, кроме уведомлений"
+	},
+	"icon_theme_light_notifdark": {
+		"message": "Светлые значки, кроме уведомлений"
+	},
+	"restore_defaults": {
+		"message": "Восстановить значения по умолчанию"
+	},
+	"restore_defaults_descr": {
+		"message": "Вернуть все настройки к значениям по умолчанию. Чтобы применить их, сохраните настройки."
+	},
+	"revert_changes": {
+		"message": "Отменить изменения"
+	},
+	"revert_changes_descr": {
+		"message": "Вернуть настройки к тем, что были при открытии этой страницы."
+	},
+	"notify_preferences_saved": {
+		"message": "Сохранено"
+	},
+	"menu_get_archiveorg": {
+		"message": "Получить с archive.org"
+	},
+	"menu_get_archiveis": {
+		"message": "Получить с archive.today"
+	},
+	"menu_get_webcitation": {
+		"message": "Получить с WebCitation.org"
+	},
+	"menu_save_archiveorg": {
+		"message": "Сохранить в archive.org"
+	},
+	"menu_save_archiveis": {
+		"message": "Сохранить в archive.today"
+	},
+	"menu_copy_close": {
+		"message": "Скопировать URL и закрыть вкладку"
+	},
+	"menu_paste": {
+		"message": "Вставить URL"
+	},
+	"menu_paste_reference": {
+		"message": "Вставить как ссылку на архив"
+	},
+	"menu_options": {
+		"message": "Настройки"
+	},
+	"menu_search": {
+		"message": "Искать в $ENGINE$",
+		"placeholders": {
+			"engine": {
+				"content": "$1",
+				"example": "Google"
+			}
+		}
+	},
+	"menu_search_default_engine": {
+		"message": "Искать в поисковой системе по умолчанию"
+	},
+	"notify_copied_title": {
+		"message": "URL ($HOST$) скопирован в буфер обмена",
+		"placeholders": {
+			"host": {
+				"content": "$1",
+				"example": "web.archive.org"
+			}
+		}
+	},
+	"notify_copy_failed": {
+		"message": "Не удалось скопировать URL в буфер обмена."
+	},
+	"notify_not_found": {
+		"message": "Get Archive не удалось найти архивную страницу. Попробуйте найти страницу клавишей g или через контекстное меню."
+	},
+	"notify_unsupported_page": {
+		"message": "Get Archive не может получить архивную копию этой страницы."
+	},
+	"notify_load_failed_auto": {
+		"message": "Не удалось загрузить эту страницу ($REASON$), открывается архивная версия.",
+		"placeholders": {
+			"reason": {
+				"content": "$1",
+				"example": "404"
+			}
+		}
+	},
+	"notify_load_failed_manual": {
+		"message": "Не удалось загрузить эту страницу ($REASON$). Нажмите кнопку на панели инструментов, чтобы получить архивную версию.",
+		"placeholders": {
+			"reason": {
+				"content": "$1",
+				"example": "404"
+			}
+		}
+	},
+	"group_general": {
+		"message": "Общие"
+	},
+	"shortcuts_enabled": {
+		"message": "Сочетания клавиш"
+	},
+	"shortcuts_enabled_descr": {
+		"message": "Использовать сочетания клавиш ниже на веб-страницах."
+	},
+	"shortcut_placeholder": {
+		"message": "Нажмите сочетание клавиш"
+	},
+	"shortcut_single_key": {
+		"message": "Добавьте Ctrl, Alt или Meta: одна клавиша мешала бы набору текста."
+	},
+	"shortcut_reserved": {
+		"message": "Браузер оставляет это сочетание за собой, поэтому на веб-страницах оно не работает."
+	},
+	"shortcut_duplicate": {
+		"message": "Также используется для: $WHAT$",
+		"placeholders": {
+			"what": {
+				"content": "$1",
+				"example": "Ctrl+C"
+			}
+		}
+	},
+	"keys_page": {
+		"message": "На любой странице"
+	},
+	"keys_page_descr": {
+		"message": "Когда текст не выделен и ни одно текстовое поле не в фокусе."
+	},
+	"keys_archive": {
+		"message": "На архивной странице"
+	},
+	"keys_archive_descr": {
+		"message": "На archive.org, archive.today и других архивах."
+	},
+	"keys_field": {
+		"message": "В текстовом поле"
+	},
+	"keys_field_descr": {
+		"message": "Там, где вы вводите текст, например при правке вики."
+	},
+	"single_keys_close_warning": {
+		"message": "Закрывает вкладку сразу, без вопроса."
+	},
+	"single_keys_pause_descr": {
+		"message": "В вашей вики (см. Настройки) архивный URL становится параметрами архива шаблона цитирования, а другой URL — комментарием. В других местах — как Insert."
+	},
+	"preview": {
+		"message": "Предпросмотр"
+	},
+	"preview_empty": {
+		"message": "Нет пунктов"
+	},
+	"preview_archive_only": {
+		"message": "архивная страница"
+	},
+	"preview_field_only": {
+		"message": "текстовое поле"
+	},
+	"search_engines": {
+		"message": "Поисковые системы"
+	},
+	"search_engines_descr": {
+		"message": "В контекстном меню есть пункт для каждой отмеченной поисковой системы, так что вы выбираете при поиске. Системой по умолчанию пользуется клавиша g."
+	},
+	"search_engine_default": {
+		"message": "По умолчанию (клавиша g)"
+	},
+	"search_add": {
+		"message": "Добавить поисковую систему"
+	},
+	"search_add_name": {
+		"message": "Название"
+	},
+	"search_add_url": {
+		"message": "https://example.com/search?q=%s"
+	},
+	"search_add_button": {
+		"message": "Добавить"
+	},
+	"search_add_descr": {
+		"message": "Выполните поиск на сайте, скопируйте адрес результатов и поставьте %s на место поисковых слов."
+	},
+	"search_add_name_missing": {
+		"message": "Дайте поисковой системе название."
+	},
+	"search_add_url_invalid": {
+		"message": "Используйте адрес, который начинается с https:// или http:// и содержит %s на месте поисковых слов."
+	},
+	"search_remove": {
+		"message": "Удалить"
+	},
+	"archivetoday_domain": {
+		"message": "Домен"
+	},
+	"archivetoday_domain_descr": {
+		"message": "archive.today работает на нескольких доменах. Выберите другой, если archive.is у вас медленный или заблокирован."
+	},
+	"menu_help": {
+		"message": "Справка"
+	},
+	"link_help": {
+		"message": "Справка"
+	},
+	"link_help_descr": {
+		"message": "Как пользоваться Get Archive (на GitHub)"
+	},
+	"link_feedback": {
+		"message": "Отзыв"
+	},
+	"link_feedback_descr": {
+		"message": "Сообщить о проблеме или предложить идею (на GitHub)"
+	},
+	"retrieval_errors": {
+		"message": "Мёртвые страницы"
+	},
+	"retrieval_errors_descr": {
+		"message": "Какие ошибки считаются мёртвой страницей — для автоматического получения и его уведомления."
+	},
+	"retrieval_errors_all": {
+		"message": "Страница не найдена, ошибки сервера и сетевые ошибки"
+	},
+	"retrieval_errors_gone": {
+		"message": "Только если страницы или сайта больше нет (404, 410, неизвестный сервер)"
+	},
+	"retrieval_exclude": {
+		"message": "Пропускать эти сайты"
+	},
+	"retrieval_exclude_descr": {
+		"message": "Сайты, на которых мёртвая страница остаётся как есть. Один сайт в строке; * означает что угодно, а сайт включает и свои поддомены. По умолчанию — вики на .org, которые отвечают 404 для ещё не созданных страниц."
+	},
+	"copy_on_load": {
+		"message": "Копировать URL архивной страницы"
+	},
+	"copy_on_load_descr": {
+		"message": "Когда архив, открытый Get Archive, загрузился, скопировать его URL в буфер обмена. Клавиша c и контекстное меню копируют, даже если это выключено."
+	},
+	"open_in_background": {
+		"message": "Открывать новые вкладки в фоне"
+	},
+	"open_in_background_descr": {
+		"message": "Архивы и поиски, открывающиеся в новой вкладке, не уводят вас с текущей вкладки."
+	},
+	"notifications": {
+		"message": "Уведомления"
+	},
+	"notifications_descr": {
+		"message": "Уведомления, которые показывает Get Archive. Кнопка на панели инструментов по-прежнему показывает ✓ или !, скопирован URL или нет."
+	},
+	"notifications_copy": {
+		"message": "URL архивной страницы скопирован"
+	},
+	"notifications_retrieval": {
+		"message": "Не удалось загрузить страницу"
+	},
+	"notifications_errors": {
+		"message": "Что-то не получилось: не скопировано, архивная страница не найдена"
+	},
+	"wayback_snapshot": {
+		"message": "Снимок"
+	},
+	"wayback_snapshot_descr": {
+		"message": "У Wayback Machine часто много снимков страницы. Самый новый ближе всего к странице, какой вы её знали, но сам может оказаться страницей ошибки."
+	},
+	"wayback_snapshot_oldest": {
+		"message": "Самый старый снимок"
+	},
+	"wayback_snapshot_newest": {
+		"message": "Самый новый снимок"
+	},
+	"wayback_snapshot_calendar": {
+		"message": "Календарь со всеми снимками"
+	},
+	"show_webcitation": {
+		"message": "Показывать WebCite"
+	},
+	"show_webcitation_descr": {
+		"message": "WebCite больше не архивирует новые страницы. Включите это, чтобы получать страницы, архивированные им раньше: он появится в меню, сочетаниях клавиш и среди вариантов архивного сервиса по умолчанию."
+	},
+	"group_wiki": {
+		"message": "Вики"
+	},
+	"wiki": {
+		"message": "Ваша вики"
+	},
+	"wiki_descr": {
+		"message": "Клавиша Pause и «Вставить как ссылку на архив» вставляют там архивный URL как параметры архива её шаблона цитирования. Alt+L находит страницы этой вики, ссылающиеся на текущую страницу."
+	},
+	"export_preferences": {
+		"message": "Экспорт"
+	},
+	"export_preferences_descr": {
+		"message": "Сохранить настройки в файл — для другого браузера или компьютера."
+	},
+	"import_preferences": {
+		"message": "Импорт"
+	},
+	"import_preferences_descr": {
+		"message": "Загрузить настройки из экспортированного файла. «Отменить изменения» вернёт прежние."
+	},
+	"import_failed": {
+		"message": "Этот файл не содержит настроек Get Archive."
+	},
+	"search_key_off": {
+		"message": "Клавиша g выключена, поэтому поисковая система по умолчанию не используется: искать можно только через контекстное меню."
+	},
+	"search_picker_title": {
+		"message": "Искать эту страницу в"
+	},
+	"key_search_choose": {
+		"message": "Выбирать поисковую систему, если отмечено несколько (затем 1, 2, 3…)"
+	},
+	"check_archives": {
+		"message": "Проверять, есть ли текущая страница в archive.org"
+	},
+	"check_archives_descr": {
+		"message": "Как только страница оказывается на переднем плане, Get Archive спрашивает archive.org, есть ли она там. Кнопка на панели инструментов тогда показывает ✓ (зелёный), если страница есть в archive.org, и ✕ (красный), если нет; подсказка и меню показывают дату самой новой копии. Если в archive.org нет страницы, предлагается сохранить её, а автоматическое получение открывает вместо этого archive.today. Ссылки и archive.today никогда не проверяются. Адрес каждой посещённой страницы отправляется в archive.org; выключите это, если вы этого не хотите."
+	},
+	"menu_not_archived": {
+		"message": "нет в архиве"
+	},
+	"notify_not_archived": {
+		"message": "В $SERVICE$ нет копии этой страницы. Нажмите здесь, чтобы сохранить её.",
+		"placeholders": {
+			"service": {
+				"content": "$1",
+				"example": "archive.org"
+			}
+		}
+	},
+	"popup_not_archived": {
+		"message": "В archive.org нет копии этой страницы."
+	},
+	"menu_copylink": {
+		"message": "Копировать ссылку на архив"
+	},
+	"context_menu_copylink": {
+		"message": "Копировать ссылку на архив, не открывая архив"
+	},
+	"toolbar_action": {
+		"message": "Кнопка на панели инструментов"
+	},
+	"toolbar_action_descr": {
+		"message": "Что делает щелчок по кнопке на панели инструментов с архивным сервисом по умолчанию."
+	},
+	"toolbar_action_open": {
+		"message": "Открыть архив"
+	},
+	"toolbar_action_copy": {
+		"message": "Копировать ссылку на архив, не открывая его"
+	},
+	"toolbar_action_save": {
+		"message": "Сохранить страницу в архив"
+	},
+	"toolbar_action_menu": {
+		"message": "Показать меню: открыть, копировать или сохранить, а также искать"
+	},
+	"notify_snapshot_failed": {
+		"message": "$SERVICE$ не ответил, поэтому ссылка не скопирована. Попробуйте позже или откройте архив.",
+		"placeholders": {
+			"service": {
+				"content": "$1",
+				"example": "archive.today"
+			}
+		}
+	},
+	"notify_snapshot_captcha": {
+		"message": "$SERVICE$ требует проверку безопасности (капчу), поэтому ссылка не скопирована. Нажмите здесь, чтобы открыть архив, пройдите проверку и попробуйте снова.",
+		"placeholders": {
+			"service": {
+				"content": "$1",
+				"example": "archive.today"
+			}
+		}
+	},
+	"notify_links_skipped": {
+		"message": "Пропущено ссылок без снимка: $COUNT$.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"notify_copy_waiting": {
+		"message": "Запрашиваем у $SERVICE$ ссылку на снимок…",
+		"placeholders": {
+			"service": {
+				"content": "$1",
+				"example": "archive.today"
+			}
+		}
+	}
+}

@@ -1,3 +1,41 @@
+2026.12.2
+=====
+* Wayback Machine: new option for the snapshot that opens: the oldest (the default; before, the one closest to 2005), the newest, or the calendar with all snapshots
+* New option "Copy the URL of the archived page": turn off copying after an archive has loaded (the key c and the context menu still copy)
+* New option "Notifications": turn off the notifications you don't want (copied, page not loaded, errors). The toolbar button still shows ✓ or !.
+* Automatic retrieval: new option "Dead pages" to only retrieve pages and sites that are really gone (404, 410, unknown server), and "Skip these sites" with your own list of sites (by default wikis on .org, as before)
+* For Wikipedia editors: choose your wiki (nl.wikipedia.org, en.wikipedia.org or de.wikipedia.org) for the key Pause, Alt+L and "Paste as archive reference", with the citation template of that wiki
+* WebCite no longer archives new pages and is hidden until you turn on "Show WebCite". If you used it (its menu item or as default archive service), it stays shown.
+* New option "Open new tabs in the background"
+* Options page: Export and Import of all options, for another browser or computer
+* New option "Check whether archive.org has the current page" (on by default; it sends the address of the pages you visit to archive.org, which Firefox shows at the install): the toolbar button shows ✓ (green) or ✕ (red), its tooltip and menu the date of the newest copy. When archive.org doesn't have the page, the toolbar button shows the remaining options (save into archive.org, get or save into archive.today, search), and automatic retrieval opens archive.today instead. Links and archive.today are never checked.
+* The key g can show a choice of the search engines you ticked (then 1, 2, 3…), instead of always using the default one
+* New search engines: Brave Search, Startpage, Ecosia, Qwant and the search of your wiki
+* archive.org is written archive.org everywhere (it was Archive.org in the menus)
+* New option "Toolbar button": what a click does with the default archive service: open it (as before), copy its link, save the page into it, or show a menu with all of these for archive.org and archive.today
+* Copy archive link (context menu and menu of the toolbar button): the link of a snapshot of archive.org or archive.today (the long link with the date) on the clipboard, without opening the archive, which can be slow. archive.today is always asked on archive.today itself (archive.is and archive.ph answer with a captcha), the copied link has the domain of the options. When archive.today still asks for its security check (captcha), the notification says so, and a click on it opens archive.today for the page.
+* The options say when the key g is off, so the default search engine isn't used
+* Firefox: Options in the menu of the toolbar button (right-click), to open the options page quickly. Chrome already has it.
+* New option "Menu of the toolbar button": choose which archive services (and in Firefox, Options) that menu shows. WebCite is no longer in that menu by default.
+* The options page has a new tab Context menus, with the context menu and the menu of the toolbar button
+* Translations in German, Spanish, French, Italian, Polish, Brazilian Portuguese, Russian, Japanese and Korean
+* New option "Hide the donation banner on archive.org" (on by default)
+* Context menu: "Copy URL and close tab" on an archived page (like the key c), "Paste URL" in a text field (like Insert) and on nl.wikipedia.org "Paste as archive reference" (like Pause). Both can be turned off in the options.
+* Each keyboard shortcut (Ctrl+3, Ctrl+4, Ctrl+5) and each single key (3/4/5, g, c, x, Insert, Pause, Alt+L) can be turned on or off on its own
+* archive.today is called archive.today everywhere (it was archive.is in the menus and options). New option: the domain of archive.today that Get Archive opens and copies (archive.is by default, or archive.ph, archive.today, archive.li, archive.vn, archive.fo, archive.md), for when one is slow or blocked.
+* User guide: the README explains how to use Get Archive, with troubleshooting. Help in the menu of the toolbar button and at the top of the options page opens it; Feedback at the top of the options page opens the issues on GitHub (instead of the GitHub link under the title).
+* Search engines: tick the search engines that the context menu shows, so you choose one when you search. Add your own search engine with a name and an address with %s for the search terms. The default one is used by the key g.
+* Options page:
+  * Shortcuts: the switch "Keyboard shortcuts" (on = use them) replaces "Disable all shortcuts", and really disables everything below it when off
+  * Shortcuts: click a field and press the shortcut, instead of typing it. The field warns when the browser keeps a shortcut for itself (like Ctrl+T), or when another shortcut or Ctrl+C uses it too.
+  * Shortcuts: the keys are grouped by where they work (every page, archived page, text field); Ctrl+C is one of them, and x warns that it closes the tab without asking
+  * Context menus: a preview of each menu, as it will look with the choices
+  * Preferences: grouped in General, archive.org and archive.is
+  * Every change is saved right away: no more Save preferences. Undo changes puts back the preferences as they were when you opened the page, also after Restore defaults.
+  * Restore defaults moved from Appearance to the bar at the bottom, as it restores all tabs
+* New defaults for everybody, also after an update: only Ctrl+3, Ctrl+4 and Ctrl+5 work. Ctrl+C and the single keys are off; turn them on one by one on the Shortcuts tab of the options. Your own key combinations stay.
+* After copying a URL, the toolbar button shows ✓ for a few seconds (! when copying failed), also when the system doesn't show notifications. Copying again shows a new notification instead of silently updating the previous one, which could stay hidden.
+* On a snapshot of an archive, the menus no longer show "Get" and "Save into" for that same archive (on the Wayback Machine for example only Archive.is, the search and Save into Archive.is)
 2026.11.30.1
 =====
 * New: Get Archive for Chrome, Edge and other Chromium-based browsers (version 121 or newer). It has the same features as the Firefox version, except the context menu on a tab and the icons in the context menu; with "Follow the browser theme", Chrome always shows dark icons. See docs/browser-support.md. Until it is in the Chrome Web Store, the zip is on the Releases page of GitHub.

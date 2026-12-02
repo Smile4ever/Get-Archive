@@ -1,0 +1,527 @@
+{
+	"extensionDescription": {
+		"message": "archive.org, archive.today 또는 webcitation.org에서 웹 페이지의 이전 버전을 가져옵니다."
+	},
+	"preferences": {
+		"message": "환경설정"
+	},
+	"menus": {
+		"message": "컨텍스트 메뉴"
+	},
+	"shortcuts": {
+		"message": "단축키"
+	},
+	"appearance": {
+		"message": "모양"
+	},
+	"link_donate": {
+		"message": "후원하기"
+	},
+	"language": {
+		"message": "언어"
+	},
+	"language_browser": {
+		"message": "브라우저 언어"
+	},
+	"default_archive_service": {
+		"message": "기본 보관 서비스"
+	},
+	"default_archive_service_descr": {
+		"message": "도구 모음 버튼과 자동 가져오기에 사용하는 보관 서비스입니다."
+	},
+	"automatic_retrieval": {
+		"message": "자동 가져오기"
+	},
+	"automatic_retrieval_descr": {
+		"message": "페이지를 불러올 수 없거나 서버가 404 같은 오류를 반환하면 기본 보관 서비스에서 보관된 사본을 엽니다. 이 옵션이 꺼져 있으면 알림으로 도구 모음 버튼을 안내합니다."
+	},
+	"related_tabs": {
+		"message": "새 탭을 현재 탭 뒤에 열기"
+	},
+	"related_tabs_descr": {
+		"message": "새 탭을 관련 탭으로 현재 탭 옆에 엽니다."
+	},
+	"automatic_forward": {
+		"message": "archive.today에서 스냅샷 자동으로 열기"
+	},
+	"automatic_forward_descr": {
+		"message": "archive.today가 페이지의 스냅샷 목록을 보여 주면 첫 번째 스냅샷을 엽니다. 스냅샷이 없으면 알림으로 알려 줍니다."
+	},
+	"hide_donation_banner": {
+		"message": "archive.org의 후원 배너 숨기기"
+	},
+	"hide_donation_banner_descr": {
+		"message": "archive.org 페이지 상단에서 후원을 요청하는 배너를 숨깁니다."
+	},
+	"prefer_long_link": {
+		"message": "archive.today에서 긴 링크 복사"
+	},
+	"prefer_long_link_descr": {
+		"message": "짧은 링크 대신 날짜와 원래 URL이 포함된 링크(예: https://archive.is/20190101120000/https://example.com/)를 복사합니다."
+	},
+	"search_engine_auto": {
+		"message": "브라우저의 기본 검색 엔진"
+	},
+	"context_menu": {
+		"message": "컨텍스트 메뉴"
+	},
+	"context_menu_descr": {
+		"message": "페이지, 링크, 선택 영역 또는 텍스트 필드의 컨텍스트 메뉴에 표시할 항목입니다."
+	},
+	"context_menu_copy": {
+		"message": "보관된 페이지에서: URL을 복사하고 탭 닫기"
+	},
+	"context_menu_paste": {
+		"message": "텍스트 필드에서: 클립보드의 URL 붙여넣기"
+	},
+	"action_menu": {
+		"message": "도구 모음 버튼 메뉴"
+	},
+	"action_menu_descr": {
+		"message": "도구 모음 버튼을 마우스 오른쪽 버튼으로 클릭하면 표시되는 항목입니다."
+	},
+	"keyboard_shortcuts": {
+		"message": "아카이브 서비스"
+	},
+	"keyboard_shortcuts_descr": {
+		"message": "선택한 링크나 현재 페이지를 아카이브 서비스에서 엽니다. 입력란을 클릭하고 단축키를 누르세요(예: Ctrl+3, Alt+Shift+A). Backspace로 지웁니다."
+	},
+	"shortcut_invalid": {
+		"message": "이 단축키는 사용할 수 없습니다. Ctrl, Alt 또는 Meta와 키 하나를 함께 누르세요."
+	},
+	"ctrl_c_descr": {
+		"message": "페이지 URL 복사"
+	},
+	"ctrl_c_require_focus": {
+		"message": "텍스트 필드에서는 사용 안 함"
+	},
+	"single_keys_services": {
+		"message": "현재 페이지를 archive.org, archive.today 또는 webcitation.org에서 열기"
+	},
+	"single_keys_search": {
+		"message": "페이지 검색"
+	},
+	"single_keys_copy": {
+		"message": "URL을 복사하고 탭 닫기"
+	},
+	"single_keys_close": {
+		"message": "탭 닫기"
+	},
+	"single_keys_insert": {
+		"message": "클립보드의 URL을 공백 없이 붙여넣기"
+	},
+	"single_keys_pause": {
+		"message": "URL을 아카이브 참조로 붙여넣기"
+	},
+	"single_keys_linksearch": {
+		"message": "현재 페이지로 링크하는, 사용하는 위키의 페이지 찾기"
+	},
+	"icon_theme": {
+		"message": "아이콘 테마"
+	},
+	"icon_theme_descr": {
+		"message": "기본적으로 아이콘은 브라우저 테마를 따릅니다. 어두운 테마에서는 밝은 아이콘, 밝은 테마에서는 어두운 아이콘을 사용합니다. 항상 어두운 아이콘이나 밝은 아이콘을 사용할 수도 있습니다."
+	},
+	"icon_theme_auto": {
+		"message": "브라우저 테마 따르기"
+	},
+	"icon_theme_dark": {
+		"message": "항상 어두운 아이콘 사용"
+	},
+	"icon_theme_light": {
+		"message": "항상 밝은 아이콘 사용"
+	},
+	"icon_theme_dark_notiflight": {
+		"message": "알림을 제외하고 어두운 아이콘 사용"
+	},
+	"icon_theme_light_notifdark": {
+		"message": "알림을 제외하고 밝은 아이콘 사용"
+	},
+	"restore_defaults": {
+		"message": "기본값 복원"
+	},
+	"restore_defaults_descr": {
+		"message": "모든 환경설정을 기본값으로 되돌립니다. 유지하려면 환경설정을 저장하세요."
+	},
+	"revert_changes": {
+		"message": "변경 취소"
+	},
+	"revert_changes_descr": {
+		"message": "이 페이지를 열었을 때의 설정으로 되돌립니다."
+	},
+	"notify_preferences_saved": {
+		"message": "저장됨"
+	},
+	"menu_get_archiveorg": {
+		"message": "archive.org에서 가져오기"
+	},
+	"menu_get_archiveis": {
+		"message": "archive.today에서 가져오기"
+	},
+	"menu_get_webcitation": {
+		"message": "WebCitation.org에서 가져오기"
+	},
+	"menu_save_archiveorg": {
+		"message": "archive.org에 저장"
+	},
+	"menu_save_archiveis": {
+		"message": "archive.today에 저장"
+	},
+	"menu_copy_close": {
+		"message": "URL 복사 후 탭 닫기"
+	},
+	"menu_paste": {
+		"message": "URL 붙여넣기"
+	},
+	"menu_paste_reference": {
+		"message": "보관 참조로 붙여넣기"
+	},
+	"menu_options": {
+		"message": "옵션"
+	},
+	"menu_search": {
+		"message": "$ENGINE$(으)로 검색",
+		"placeholders": {
+			"engine": {
+				"content": "$1",
+				"example": "Google"
+			}
+		}
+	},
+	"menu_search_default_engine": {
+		"message": "기본 검색 엔진으로 검색"
+	},
+	"notify_copied_title": {
+		"message": "URL($HOST$)을 클립보드에 복사했습니다",
+		"placeholders": {
+			"host": {
+				"content": "$1",
+				"example": "web.archive.org"
+			}
+		}
+	},
+	"notify_copy_failed": {
+		"message": "URL을 클립보드에 복사하지 못했습니다."
+	},
+	"notify_not_found": {
+		"message": "Get Archive가 보관된 페이지를 찾지 못했습니다. g 키나 컨텍스트 메뉴로 페이지를 검색해 보세요."
+	},
+	"notify_unsupported_page": {
+		"message": "Get Archive는 이 페이지의 보관된 사본을 가져올 수 없습니다."
+	},
+	"notify_load_failed_auto": {
+		"message": "이 페이지를 불러올 수 없어($REASON$) 보관된 버전을 가져오는 중입니다.",
+		"placeholders": {
+			"reason": {
+				"content": "$1",
+				"example": "404"
+			}
+		}
+	},
+	"notify_load_failed_manual": {
+		"message": "이 페이지를 불러올 수 없습니다($REASON$). 도구 모음 버튼을 클릭하면 보관된 버전을 가져옵니다.",
+		"placeholders": {
+			"reason": {
+				"content": "$1",
+				"example": "404"
+			}
+		}
+	},
+	"group_general": {
+		"message": "일반"
+	},
+	"shortcuts_enabled": {
+		"message": "키보드 단축키"
+	},
+	"shortcuts_enabled_descr": {
+		"message": "아래 키보드 단축키를 웹 페이지에서 사용합니다."
+	},
+	"shortcut_placeholder": {
+		"message": "단축키를 누르세요"
+	},
+	"shortcut_single_key": {
+		"message": "Ctrl, Alt 또는 Meta를 추가하세요. 키 하나만으로는 입력에 방해가 됩니다."
+	},
+	"shortcut_reserved": {
+		"message": "브라우저가 이 단축키를 직접 사용하므로 웹 페이지에서는 동작하지 않습니다."
+	},
+	"shortcut_duplicate": {
+		"message": "다음에도 사용됨: $WHAT$",
+		"placeholders": {
+			"what": {
+				"content": "$1",
+				"example": "Ctrl+C"
+			}
+		}
+	},
+	"keys_page": {
+		"message": "모든 페이지"
+	},
+	"keys_page_descr": {
+		"message": "선택한 텍스트가 없고 텍스트 입력란에 포커스가 없을 때."
+	},
+	"keys_archive": {
+		"message": "보관된 페이지"
+	},
+	"keys_archive_descr": {
+		"message": "archive.org, archive.today 및 다른 아카이브에서."
+	},
+	"keys_field": {
+		"message": "텍스트 입력란"
+	},
+	"keys_field_descr": {
+		"message": "텍스트를 입력하는 곳, 예를 들어 위키를 편집할 때."
+	},
+	"single_keys_close_warning": {
+		"message": "묻지 않고 바로 탭을 닫습니다."
+	},
+	"single_keys_pause_descr": {
+		"message": "사용하는 위키(환경설정 참조)에서는 보관된 URL이 인용 틀의 보관 매개변수가 되고, 다른 URL은 주석이 됩니다. 다른 곳에서는 Insert와 같습니다."
+	},
+	"preview": {
+		"message": "미리보기"
+	},
+	"preview_empty": {
+		"message": "항목 없음"
+	},
+	"preview_archive_only": {
+		"message": "보관된 페이지"
+	},
+	"preview_field_only": {
+		"message": "텍스트 입력란"
+	},
+	"search_engines": {
+		"message": "검색 엔진"
+	},
+	"search_engines_descr": {
+		"message": "선택한 검색 엔진마다 컨텍스트 메뉴에 항목이 생기므로 검색할 때 고를 수 있습니다. 기본 검색 엔진은 g 키가 사용합니다."
+	},
+	"search_engine_default": {
+		"message": "기본 (g 키)"
+	},
+	"search_add": {
+		"message": "검색 엔진 추가"
+	},
+	"search_add_name": {
+		"message": "이름"
+	},
+	"search_add_url": {
+		"message": "https://example.com/search?q=%s"
+	},
+	"search_add_button": {
+		"message": "추가"
+	},
+	"search_add_descr": {
+		"message": "사이트에서 검색한 뒤 결과 주소를 복사하고 검색어 자리에 %s를 넣으세요."
+	},
+	"search_add_name_missing": {
+		"message": "검색 엔진 이름을 입력하세요."
+	},
+	"search_add_url_invalid": {
+		"message": "https:// 또는 http://로 시작하고 검색어 자리에 %s가 있는 주소를 사용하세요."
+	},
+	"search_remove": {
+		"message": "삭제"
+	},
+	"archivetoday_domain": {
+		"message": "도메인"
+	},
+	"archivetoday_domain_descr": {
+		"message": "archive.today는 여러 도메인에서 동작합니다. archive.is가 느리거나 차단된 경우 다른 도메인을 선택하세요."
+	},
+	"menu_help": {
+		"message": "도움말"
+	},
+	"link_help": {
+		"message": "도움말"
+	},
+	"link_help_descr": {
+		"message": "Get Archive 사용법 (GitHub)"
+	},
+	"link_feedback": {
+		"message": "피드백"
+	},
+	"link_feedback_descr": {
+		"message": "문제를 신고하거나 아이디어를 제안하세요 (GitHub)"
+	},
+	"retrieval_errors": {
+		"message": "죽은 페이지"
+	},
+	"retrieval_errors_descr": {
+		"message": "자동 가져오기와 그 알림에서 어떤 오류를 죽은 페이지로 볼지 정합니다."
+	},
+	"retrieval_errors_all": {
+		"message": "페이지를 찾을 수 없음, 서버 오류 및 네트워크 오류"
+	},
+	"retrieval_errors_gone": {
+		"message": "페이지나 사이트가 사라진 경우만(404, 410, 알 수 없는 서버)"
+	},
+	"retrieval_exclude": {
+		"message": "이 사이트 건너뛰기"
+	},
+	"retrieval_exclude_descr": {
+		"message": "죽은 페이지를 그대로 두는 사이트입니다. 한 줄에 사이트 하나, *는 모든 문자와 일치하며 사이트에는 하위 도메인도 포함됩니다. 기본값은 아직 없는 페이지에 404를 반환하는 .org 위키입니다."
+	},
+	"copy_on_load": {
+		"message": "보관된 페이지의 URL 복사"
+	},
+	"copy_on_load_descr": {
+		"message": "Get Archive가 연 보관 페이지가 로드되면 해당 URL을 클립보드에 복사합니다. 이 옵션이 꺼져 있어도 c 키와 컨텍스트 메뉴로는 복사됩니다."
+	},
+	"open_in_background": {
+		"message": "새 탭을 백그라운드에서 열기"
+	},
+	"open_in_background_descr": {
+		"message": "새 탭에서 열리는 보관 페이지와 검색이 현재 탭을 떠나게 하지 않습니다."
+	},
+	"notifications": {
+		"message": "알림"
+	},
+	"notifications_descr": {
+		"message": "Get Archive가 표시하는 알림입니다. URL 복사 여부는 도구 모음 버튼에 계속 ✓ 또는 !로 표시됩니다."
+	},
+	"notifications_copy": {
+		"message": "보관된 페이지의 URL을 복사했을 때"
+	},
+	"notifications_retrieval": {
+		"message": "페이지를 불러올 수 없을 때"
+	},
+	"notifications_errors": {
+		"message": "문제가 생겼을 때: 복사 실패, 보관된 페이지 없음"
+	},
+	"wayback_snapshot": {
+		"message": "스냅샷"
+	},
+	"wayback_snapshot_descr": {
+		"message": "Wayback Machine에는 한 페이지의 스냅샷이 여러 개 있는 경우가 많습니다. 가장 최신 스냅샷이 기억하는 페이지와 가장 가깝지만, 그 자체가 오류 페이지일 수도 있습니다."
+	},
+	"wayback_snapshot_oldest": {
+		"message": "가장 오래된 스냅샷"
+	},
+	"wayback_snapshot_newest": {
+		"message": "가장 최신 스냅샷"
+	},
+	"wayback_snapshot_calendar": {
+		"message": "모든 스냅샷이 있는 달력"
+	},
+	"show_webcitation": {
+		"message": "WebCite 표시"
+	},
+	"show_webcitation_descr": {
+		"message": "WebCite는 더 이상 새 페이지를 보관하지 않습니다. 이전에 보관된 페이지를 가져오려면 켜세요. 그러면 메뉴, 단축키, 기본 보관 서비스에 표시됩니다."
+	},
+	"group_wiki": {
+		"message": "위키"
+	},
+	"wiki": {
+		"message": "사용하는 위키"
+	},
+	"wiki_descr": {
+		"message": "Pause 키와 \"보관 참조로 붙여넣기\"는 보관된 URL을 그 위키의 인용 틀 보관 매개변수로 붙여넣습니다. Alt+L은 현재 페이지로 링크하는 이 위키의 페이지를 찾습니다."
+	},
+	"export_preferences": {
+		"message": "내보내기"
+	},
+	"export_preferences_descr": {
+		"message": "다른 브라우저나 컴퓨터에서 쓸 수 있도록 환경설정을 파일로 저장합니다."
+	},
+	"import_preferences": {
+		"message": "가져오기"
+	},
+	"import_preferences_descr": {
+		"message": "내보낸 파일에서 환경설정을 불러옵니다. \"변경 취소\"로 이전 설정을 되돌릴 수 있습니다."
+	},
+	"import_failed": {
+		"message": "이 파일에는 Get Archive 환경설정이 없습니다."
+	},
+	"search_key_off": {
+		"message": "g 키가 꺼져 있어 기본 검색 엔진은 사용되지 않습니다. 컨텍스트 메뉴로만 검색합니다."
+	},
+	"search_picker_title": {
+		"message": "이 페이지 검색:"
+	},
+	"key_search_choose": {
+		"message": "여러 개가 선택되어 있으면 검색 엔진 고르기(이어서 1, 2, 3…)"
+	},
+	"check_archives": {
+		"message": "현재 페이지가 archive.org에 있는지 확인"
+	},
+	"check_archives_descr": {
+		"message": "페이지가 앞에 표시되자마자 archive.org에 그 페이지가 있는지 묻습니다. 그러면 도구 모음 버튼에 archive.org에 페이지가 있으면 ✓(녹색), 없으면 ✕(빨간색)가 표시되고, 도구 설명과 메뉴에 최신 사본의 날짜가 표시됩니다. archive.org에 페이지가 없으면 저장을 제안하고, 자동 가져오기는 대신 archive.today를 엽니다. 링크와 archive.today는 확인하지 않습니다. 방문하는 모든 페이지의 주소가 archive.org로 전송됩니다. 원하지 않으면 이 옵션을 끄세요."
+	},
+	"menu_not_archived": {
+		"message": "보관되지 않음"
+	},
+	"notify_not_archived": {
+		"message": "$SERVICE$에 이 페이지의 사본이 없습니다. 저장하려면 여기를 클릭하세요.",
+		"placeholders": {
+			"service": {
+				"content": "$1",
+				"example": "archive.org"
+			}
+		}
+	},
+	"popup_not_archived": {
+		"message": "archive.org에 이 페이지의 사본이 없습니다."
+	},
+	"menu_copylink": {
+		"message": "보관 링크 복사"
+	},
+	"context_menu_copylink": {
+		"message": "보관 페이지를 열지 않고 보관 링크 복사"
+	},
+	"toolbar_action": {
+		"message": "도구 모음 버튼"
+	},
+	"toolbar_action_descr": {
+		"message": "기본 보관 서비스로 도구 모음 버튼을 클릭했을 때 하는 일입니다."
+	},
+	"toolbar_action_open": {
+		"message": "보관 페이지 열기"
+	},
+	"toolbar_action_copy": {
+		"message": "열지 않고 보관 링크 복사"
+	},
+	"toolbar_action_save": {
+		"message": "페이지를 보관 서비스에 저장"
+	},
+	"toolbar_action_menu": {
+		"message": "메뉴 표시: 열기, 복사, 저장, 검색"
+	},
+	"notify_snapshot_failed": {
+		"message": "$SERVICE$에서 응답이 없어 링크를 복사하지 않았습니다. 나중에 다시 시도하거나 보관 페이지를 여세요.",
+		"placeholders": {
+			"service": {
+				"content": "$1",
+				"example": "archive.today"
+			}
+		}
+	},
+	"notify_snapshot_captcha": {
+		"message": "$SERVICE$에서 보안 확인(캡차)을 요구하여 링크를 복사하지 않았습니다. 여기를 클릭해 보관 페이지를 열고 확인을 마친 뒤 다시 시도하세요.",
+		"placeholders": {
+			"service": {
+				"content": "$1",
+				"example": "archive.today"
+			}
+		}
+	},
+	"notify_links_skipped": {
+		"message": "스냅샷이 없는 링크 $COUNT$개를 제외했습니다.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"notify_copy_waiting": {
+		"message": "$SERVICE$에 스냅샷 링크를 요청하는 중…",
+		"placeholders": {
+			"service": {
+				"content": "$1",
+				"example": "archive.today"
+			}
+		}
+	}
+}

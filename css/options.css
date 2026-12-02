@@ -92,11 +92,21 @@ nav.views .language {
 	padding: 4px 6px;
 }
 
+/* Help and Feedback: links to GitHub, on the right of the tabs */
+nav.views a.external {
+	padding: 12px 10px;
+	white-space: nowrap;
+}
+
+nav.views a.push {
+	margin-left: auto;
+}
+
 /* Donate: on every tab, next to the language picker */
 nav.views a.donate {
 	align-self: center;
 	gap: 6px;
-	margin: 0 8px 0 auto;
+	margin: 0 8px;
 	padding: 4px 14px;
 	color: var(--text);
 	white-space: nowrap;
@@ -164,13 +174,24 @@ nav.views a.active {
 	color: var(--muted);
 }
 
-.savebar.dirty #save_status {
-	color: var(--text);
-	font-weight: 600;
+/* "Saved" appears for a moment after each change */
+.savebar #save_status {
+	opacity: 0;
+	transition: opacity 0.3s;
+}
+
+.savebar #save_status.visible {
+	opacity: 1;
+	transition: none;
 }
 
 .savebar button, .savebar button.save {
 	margin: 0;
+}
+
+/* Restore defaults: on the left, away from Save */
+.savebar button.restore {
+	margin-right: 8px;
 }
 
 .refreshOptions {
@@ -184,6 +205,19 @@ a {
 h2 {
 	margin: 32px 0 4px;
 	font-size: 18px;
+}
+
+/* Groups of options within a tab */
+.view h2 {
+	margin: 28px 0 0;
+	padding-bottom: 6px;
+	font-size: 15px;
+	color: var(--muted);
+	border-bottom: 1px solid var(--border);
+}
+
+.view h2 + .option {
+	padding-top: 12px;
 }
 
 button {
@@ -219,16 +253,25 @@ button.save, button.primary {
 	}
 }
 
-input, select {
+input, select, textarea {
 	color: var(--text);
 	background: var(--background);
 	border: 1px solid var(--border);
 	border-radius: 4px;
 }
 
-input[type=text], select {
+input[type=text], select, textarea {
 	box-sizing: border-box;
 	padding: 6px;
+}
+
+/* The sites that automatic retrieval skips, one per line */
+textarea {
+	width: 260px;
+	max-width: 100%;
+	font-family: ui-monospace, Consolas, monospace;
+	font-size: 13px;
+	resize: vertical;
 }
 
 input.has-warning {
@@ -266,10 +309,6 @@ input.has-warning {
 	color: var(--muted);
 }
 
-.links a {
-	margin-left: 12px;
-	white-space: nowrap;
-}
 
 .option.description:has(.tagline) {
 	padding: 0 0 4px;
@@ -287,9 +326,25 @@ input.has-warning {
 	border-bottom: 1px solid var(--border);
 }
 
-/* The shortcut options do nothing while all shortcuts are disabled */
-.option.disabled .labelbox, .option.disabled > div:last-child {
+/* The shortcut options, disabled as a whole while the shortcuts are off */
+fieldset#shortcut_options {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	min-width: 0;
+}
+
+fieldset#shortcut_options:disabled {
 	opacity: 0.5;
+}
+
+fieldset:disabled label, input:disabled + label {
+	cursor: default;
+}
+
+.choice.sub {
+	margin: -2px 0 2px 0;
+	font-size: 0.95em;
 }
 
 .choice + .choice {
@@ -305,27 +360,206 @@ input.has-warning {
 	display: none;
 }
 
-/* A label and a field per archive service */
+/* A checkbox, a label and a field per archive service */
 .shortcuts {
 	display: grid;
-	grid-template-columns: max-content minmax(0, 260px);
+	grid-template-columns: max-content max-content minmax(0, 260px);
 	align-items: baseline;
 	gap: 8px 16px;
 }
 
 input.shortcut {
 	width: 100%;
+	cursor: pointer;
+	caret-color: transparent;
+	font-family: ui-monospace, monospace;
 }
 
+/* Waiting for the keys of the shortcut */
+input.shortcut.recording {
+	border-color: var(--accent);
+	outline: 2px solid var(--accent);
+	outline-offset: -1px;
+}
+
+input.shortcut:disabled {
+	cursor: default;
+	opacity: 0.5;
+}
+
+/* A checkbox, the key and what it does. The key column has the same width in every group, so the descriptions line up. */
 .keys {
 	display: grid;
-	grid-template-columns: max-content 1fr;
-	gap: 6px 16px;
+	grid-template-columns: max-content minmax(88px, max-content) 1fr;
+	align-items: baseline;
+	gap: 6px 10px;
+}
+
+.keys .key {
+	white-space: nowrap;
+}
+
+.keys .warning, .keys .descr {
+	margin-top: 1px;
+}
+
+/* Search engines: a checkbox per search engine, the default, and a form to add one */
+.search-engine {
+	display: flex;
+	align-items: center;
+	gap: 0;
+	min-height: 24px;
+}
+
+.search-engine label {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.engine-icon {
+	width: 16px;
+	height: 16px;
+}
+
+.engine-url {
+	margin-left: 12px;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	font-size: 0.85em;
+	color: var(--muted);
+}
+
+.search-engine button.remove {
+	margin-left: 8px;
+	padding: 0 6px;
+	line-height: 18px;
+	color: var(--muted);
+	background: transparent;
+	border-color: transparent;
+}
+
+.search-engine button.remove:hover {
+	color: var(--text);
+	background: var(--button-hover);
+}
+
+.search-default {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin-top: 12px;
+}
+
+.search-key-off {
+	margin-top: 6px;
+}
+
+.search-add {
+	margin-top: 12px;
+}
+
+.search-add summary {
+	cursor: pointer;
+	color: var(--accent);
+	width: max-content;
+}
+
+.search-add-fields {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 8px 0 4px;
+}
+
+.search-add-fields input {
+	box-sizing: border-box;
+	padding: 6px;
+}
+
+#search_add_name {
+	flex: 0 1 160px;
+}
+
+#search_add_url {
+	flex: 1 1 280px;
+}
+
+/* Preview of a menu, next to its choices */
+.with-preview {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	gap: 16px 40px;
+}
+
+/* The choices get a fixed width, so the previews of both menus line up */
+.with-preview > [role=group] {
+	flex: 0 0 360px;
+	max-width: 100%;
+}
+
+.menu-preview {
 	margin: 0;
 }
 
-.keys dd {
-	margin: 0;
+.menu-preview figcaption {
+	margin-bottom: 6px;
+	font-size: 0.85em;
+	color: var(--muted);
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+}
+
+.menu {
+	min-width: 220px;
+	padding: 4px 0;
+	background: var(--background);
+	border: 1px solid var(--border);
+	border-radius: 6px;
+	box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+	font-size: 13px;
+	user-select: none;
+}
+
+.menu .item {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 4px 12px 4px 8px;
+}
+
+.menu .icon {
+	display: inline-flex;
+	width: 16px;
+	height: 16px;
+	flex: none;
+}
+
+.menu .icon img {
+	width: 16px;
+	height: 16px;
+}
+
+.menu .note {
+	margin-left: auto;
+	padding-left: 16px;
+	font-size: 0.85em;
+	color: var(--muted);
+	white-space: nowrap;
+}
+
+.menu .separator {
+	margin: 4px 0;
+	border-top: 1px solid var(--border);
+}
+
+.menu .empty {
+	padding: 4px 12px;
+	color: var(--muted);
+	font-style: italic;
 }
 
 kbd {

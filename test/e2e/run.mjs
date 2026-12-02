@@ -45,7 +45,8 @@ function handle(request, response){
 		response.end(body);
 	};
 	if(url.hostname == "web.archive.org"){
-		let wanted = url.pathname.match(/^\/web\/2005\/(.+)$/);
+		// /web/1/ (the oldest snapshot) and /web/2/ (the newest) redirect to a snapshot
+		let wanted = url.pathname.match(/^\/web\/[12]\/(.+)$/);
 		if(wanted){
 			return send(302, { location: SNAPSHOT + wanted[1] + url.search }, "");
 		}
@@ -219,7 +220,7 @@ async function run(name){
 			return title && /\d{4}\.\d+\.\d+/.test(title.textContent) ? title.textContent : null;
 		}).catch(() => null));
 		check("the options page loads", /\d{4}\.\d+\.\d+/.test(version || "") && optionsErrors.length == 0, version + " " + optionsErrors.join(", "));
-		await options.evaluate(() => browser.storage.local.set({ getarchive_disable_all_shortcuts: false, getarchive_icon_theme: "light" }));
+		await options.evaluate(() => browser.storage.local.set({ getarchive_disable_all_shortcuts: false, getarchive_enable_ctrl_c: true, getarchive_key_services: true, getarchive_key_close_tab: true, getarchive_key_insert: true, getarchive_icon_theme: "light" }));
 		await wait(500);
 
 		let alive = await open(browser, "https://alive.example.com/");
@@ -273,6 +274,22 @@ async function run(name){
 		await wait(1000);
 		pasted = await pasteInForm(browser);
 		check("the snapshot URL of the new tab is copied", pasted == SNAPSHOT + "https://source.example.com/article", pasted);
+
+		// Ctrl+3: the browser doesn't keep Ctrl+1 to Ctrl+9 for itself, so the page (and Get Archive) gets it.
+		// Puppeteer sends the keys to the page directly, so this checks the content script, not the browser.
+		await ready(source);
+		created.length = 0;
+		await source.keyboard.down("Control");
+		await source.keyboard.press("3");
+		await source.keyboard.up("Control");
+		let shortcut = await waitFor(async () => {
+			for(let target of created){
+				let tab = await target.page().catch(() => null);
+				if(tab != null && (await href(tab)) == SNAPSHOT + "https://source.example.com/article") return tab;
+			}
+			return null;
+		});
+		check("Ctrl+3 opens archive.org in a new tab", shortcut != null, created.map((target) => target.url()).join(", "));
 
 		await ready(source);
 		await source.keyboard.press("x").catch(() => {}); // the tab can close before the key goes up
